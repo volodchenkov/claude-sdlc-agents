@@ -30,6 +30,7 @@ convention. Agents read AGENTS.md first; AGENTS.md links here.
 | `migrate.md` | DB migration discipline (settings module, large-table policy, multi-step plan) | required for backend |
 | `frontends.md` | Per-frontend stacks, build commands | required if any frontend |
 | `document.md` | Docstring style, doc-generation tool | required |
+| `seo.md` | Sites, markets, engines, SEO data sources and quotas, who implements fixes — read by the SEO specialist | write `"N/A — no public site"` if not applicable |
 | `domain/` | Drop ad-hoc domain knowledge files here | optional |
 
 ## Don't
