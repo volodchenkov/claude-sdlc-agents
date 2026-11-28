@@ -34,7 +34,7 @@ For each URL, fetched without JavaScript and with the engines' user-agent where 
 ## 3. Before the switch — prod vs new stack
 
 1. Snapshot prod (this is the baseline; keep it with the report).
-2. Snapshot the new stack (stage) for the same paths, in the same run as step 1. Redirects on stage are followed only while they stay on the stage host; a redirect to the prod host is recorded (origin-mapped) and its target path is then fetched on stage, so every stage page is tested on the new stack.
+2. Snapshot the new stack (stage) for the same paths, in the same run as step 1. Redirects on stage are followed only while they stay on the stage host; a redirect to a third-party host (payment, SSO) is recorded as its target URL and not followed, in both snapshots alike; a redirect to the prod host is recorded (origin-mapped) and its target path is then fetched on stage, so every stage page is tested on the new stack.
 3. Diff page by page. Every difference is a bug for the pipeline unless the owner accepts it in writing.
 4. Completeness first: each snapshot has a result for every URL in the list. A failed fetch, a timeout or a source that could not be read is a blocker, listed in the report — never an empty diff line.
 5. The switch is safe for the known URLs when the list was not cut, both snapshots are complete, and the diff is empty or every remaining line is accepted. The report names the list's sources and size; a cut list gives a result for the checked URLs only. Unknown URLs are covered by the after-switch watch (§4).

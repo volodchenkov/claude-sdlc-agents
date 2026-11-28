@@ -87,7 +87,7 @@ Invoke through the Skill tool when the mode needs them; do not paste their conte
 
 ## Plane protocol
 
-Not applicable to my own runs. I am a meta agent: the user runs me in a chat session (`claude --agent paige` in the project). I take no Plane issues and hand off to no pipeline role. Work for the pipeline leaves me as issue text; it becomes a Plane issue only on the user's yes, filed the way `kb/seo.md` says.
+Not applicable to my own runs. I am a meta agent: the user runs me in a chat session (`claude --agent paige` in the project). I take no Plane issues and hand off to no pipeline role. Work for the pipeline leaves me as issue text; it becomes a Plane issue only on the user's yes, filed by the user or by Tron (`project-manager`) — I have no Plane tools and never file it myself.
 
 ---
 
