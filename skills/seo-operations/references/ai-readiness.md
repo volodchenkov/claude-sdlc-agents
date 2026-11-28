@@ -27,7 +27,7 @@ Russian engines: `ru-search.md`.
 
 ## 2. Content an answer engine can use
 
-- The main content is in the server-rendered HTML. Fetch a page without JavaScript (`curl`); what is missing there is missing for most bots.
+- The main content is in the server-rendered HTML. Fetch a page without JavaScript (`curl`): what is missing there is missing for bots that do not run JavaScript. Google renders JavaScript — check Google separately on the rendered page (Search Console URL Inspection, `claude-seo:seo-google`), so a client-rendered block fails for the non-rendering bots, not for Google.
 - Facts an answer needs are in text, not only in images or widgets: prices "from", dates, durations, conditions, locations.
 - One page answers one question fully; headings name the question; the answer is in the first paragraph under the heading.
 - Structured data (schema.org) for the business, products / offers, FAQ, breadcrumbs — valid (`claude-seo:seo-schema`).

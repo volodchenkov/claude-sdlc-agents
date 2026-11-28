@@ -20,7 +20,7 @@ directory in this repo.
 
 ### `agents/` — generic agent definitions
 
-#### SDLC pipeline (10) — triggered by Plane @-mentions
+#### SDLC pipeline (11) — triggered by Plane @-mentions
 
 | File (also the `name:` for `claude --agent <name>`) | Role | Methodology |
 |---|---|---|
@@ -34,6 +34,7 @@ directory in this repo.
 | `api-tester.md` | API Tester | ISTQB Foundation (EP, BVA, decision tables, state transition, use-case) |
 | `ui-tester.md` | UX/E2E Tester | ISTQB + WCAG 2.1 AA |
 | `reviewer.md` | Final Reviewer | OWASP Top 10 + SOLID + Google review checklist |
+| `devops-engineer.md` | DevOps / infrastructure engineer | IaC (OpenTofu, Argo CD, Crossplane); never applies to prod — plan in CI, a human applies |
 
 #### Meta agents (4) — invoked directly by the user, not by Plane
 
@@ -48,9 +49,11 @@ Each file is a [Claude Code agent definition](https://docs.claude.com/en/docs/cl
 with YAML frontmatter (`name`, `description`, `model`, `tools`) and a
 long-form prompt body. SDLC prompts read project-specific KB files (see
 below) and the matching skill before composing artifacts. Meta-agent
-prompts have no project-specific reads — they work in any repo.
+prompts have no project-specific reads — they work in any repo — except
+`seo-specialist.md`, which needs the project's `kb/seo.md` (template:
+`template/kb/seo.md`) and offers to build it when missing.
 
-### `skills/` — 9 reusable [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills)
+### `skills/` — 13 reusable [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills)
 
 | Skill | Used by | Encodes |
 |---|---|---|
@@ -63,6 +66,9 @@ prompts have no project-specific reads — they work in any repo.
 | `code-review-discipline` | reviewer | OWASP Top 10, SOLID, Google review checklist, cross-trace |
 | `artifact-templates` | every agent | canonical Markdown templates for every artifact type |
 | `seo-operations` | seo-specialist | SEO report format, data discipline under API quotas, AI search and AI-agent readiness, Yandex and GigaChat, migration parity |
+| `agent-base` | every pipeline agent | shared session start: greeting, project context, common Plane STOPs, mention rules |
+| `step-execution-discipline` | coders, testers | sizing PLAN steps, checkbox state in the PLAN sub-issue |
+| `iac-discipline` | devops-engineer | OpenTofu / Argo CD / Crossplane stack, blast-radius classes, `tofu plan` review |
 | `plane-operations` | every agent | the Plane read/write protocol (pickup, sub-issue, comments, mentions, re-entry) |
 
 ### `template/` — KB template you copy into your project
