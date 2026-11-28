@@ -16,7 +16,7 @@ For each engine that matters for the project's markets (`kb/seo.md`):
 |---|---|
 | robots.txt allows the engine's search / answer bot | Fetch `/robots.txt`; match the rules against the operator's documented user-agent tokens |
 | No WAF / CDN / bot-protection rule blocks it | Access logs: requests from the bot and their status codes; 403 / 429 / challenge pages are a block |
-| The bot actually comes | Access logs over 30 days: requests per bot, pages hit. A user-agent string can be faked: count a request as the bot's only after the check the operator documents (reverse DNS, published IP ranges); unverified requests are reported apart |
+| The bot actually comes (crawlers only — robots.txt tokens that make no requests, such as `YandexAdditional` or `Google-Extended`, are checked in robots.txt alone) | Access logs over 30 days: requests per bot, pages hit. A user-agent string can be faked: count a request as the bot's only after the check the operator documents (reverse DNS, published IP ranges); unverified requests are reported apart |
 | Training vs answering is a separate decision | Some operators split the token for model training from the one for search answers; blocking training must not block answers |
 
 Western engines: run `claude-seo:seo-geo` — it carries the operator tokens (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended …). Re-check each against the operator's page before recommending a rule.

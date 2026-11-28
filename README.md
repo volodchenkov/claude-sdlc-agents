@@ -42,8 +42,27 @@ directory in this repo.
 |---|---|---|
 | `prompt-architect.md` | `zuse` | Designs and audits agent prompts, skills, and KB reference docs. Plan-then-edit; runs a 9-block audit on every prompt before changing it. |
 | `project-manager.md` | `tron` | Personal PM. Triages incoming work into "fix it myself" / "file in Plane and run the pipeline" / "clarify first". Reads GitHub / GitLab / kubectl / helm freely; every state change requires explicit approval. |
-| `content-writer.md` | `alan` | Drafts articles and LinkedIn posts from verified facts for the author's content strategy: brief first, a fact sheet with a source for every number, a humanizer pass, `[YOU]` slots for the author's own voice. Never publishes. Needs two plugins: `marketing-skills@marketingskills` ([coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)) and `humanizer@humanizer` ([blader/humanizer](https://github.com/blader/humanizer)). |
+| `content-writer.md` | `alan` | Researches demand and past performance, then drafts articles and LinkedIn posts from verified facts for the author's content strategy: brief first, a fact sheet with a source for every number, a humanizer pass, `[YOU]` slots for the author's own voice. Can prepare a draft in the platform's editor; the author presses the final button. Needs two plugins: `marketing-skills@marketingskills` ([coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)) and `humanizer@humanizer` ([blader/humanizer](https://github.com/blader/humanizer)). |
 | `seo-specialist.md` | `paige` | SEO specialist: data refresh under API quotas, technical audit, AI search and AI-agent readiness (Western and Russian engines: Yandex Alice / YandexGPT, GigaChat), semantic core, prioritized plan, migration parity, monthly results, page briefs. Reads the project's `kb/seo.md`; never edits the site — fixes leave as issue texts, filed on the user's yes. Needs the plugin `claude-seo@agricidaniel-claude-seo` (2.6+) ([AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)). |
+
+Meta agents list their tools explicitly (`tools:` is an allowlist). Research
+and browser MCP servers are granted by server name, so register them under
+these names (`claude mcp add <name> …`); a server that is not installed just
+gives nothing:
+
+| Server name | Upstream | Granted to |
+|---|---|---|
+| `tavily` | [tavily-ai/tavily-mcp](https://github.com/tavily-ai/tavily-mcp) | zuse, alan, paige |
+| `perplexity` | [perplexityai/modelcontextprotocol](https://github.com/perplexityai/modelcontextprotocol) | zuse, alan, paige |
+| `exa` | [exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server) | zuse, alan, paige |
+| `brave-search` | [brave/brave-search-mcp-server](https://github.com/brave/brave-search-mcp-server) | zuse, alan, paige |
+| `firecrawl` | [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | zuse, alan, paige |
+| `playwright` | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | zuse, paige |
+| `chrome-devtools` | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | zuse, paige |
+| `google-analytics` | [googleanalytics/google-analytics-mcp](https://github.com/googleanalytics/google-analytics-mcp) | alan, paige |
+| `search-console` | [saurabhsharma2u/search-console-mcp](https://github.com/saurabhsharma2u/search-console-mcp) | alan, paige |
+
+`project-manager` (tron) has no `tools:` line and inherits every configured server.
 
 Each file is a [Claude Code agent definition](https://docs.claude.com/en/docs/claude-code/sub-agents)
 with YAML frontmatter (`name`, `description`, `model`, `tools`) and a
@@ -51,7 +70,9 @@ long-form prompt body. SDLC prompts read project-specific KB files (see
 below) and the matching skill before composing artifacts. Meta-agent
 prompts have no project-specific reads — they work in any repo — except
 `seo-specialist.md`, which needs the project's `kb/seo.md` (template:
-`template/kb/seo.md`) and offers to build it when missing.
+`template/kb/seo.md`), and `content-writer.md`, which works in a content
+project with `content-strategy.md` and `voice.md`. Both offer to build
+the missing file with the user.
 
 ### `skills/` — 13 reusable [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills)
 

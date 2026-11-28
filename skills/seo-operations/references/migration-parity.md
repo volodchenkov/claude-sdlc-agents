@@ -24,10 +24,10 @@ For each URL, fetched without JavaScript and with the engines' user-agent where 
 | Status code and the redirect chain (every hop, query string kept; targets origin-mapped) | exact |
 | Final URL: path, case, trailing slash, query (origin-mapped) | exact |
 | `<title>`, meta description, meta robots, `X-Robots-Tag` | exact |
-| `rel=canonical`, `hreflang` set | exact |
+| `rel=canonical`, `hreflang` set (origin-mapped) | exact; on prod after the switch they point to the prod host |
 | H1 and the main text, whitespace-normalized | exact; a difference shows the changed fragment |
 | Structured data: types and key fields | exact |
-| Internal links from the page: the set of targets (origin-mapped) | exact; any link to the stage host is a bug |
+| Internal links from the page: the set of targets (origin-mapped) | exact. Absolute links to the stage host are also listed separately before the switch, and the pipeline confirms each comes from configuration, not a hard-coded host; after the switch, any link on prod to the stage host is a bug |
 | `robots.txt`: every directive of the file the new stack will serve on prod; sitemaps: URLs listed | exact (a stage that blocks crawlers on purpose is compared through its prod config, not its stage file) |
 | Response time | report only |
 
