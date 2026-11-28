@@ -35,13 +35,14 @@ directory in this repo.
 | `ui-tester.md` | UX/E2E Tester | ISTQB + WCAG 2.1 AA |
 | `reviewer.md` | Final Reviewer | OWASP Top 10 + SOLID + Google review checklist |
 
-#### Meta agents (3) — invoked directly by the user, not by Plane
+#### Meta agents (4) — invoked directly by the user, not by Plane
 
 | File | `name:` (alias) | What it does |
 |---|---|---|
 | `prompt-architect.md` | `zuse` | Designs and audits agent prompts, skills, and KB reference docs. Plan-then-edit; runs a 9-block audit on every prompt before changing it. |
 | `project-manager.md` | `tron` | Personal PM. Triages incoming work into "fix it myself" / "file in Plane and run the pipeline" / "clarify first". Reads GitHub / GitLab / kubectl / helm freely; every state change requires explicit approval. |
-| `content-writer.md` | `content-writer` (Alan) | Drafts articles and LinkedIn posts from verified facts for the author's content strategy: brief first, a fact sheet with a source for every number, a humanizer pass, `[YOU]` slots for the author's own voice. Never publishes. Needs two plugins: `marketing-skills@marketingskills` ([coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)) and `humanizer@humanizer` ([blader/humanizer](https://github.com/blader/humanizer)). |
+| `content-writer.md` | `alan` | Drafts articles and LinkedIn posts from verified facts for the author's content strategy: brief first, a fact sheet with a source for every number, a humanizer pass, `[YOU]` slots for the author's own voice. Never publishes. Needs two plugins: `marketing-skills@marketingskills` ([coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)) and `humanizer@humanizer` ([blader/humanizer](https://github.com/blader/humanizer)). |
+| `seo-specialist.md` | `paige` | SEO specialist: data refresh under API quotas, technical audit, AI search and AI-agent readiness (Western and Russian engines: Yandex Alice / YandexGPT, GigaChat), semantic core, prioritized plan, migration parity, monthly results, page briefs. Reads the project's `kb/seo.md`; never edits the site — fixes leave as issue texts, filed on the user's yes. Needs the plugin `claude-seo@agricidaniel-claude-seo` (2.6+) ([AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)). |
 
 Each file is a [Claude Code agent definition](https://docs.claude.com/en/docs/claude-code/sub-agents)
 with YAML frontmatter (`name`, `description`, `model`, `tools`) and a
@@ -61,6 +62,7 @@ prompts have no project-specific reads — they work in any repo.
 | `istqb-test-design` | api-tester, ui-tester | EP / BVA / decision tables / state transition / use case |
 | `code-review-discipline` | reviewer | OWASP Top 10, SOLID, Google review checklist, cross-trace |
 | `artifact-templates` | every agent | canonical Markdown templates for every artifact type |
+| `seo-operations` | seo-specialist | SEO report format, data discipline under API quotas, AI search and AI-agent readiness, Yandex and GigaChat, migration parity |
 | `plane-operations` | every agent | the Plane read/write protocol (pickup, sub-issue, comments, mentions, re-entry) |
 
 ### `template/` — KB template you copy into your project
@@ -138,9 +140,9 @@ claude plugin marketplace add volodchenkov/claude-sdlc-agents
 claude plugin install sdlc-agents@sdlc-agents-marketplace
 ```
 
-This makes 14 agents (11 SDLC pipeline + 3 meta) and 12 skills
+This makes 15 agents (11 SDLC pipeline + 4 meta) and 13 skills
 available globally — `claude --agent business-analyst`, `system-analyst`,
-`tron`, `zuse`, …. Updates are pulled from the github default branch on
+`tron`, `zuse`, `alan`, `paige`, …. Updates are pulled from the github default branch on
 each Claude Code session start; force a refresh with `/plugin update`.
 
 For local-development install pointing at a checkout:

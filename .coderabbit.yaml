@@ -44,7 +44,10 @@ reviews:
           `mcp__plane-` follows the form `mcp__plane-<workspace>__<op>`.
           When new MCP operations are added, both `qsale` and `coinex`
           variants are listed (workspace-prefixed, dual entries).
-        - `name:` matches the file basename (without `.md`).
+        - `name:` matches the file basename (without `.md`), except meta
+          agents, which carry their character name: `zuse`
+          (prompt-architect), `alan` (content-writer), `paige`
+          (seo-specialist).
         - `model:` is `claude-sonnet-4-6` unless explicitly upgraded.
 
         Cross-references to `plane-api.md` use `§N` (e.g. `§7`, `§6.5`).
@@ -58,7 +61,8 @@ reviews:
         pack)" — currently only `django-models`, `celery-patterns`,
         `pytest-django-patterns`, `systematic-debugging`, and the plugin
         skills `content-writer.md` requires (`marketing-skills:*`,
-        `humanizer:humanizer`).
+        `humanizer:humanizer`) and `seo-specialist.md` requires
+        (`claude-seo:*`).
 
     - path: "skills/plane-operations/SKILL.md"
       instructions: |
