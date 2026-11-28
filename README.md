@@ -1,7 +1,7 @@
 # claude-sdlc-agents
 
 > SDLC agent pack for [Plane Conductor](https://github.com/volodchenkov/plane-conductor)
-> — 10 pipeline agents + 2 meta-agents, grounded in industry methodologies
+> — 11 pipeline agents + 4 meta-agents, grounded in industry methodologies
 > (BABOK, C4, ISTQB, OWASP, WCAG).
 
 A starter pack of specialised Claude Code agents wired to follow
@@ -110,6 +110,7 @@ template/
     ├── migrate.md       # DB migration discipline
     ├── frontends.md     # per-frontend stacks, build commands
     ├── document.md      # docstring style, doc-generation tool
+    ├── seo.md           # SEO profile: sites, markets, engines, data sources (read by seo-specialist)
     └── domain/          # ad-hoc domain knowledge files
 ```
 
