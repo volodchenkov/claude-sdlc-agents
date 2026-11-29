@@ -40,10 +40,11 @@ reviews:
         sections.
 
         Frontmatter rules:
-        - `tools:` is comma-separated; every entry that starts with
-          `mcp__plane-` follows the form `mcp__plane-<workspace>__<op>`.
-          When new MCP operations are added, both `qsale` and `coinex`
-          variants are listed (workspace-prefixed, dual entries).
+        - `tools:` is comma-separated. Plane operations are listed one by
+          one as `mcp__plane-tower__<op>`, only the ones the role uses — no
+          `mcp__plane-tower__*` wildcard and no per-workspace
+          `mcp__plane-<workspace>__<op>` entries (the workspace is a tool
+          argument).
         - `name:` matches the file basename (without `.md`), except meta
           agents, which carry their character name: `zuse`
           (prompt-architect), `alan` (content-writer), `paige`
@@ -78,8 +79,12 @@ reviews:
         breaking change for the whole pack — flag explicitly and ask the
         author to grep `agents/` for orphaned references in the same PR.
 
-        MCP tool names use the `mcp__plane-<workspace>__<op>` form. The
-        bare `mcp__plane__*` form is legacy and should not appear.
+        Calls an agent makes use the `mcp__plane-tower__<op>` form, with
+        the workspace passed as the `workspace=` argument. Per-workspace
+        `mcp__plane-<workspace>__<op>` calls are allowed only as examples
+        of what the tower does underneath (the note above §6 says so) —
+        never as the call an agent is told to make. The bare
+        `mcp__plane__*` form is legacy and should not appear.
 
     - path: "skills/*/SKILL.md"
       instructions: |
