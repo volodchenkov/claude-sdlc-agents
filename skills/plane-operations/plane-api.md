@@ -2,7 +2,7 @@
 
 > The canonical pipeline protocol shipped with the `plane-operations` skill.
 > Agents reference this document by §-anchor (e.g. "§7 Re-entry").
-> All Plane interactions go through `mcp__plane-<workspace_slug>__*` MCP tools — no `curl` / direct REST.
+> All Plane interactions go through the `mcp__plane-tower__*` operations in the agent's `tools:` line — no `curl` / direct REST. Raw `mcp__plane-<workspace>__*` calls in this document only show what the tower does underneath (§6).
 
 ---
 
