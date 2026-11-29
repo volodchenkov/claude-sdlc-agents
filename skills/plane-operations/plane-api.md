@@ -694,7 +694,7 @@ The `Refs:` footer is mandatory — links the commit to its Plane issue.
 
 ## 12. Universal rules
 
-- **Never** `curl` or hit Plane REST directly — only `mcp__plane-<workspace>__*` tools.
+- **Never** `curl` or hit Plane REST directly — only the `mcp__plane-tower__*` operations in your `tools:` line.
 - **Always** check preconditions (§8) before starting.
 - **Never** hand-write mentions. Downstream roles are triggered through `request_handoff(target_role=…)` / `next_role=` (agent-base §9).
 - **Never** close the root issue or another agent's sub-issue — final close = §6.12, by the initiator.
