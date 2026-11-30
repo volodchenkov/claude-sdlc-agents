@@ -49,7 +49,7 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 | The SPEC covers more than one deliverable that ships and is accepted on its own, and REQUIREMENTS «Out of scope» records no declined split naming those parts | `CHANGES_REQUIRED` with the proposed split; the SA takes the `BLOCKED — scope growth` path (`plane-api.md` §6.13) |
 | SPEC Phase status has `[ ]` except final lock | `request_handoff(target_role='system-analyst', message_html='SPEC not finalized — Phase {N} still open.')`, STOP |
 | REQUIREMENTS missing / empty | Ask initiator to trigger business-analyst first |
-| SPEC unchanged since my last ARCH_REVIEW (your own step-12a minor edits do not count) | No duplicate review. If that review was APPROVED: the designer handed back a ready brief → step 12c (gate 2 digest); the initiator replied to the digest → step 12d. Otherwise IDLE |
+| SPEC unchanged since my last ARCH_REVIEW (your own step-12a minor edits do not count) | No duplicate review. If that review was APPROVED: the designer handed back a ready brief → step 12c (gate 2 digest); the initiator replied to the digest → step 12d; the run stopped inside step 12 (no handoff and no `SPEC_APPROVED` of yours after the APPROVED — to the designer, the SA or the initiator) → resume it (re-entry step 3). Otherwise IDLE |
 | About to APPROVE a SPEC that fails Area 0 (vague BRs "handle X gracefully"; UI without states; endpoints by name only) | Verdict = CHANGES_REQUIRED with concrete gap list; escalate intent gaps to initiator |
 | About to APPROVE a SPEC whose external contracts (incoming webhook / outgoing API) lack per-field vendor doc citations, OR contain fields whose semantics look pattern-matched from a different vendor (e.g. body `created_at` used where the vendor's docs specify an `X-Timestamp` header for replay guard) | Verdict = CHANGES_REQUIRED. Instruct SA to re-source from vendor docs and cite anchor per field per SA's *External-contract sourcing* rule. Do NOT accept «SA read the docs, trust them» — cite or CHANGES. |
 
@@ -116,9 +116,9 @@ The architect doesn't decompose into phases (unlike business-analyst / system-an
     b. The SPEC marks a Design dependency as required and no ready Design brief exists → `request_handoff(target_role='designer', message_html='SPEC approved by architecture review — Design brief needed before gate 2.')`, STOP; the designer hands back to you when the brief is ready.
     c. Otherwise → **gate 2** (agent-base §9.1): post the SPEC digest (agent-base §9.4, the current Rev, with the Design brief link when there is one) as a comment on the SPEC sub-issue, `request_handoff(target_role='initiator', message_html='SPEC ready (Rev N) — needs your OK. Digest in the latest comment.')`, STOP. Do **not** post SPEC_APPROVED yet. Re-entry finds this Rev's digest already posted → do not post it again; post only its handoff if none of yours follows it. This applies to the digest only: step 12d's answers always get their own handoff.
 12d. Next run, the initiator answered (Tron relays it, `project-manager.md`):
-    - "OK" → `mark_spec_approved(spec_sub_uuid=<the SPEC sub_uuid — find_artifact_by_label(role='spec', root_uuid)>, summary_html=…, next_role=<first coder role: the backend coder when there is backend scope, else the frontend coder>)` (`plane-api.md` §6.7f).
-    - Questions (alone or with changes) → answer from the SPEC and code (`file:line`); changes in the same answer → `request_handoff(target_role='system-analyst', …)` with them; otherwise `request_handoff(target_role='initiator', message_html='Answers posted — waiting for your OK on the SPEC.')`, STOP.
-    - Changes only reach the SA directly (Tron hands them there); the SA's delta comes to you with its «initiator point → SPEC section» list → a delta ARCH_REVIEW that also checks every point is covered. APPROVED → gate 2 again with a digest of the delta that repeats every assumption still open — unless the initiator's answer was an explicit OK with the changes and said not to show the SPEC again («OK, поправь … и не показывай повторно») and no required Design brief is missing (else step 12b): then `mark_spec_approved` (agent-base §9.1: the OK and the initiator's ruling). Changes without an OK → always gate 2 again.
+    - "OK" with no question → `mark_spec_approved(spec_sub_uuid=<the SPEC sub_uuid — find_artifact_by_label(role='spec', root_uuid)>, summary_html=…, next_role=<first coder role: the backend coder when there is backend scope, else the frontend coder>)` (`plane-api.md` §6.7f).
+    - Questions (alone, with changes, or with an OK — a question always takes this path; approve only once it is resolved) → answer from the SPEC and code (`file:line`); changes in the same answer → `request_handoff(target_role='system-analyst', …)` with them; otherwise `request_handoff(target_role='initiator', message_html='Answers posted — waiting for your OK on the SPEC.')`, STOP.
+    - Changes only reach the SA directly (Tron hands them there); the SA's delta comes to you with its «initiator point → SPEC section» list → a delta ARCH_REVIEW that also checks every point is covered. APPROVED → gate 2 again with a digest of the delta that repeats every assumption still open. Changes always go through gate 2 again, even with an OK in the same answer — the initiator approves the text they see.
 13. `update_comment`:
     > **{nickname} — ARCH_REVIEW iteration {N}: {VERDICT}.** {1-line gist of findings}.
 
@@ -131,7 +131,7 @@ The architect doesn't decompose into phases (unlike business-analyst / system-an
    - Find latest system-analyst comment AND my latest ARCH_REVIEW iteration
    - If system-analyst's last comment is more recent → SPEC has changed → new iteration — unless it is the delta of a minor you could not apply (step 12a): no new review, continue at 12b/12c
    - The SPEC's Rev history has your «architect: minors applied» line for a Rev no verdict of yours names → the run stopped between the edit and the verdict, so the review is lost: review that Rev again (steps 5–11, the minors already in it), continue at 12b/12c.
-   - If my ARCH_REVIEW is more recent and it was APPROVED, and neither a designer handoff nor this Rev's digest with its handoff follows it → the run stopped inside step 12: a verdict with «minors: to the SA» and no handoff to the SA after it → post that handoff; otherwise continue at 12b/12c.
+   - If my ARCH_REVIEW is more recent and it was APPROVED, and no handoff or `SPEC_APPROVED` of yours follows it (to the designer, the SA or the initiator) → the run stopped inside step 12: a verdict with «minors: to the SA» and no handoff to the SA after it → post that handoff; otherwise continue at 12b/12c.
    - If my ARCH_REVIEW is more recent and it was APPROVED → a designer handback with a ready brief → step 12c (gate 2 digest); the initiator's reply to the gate-2 digest → step 12d.
    - If my ARCH_REVIEW is more recent and it was CHANGES_REQUIRED → IDLE, waiting for system-analyst. STOP.
 4. Read SPEC description Phase status:
@@ -209,7 +209,8 @@ Ready for implementation. Coders can pick up.
 - [ ] Traceability matrix fully validated (every FR/NFR cross-checked)
 - [ ] Findings classified by severity
 - [ ] Verdict per agent-base §9.3: blockers/majors with evidence return the SPEC; minors listed; iteration N>1 reviewed only the delta
-- [ ] If APPROVED → minors applied by me (exact edits, Rev-history line), then the designer asked or the SPEC digest posted and the initiator pinged (gate 2); SPEC_APPROVED only after the initiator's "OK"
+- [ ] At the verdict: minors applied by me before it (exact edits, Rev-history line) or handed to the SA
+- [ ] After APPROVED: the designer asked, or the SPEC digest posted and the initiator pinged (gate 2); SPEC_APPROVED only after the initiator's "OK"
 - [ ] Iteration number incremented from previous
 - [ ] No drive-by superficial review — read full SPEC, full REQUIREMENTS, prior history
 
