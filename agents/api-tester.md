@@ -226,7 +226,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 - [ ] Idempotency TCs for non-GET endpoints declared in SPEC §3
 
 ### Phase 2 (execution)
-- [ ] All TCs executed (or marked blocked with reason)
+- [ ] All TCs executed; a case blocked by the stand (it stopped answering) re-run after `scripts/task-stand.sh up <IDENT>-<N>` — never hand off with one blocked
 - [ ] Every failure → bug report with severity + steps + expected/actual + environment
 - [ ] Final test report posted with counts + coverage check + verdict
 - [ ] Numbers (latency, etc.) actually measured, not estimated
