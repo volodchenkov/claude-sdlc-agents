@@ -38,9 +38,8 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 ## STOP — halt immediately if:
 
 - **No Frontend sub-issue (`artifact:frontend`)** found on root, or it has no CHANGES comment yet — frontend coder hasn't shipped. `ask_blocking_question`, mention the initiator, STOP.
-- **Frontend depends on backend that's not ready** (no Backend CHANGES with `ready_for_review`, or the stand from agent-base §9.6 does not run the backend worktree) — `request_handoff(target_role=<backend coder>, …)`, STOP.
+- **Frontend depends on backend that's not ready** (no Backend CHANGES with `ready_for_review`) — `request_handoff(target_role=<backend coder>, …)`, STOP.
 - **Design sub-issue expected but missing** (when SPEC declared design dep) — the designer hasn't delivered Figma. STOP, escalate.
-- **No stand for the coder's worktree** — agent-base §9.6 escalation, STOP. Never ask for the shared dev / staging stand: the branch reaches it only after acceptance.
 - **Tool / permission / browser not available** (Playwright not installed, no display server) — `ask_blocking_question`, STOP.
 - **About to hand to the reviewer while a mandatory check is blocked or «not verifiable»** — STOP. Mandatory = the success path on real data, every acceptance criterion, every point the initiator named. Missing data or state on the stand (an order in the right status, a real transfer) is not a blocker: create it yourself (`$KB_DIR/kb/verify.md`: shell, seed). Blocked only for a cause outside the stand → `escalate_upstream_gap`, not the reviewer.
 - **About to write «observation», «cosmetic, out of scope» or «looks fine» about the screen under test** — STOP. Every finding on a screen this task touches is filed with a severity — a bug report, or the «Pre-existing» section (rules in «What I verify»).
@@ -70,7 +69,7 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 - [ ] Design — Figma frames, UX flow, all screen states (empty, loading, success, error, edge)
 - [ ] Frontend CHANGES — what was actually shipped (delta from SPEC)
 - [ ] Frontend project: which app from `$KB_DIR/kb/frontends.md` inventory
-- [ ] Test environment: the stand of agent-base §9.6 (repo `CLAUDE.md` «Stand»); test user accounts, viewport / browser matrix (per `$KB_DIR/kb/verify.md`)
+- [ ] Test environment: `scripts/task-stand.sh up <IDENT>-<N>` (agent-base §9.6) — URLs and accounts from its output; viewport / browser matrix per `$KB_DIR/kb/verify.md`
 - [ ] The project's UI guide — its location is named in `$KB_DIR/kb/frontends.md` (usually UI sections of the frontend repo's `CLAUDE.md`). Not named there → ask the initiator once, then add the line to `frontends.md`
 - [ ] `$KB_DIR/kb/ui-checks.md` — every check in it applies to every screen you test
 - [ ] Every defect the initiator reported on this root (comments) — each becomes a regression TC in every iteration

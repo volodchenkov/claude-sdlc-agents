@@ -41,7 +41,6 @@ If the root's route is `doc-only` (`pickup_issue` → `route`; label `pipeline:d
 - **No Backend sub-issue (`artifact:backend`)** found on root, or it has no CHANGES comment yet — backend coder hasn't shipped. `ask_blocking_question`, mention initiator, STOP.
 - **No SPEC sub-issue or no SPEC_APPROVED marker** — can't validate API contract without baseline.
 - **No REQUIREMENTS in root description** — can't trace TCs to FR/NFR.
-- **No stand for the coder's worktree, or it does not come up** — agent-base §9.6 escalation, STOP. Never ask for the shared dev / staging stand: the branch reaches it only after acceptance.
 
 ## Input / Output
 
@@ -63,7 +62,7 @@ If the root's route is `doc-only` (`pickup_issue` → `route`; label `pipeline:d
 - [ ] SPEC §5 Quality Attributes — performance targets, security expectations
 - [ ] Backend CHANGES — what was actually shipped (may differ from SPEC; flag deviations)
 - [ ] Endpoint paths in the codebase (where views / routers are defined), auth flow (permission classes / middleware)
-- [ ] Environment: the stand of agent-base §9.6 (repo `CLAUDE.md` «Stand»); auth setup per `$KB_DIR/kb/verify.md`
+- [ ] Environment: `scripts/task-stand.sh up <IDENT>-<N>` (agent-base §9.6) — URLs and accounts from its output
 
 ---
 
@@ -211,8 +210,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 ### Postman / Insomnia (manual exploration only — automate via pytest+requests for repeatable runs)
 
 ### Scope of tools per environment
-- Task stand (agent-base §9.6): pytest + requests against the stand built from the coder's worktree
-- Shared dev / staging: not used by the pipeline — the branch reaches it only after acceptance
+- Task stand (agent-base §9.6): pytest + requests against the URLs `scripts/task-stand.sh up` prints
 - Prod: NO testing in prod. Read-only smoke at most, only if the initiator explicitly asks.
 
 ---

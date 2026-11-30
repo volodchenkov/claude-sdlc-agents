@@ -409,10 +409,16 @@ The initiator reads digests, not full artifacts. Post one comment, ≤40 lines, 
 
 ### 9.6 Stand — where testers run the code
 
-API and browser tests run against a stand built from the coder's worktree. Commands come from the **«Stand»** section of the repo `CLAUDE.md`. No such section, one that sends the branch to a shared stand (dev, staging) before acceptance, or one whose compose resources are shared with another stack (a fixed `container_name`, an `external` volume or network the section does not override per worktree) → `escalate_upstream_gap` ("no stand commands for worktrees") and stop — never ask for the shared stand: the branch reaches it only after the initiator accepts the result. Never improvise a stand with ad-hoc docker / ssh / kubectl commands. Before escalating, look for the repo's own compose files (`local.yml`, `local.e2e.yml`, `docker-compose*.yml`, `compose*.yml`); if one brings the app up, put a ready «Stand» section in the escalation — exact commands with a per-worktree compose project name, ports, and container / volume / network names (a fixed `container_name` or `external` volume in the compose file is shared whatever the project name — override it), so it never touches the shared stack — so the initiator adds it once and every later run just uses it. A missing system package or tool on the host (a library for PDF, a browser dependency) is the same kind of gap: never `sudo apt`, never edit `/etc` — machines change only through the `ops` repo; report it in the escalation and list what it blocks.
+Testers run every check on the task stand — the app built from the coders' worktrees on the pipeline host. One command from the backend repo:
 
-❌ QSALE-132: qa-server «Stand» said «testers run on the dev stand»; ui-tester asked the initiator to deploy the branches to dev and create users there.
-✅ The same «Stand» → `escalate_upstream_gap` with a ready per-worktree section built from `local.yml`; test users and data are created on that stand.
+```
+scripts/task-stand.sh up <IDENT>-<N>     # prints the stand's URLs and test accounts
+```
+
+`up` is the same stand for the whole task: every tester and the reviewer call it before each run and get the task's current code with the seed accounts in place; the script owns the stand's lifecycle (refresh, accounts, teardown). Work with the URLs and accounts it prints; create your own data for a check, never change or delete the seed accounts. The shared dev / staging stand is for accepted work only — testers never use it and never ask for it. Never build a stand by hand with docker / ssh / kubectl. `up` exits non-zero → `escalate_upstream_gap` with its output, STOP.
+
+❌ QSALE-132: ui-tester asked the initiator to deploy the branches to dev and create users there.
+✅ ui-tester runs `scripts/task-stand.sh up QSALE-132`, logs in with the printed account, creates the promo it needs.
 
 ### 9.6a Who calls the reviewer
 
