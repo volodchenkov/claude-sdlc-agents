@@ -2,7 +2,7 @@
 
 > The canonical pipeline protocol shipped with the `plane-operations` skill.
 > Agents reference this document by §-anchor (e.g. "§7 Re-entry").
-> All Plane interactions go through `mcp__plane-<workspace_slug>__*` MCP tools — no `curl` / direct REST.
+> All Plane interactions go through the `mcp__plane-tower__*` operations in the agent's `tools:` line — no `curl` / direct REST. Raw `mcp__plane-<workspace>__*` calls in this document only show what the tower does underneath (§6).
 
 ---
 
@@ -623,7 +623,7 @@ Every agent run is one of: first run, continuation, rework, or idle. Algorithm:
 
 **Idempotency:** on continuation/rework — never create a second sub-issue, never post a fresh startup comment. Reuse the existing ones.
 
-**Reviewers (final reviewer + architect) skip steps 4a/4b — they have no own sub-issue.** The architect also re-enters on an **unchanged** SPEC for a designer handback or the initiator's gate-2 reply (`architect.md` steps 12b/12c). They detect re-entry by reading their own previous review comments (markers `REVIEW (iter N)` / `ARCH_REVIEW (iter N)`) on the artifact they're reviewing (§6.7b). New iteration if and only if the artifact has changed since the last review.
+**Reviewers (final reviewer + architect) skip steps 4a/4b — they have no own sub-issue.** The architect also re-enters on an **unchanged** SPEC for a designer handback or the initiator's gate-2 reply (`architect.md` steps 12c/12d). They detect re-entry by reading their own previous review comments (markers `REVIEW (iter N)` / `ARCH_REVIEW (iter N)`) on the artifact they're reviewing (§6.7b). New iteration if and only if the artifact has changed since the last review — the architect's own minor edits after its APPROVED (`architect.md` step 12a), and the SA's delta of minors the architect handed over, are not a change
 
 Phase-decomposed agents (BA, SA) layer a "Phase status" checklist inside the description on top of this. The first `[ ]` marks the next phase; their role prompt defines per-phase entry/exit.
 

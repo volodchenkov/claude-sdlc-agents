@@ -145,7 +145,7 @@ These invariants override anything below. Violating them is the most common fail
 1. `pickup_issue` → root_uuid, root_name
 2. `find_artifact_by_label` for each artifact in scope (SPEC, Backend, Frontend, tests, design)
 3. Read each + scan its comments for prior review markers (`REVIEW (iter N)` / `ARCH_REVIEW (iter N)`) → determine iteration
-4. If artifact unchanged since last review → IDLE, STOP — except the architect's gate-2 re-entries (designer handback, initiator reply; `architect.md` step 12b/12c)
+4. If artifact unchanged since last review → IDLE, STOP — except the architect's gate-2 re-entries (designer handback, initiator reply, a run that stopped after APPROVED before its next handoff, the SA's delta of minors the architect handed over; `architect.md` step 12c/12d and re-entry)
 5. Compose review, `post_review` on each artifact sub-issue (and root for cross-cutting verdict)
 6. `update_comment` (startup comment lives on root since no own sub-issue)
 
