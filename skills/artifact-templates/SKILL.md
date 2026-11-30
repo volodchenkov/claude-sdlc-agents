@@ -566,7 +566,7 @@ Test cases and scope are fixed once the plan is written; changing them = new ite
 - Test level: System (REST API for the api-tester / E2E UI for the ui-tester)
 - Test types: Functional + {non-functional types relevant: performance, accessibility, security}
 - Tools: {curl / pytest+requests / Postman / Playwright / manual browser / axe-core for a11y}
-- Environment: {task stand per agent-base §9.6: compose project + URL}
+- Environment: {task stand per agent-base §9.6: stand id (compose project or other) + URL}
 
 ## Test cases
 
@@ -734,7 +734,7 @@ One subsection per material change in CHANGES. APPROVED requires at least one po
 
 ### {endpoint / task / page / migration / CLI — short label}
 - Surface: {e.g. `POST /api/v1/transactions/` / `tasks.import_blockchain_batch` / `/transactions` list page / migration `wallets.0042_add_status` / `manage.py rebuild_balances`}
-- Environment: {task stand per agent-base §9.6: compose project + URL}
+- Environment: {task stand per agent-base §9.6: stand id (compose project or other) + URL}
 - Invocation:
   ```bash
   {curl ... | manage.py ... | playwright run ... | screenshot URL}
