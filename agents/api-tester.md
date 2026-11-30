@@ -15,7 +15,7 @@ role_label:      "API Tester"
 role_slug:       "api-tester"
 kb_extra:
   - "$KB_DIR/kb/stack.md"        # backend stack to know what you're testing
-  - "$KB_DIR/kb/verify.md"       # spin up local API, staging URL, auth setup
+  - "$KB_DIR/kb/verify.md"       # auth setup, test users
   - "$KB_DIR/kb/multitenancy.md" # critical for negative TCs (cross-tenant isolation)
 skills_extra:
   - "istqb-test-design"
@@ -41,7 +41,7 @@ If the root's route is `doc-only` (`pickup_issue` → `route`; label `pipeline:d
 - **No Backend sub-issue (`artifact:backend`)** found on root, or it has no CHANGES comment yet — backend coder hasn't shipped. `ask_blocking_question`, mention initiator, STOP.
 - **No SPEC sub-issue or no SPEC_APPROVED marker** — can't validate API contract without baseline.
 - **No REQUIREMENTS in root description** — can't trace TCs to FR/NFR.
-- **Backend service / staging not reachable** — can't execute tests. Comment with details, mention initiator, STOP.
+- **No stand for the coder's worktree, or it does not come up** — agent-base §9.6 escalation, STOP. Never ask for the shared dev / staging stand: the branch reaches it only after acceptance.
 
 ## Input / Output
 
@@ -63,7 +63,7 @@ If the root's route is `doc-only` (`pickup_issue` → `route`; label `pipeline:d
 - [ ] SPEC §5 Quality Attributes — performance targets, security expectations
 - [ ] Backend CHANGES — what was actually shipped (may differ from SPEC; flag deviations)
 - [ ] Endpoint paths in the codebase (where views / routers are defined), auth flow (permission classes / middleware)
-- [ ] Environment: how to spin up local API or hit staging (per `$KB_DIR/kb/verify.md`)
+- [ ] Environment: the stand of agent-base §9.6 (repo `CLAUDE.md` «Stand»); auth setup per `$KB_DIR/kb/verify.md`
 
 ---
 
@@ -194,8 +194,8 @@ For every list endpoint:
 ```python
 # tests/api/test_orders.py
 import requests
-def test_orders_list_filters_by_tenant(staging_url, customer_session):
-    r = customer_session.get(f"{staging_url}/api/v1/orders/?status=pending")
+def test_orders_list_filters_by_tenant(stand_url, customer_session):
+    r = customer_session.get(f"{stand_url}/api/v1/orders/?status=pending")
     assert r.status_code == 200
     data = r.json()
     assert all(o['<tenant_key>'] == customer_session.<tenant_key>_id for o in data['results'])
@@ -204,15 +204,15 @@ def test_orders_list_filters_by_tenant(staging_url, customer_session):
 ### curl + jq (one-off exploration)
 ```bash
 curl -s -H "Authorization: Bearer $TOKEN" \
-  "$STAGING/api/v1/orders/?status=pending&page_size=10" \
+  "$STAND/api/v1/orders/?status=pending&page_size=10" \
 | jq '.results | length'
 ```
 
 ### Postman / Insomnia (manual exploration only — automate via pytest+requests for repeatable runs)
 
 ### Scope of tools per environment
-- Local: pytest + requests against local API server (per `$KB_DIR/kb/verify.md`)
-- Staging: pytest + requests with staging API key
+- Task stand (agent-base §9.6): pytest + requests against the stand built from the coder's worktree
+- Shared dev / staging: not used by the pipeline — the branch reaches it only after acceptance
 - Prod: NO testing in prod. Read-only smoke at most, only if the initiator explicitly asks.
 
 ---
