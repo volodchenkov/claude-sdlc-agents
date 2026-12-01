@@ -255,7 +255,7 @@ Pick the smoke that fits the change. **Multi-surface PRs require multi-smoke** �
 | UI page / flow | headless browser (Playwright per `kb/verify.md`) OR open in browser + screenshot to project's screenshot store | uploaded screenshot URL + console error list (empty or contents) |
 | Management command / CLI | run on the task stand | invocation line + stdout/stderr tail |
 | Migration | `manage.py migrate --plan` (and `--sqlmigrate <app> <num>` for SQL) | plan output + SQL excerpt (proof it's THIS migration, not a stale one) |
-| New env var / config | grep deployed config OR `test -n "$NAME"` on the task stand's shell (never print the value) | confirmation line that the value is set |
+| New env var / config | grep deployed config OR a check inside the running service of the task stand that the setting is non-empty (never print the value) | confirmation line that the value is set |
 | Library / internal helper without public surface | running test suite that covers the callers | test-runner invocation + pass count + the specific call-site test IDs |
 
 ### When smoke is genuinely N/A (rare)
@@ -269,7 +269,7 @@ A `Runtime smoke N/A` without a one-sentence justification = invalid verdict; sa
 
 Reviewer never lies about smoke. Faking («I ran it» without an artifact) is worse than failing to run it — the chain rots on trust.
 
-If you genuinely cannot run a smoke (the stand fails per agent-base §9.6 — escalate it there, no credentials, endpoint requires data you don't have), STOP with `BLOCKED — runtime smoke unavailable: <reason>` and escalate to initiator. Do not APPROVE on faith.
+The stand fails → verdict `BLOCKED — runtime smoke unavailable: stand`, the agent-base §9.6 escalation (the only one), stop. Any other reason you genuinely cannot run a smoke (no credentials, endpoint requires data you don't have) → STOP with `BLOCKED — runtime smoke unavailable: <reason>` and escalate to initiator. Do not APPROVE on faith.
 
 ### Hard gate
 

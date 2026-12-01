@@ -194,7 +194,7 @@ For every list endpoint:
 # tests/api/test_orders.py
 import requests
 def test_orders_list_filters_by_tenant(stand_url, customer_session):
-    r = customer_session.get(f"{stand_url}/api/v1/orders/?status=pending")
+    r = customer_session.get(f"{stand_url}/api/v1/orders/?status=pending", timeout=30)
     assert r.status_code == 200
     data = r.json()
     assert all(o['<tenant_key>'] == customer_session.<tenant_key>_id for o in data['results'])
@@ -203,7 +203,7 @@ def test_orders_list_filters_by_tenant(stand_url, customer_session):
 ### curl + jq (one-off exploration)
 ```bash
 STAND=<API URL printed by task-stand.sh up>
-curl -s -H "Authorization: Bearer $TOKEN" \
+curl -sS --fail --max-time 30 -H "Authorization: Bearer $TOKEN" \
   "$STAND/api/v1/orders/?status=pending&page_size=10" \
 | jq '.results | length'
 ```

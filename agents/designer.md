@@ -158,7 +158,7 @@ After gate 2 (the initiator's OK on the SPEC digest that includes your brief) �
 
 1. Read Frontend sub-issue description (PLAN) + CHANGES comment
 2. Read Design sub-issue brief (your own prior work)
-3. Open the task stand (`task-stand.sh up <IDENT>-<N>`, agent-base §9.6) in the browser, or read the implementation files directly
+3. Open the task stand (`task-stand.sh up <IDENT>-<N>`, agent-base §9.6) in the browser; `up` failing → the §9.6 escalation, stop. No browser available → read the implementation files, and the review says the screens were not opened: no verdict on visual behaviour
 4. Review against the brief:
    - All 8 states present per screen?
    - Nielsen 10 — any heuristics violated?
