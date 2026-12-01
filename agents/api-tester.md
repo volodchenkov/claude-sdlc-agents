@@ -202,6 +202,7 @@ def test_orders_list_filters_by_tenant(stand_url, customer_session):
 
 ### curl + jq (one-off exploration)
 ```bash
+set -o pipefail
 STAND=<API URL printed by task-stand.sh up>
 curl -sS --fail --max-time 30 -H "Authorization: Bearer $TOKEN" \
   "$STAND/api/v1/orders/?status=pending&page_size=10" \

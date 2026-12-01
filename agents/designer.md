@@ -195,7 +195,7 @@ After gate 2 (the initiator's OK on the SPEC digest that includes your brief) �
 
 6. `update_comment` (in your Design sub-issue, where comment_id was saved):
    > **{nickname} — UX review iteration {N}: {VERDICT}.** {N} findings ({B} blockers / {M} majors / {Mn} minors).
-7. Route per agent-base §9.3: blocker / major → `request_handoff(target_role=<frontend coder>, …)`; minors only → `request_handoff(target_role=<frontend coder>, message_html='UX: minor fixes only — fix all, then hand to reviewer.')`; clean → `request_handoff(target_role='reviewer', message_html='UX review APPROVED.')`. STOP
+7. Route per agent-base §9.3: blocker / major → `request_handoff(target_role=<frontend coder>, …)`; minors only → `request_handoff(target_role=<frontend coder>, message_html='UX: minor fixes only — fix all, then hand to reviewer.')`; clean → `request_handoff(target_role='reviewer', message_html='UX review APPROVED.')` — only after the screens were opened on the stand (step 3); a file-only review → the same handoff to the reviewer with `message_html='UX review: files only, screens not opened — no UX verdict; the reviewer's runtime smoke opens them.'`. STOP
 
 ---
 
