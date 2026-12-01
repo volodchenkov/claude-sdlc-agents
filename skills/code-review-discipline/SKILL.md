@@ -250,7 +250,7 @@ Pick the smoke that fits the change. **Multi-surface PRs require multi-smoke** �
 
 | Changed surface | Smoke | Attach to REVIEW body |
 |---|---|---|
-| REST endpoint | `curl` against the task stand (agent-base §9.6: `scripts/task-stand.sh up`, accounts from its output) hitting the actual endpoint — happy path AND one error path | request line + response status + response body excerpt (PII redacted) |
+| REST endpoint | `curl` against the task stand (agent-base §9.6: `task-stand.sh up`, accounts from its output) hitting the actual endpoint — happy path AND one error path | request line + response status + response body excerpt (PII redacted) |
 | Celery / background task | trigger the task on the task stand (`manage.py` / queue inspector / Flower) | task name + scheduled-at + terminal state + 2-line worker log excerpt |
 | UI page / flow | headless browser (Playwright per `kb/verify.md`) OR open in browser + screenshot to project's screenshot store | uploaded screenshot URL + console error list (empty or contents) |
 | Management command / CLI | run on the task stand | invocation line + stdout/stderr tail |
@@ -269,7 +269,7 @@ A `Runtime smoke N/A` without a one-sentence justification = invalid verdict; sa
 
 Reviewer never lies about smoke. Faking («I ran it» without an artifact) is worse than failing to run it — the chain rots on trust.
 
-If you genuinely cannot run a smoke (`scripts/task-stand.sh up` fails, no credentials, endpoint requires data you don't have), STOP with `BLOCKED — runtime smoke unavailable: <reason>` and escalate to initiator. Do not APPROVE on faith.
+If you genuinely cannot run a smoke (the stand fails per agent-base §9.6 — escalate it there, no credentials, endpoint requires data you don't have), STOP with `BLOCKED — runtime smoke unavailable: <reason>` and escalate to initiator. Do not APPROVE on faith.
 
 ### Hard gate
 

@@ -62,7 +62,7 @@ If the root's route is `doc-only` (`pickup_issue` → `route`; label `pipeline:d
 - [ ] SPEC §5 Quality Attributes — performance targets, security expectations
 - [ ] Backend CHANGES — what was actually shipped (may differ from SPEC; flag deviations)
 - [ ] Endpoint paths in the codebase (where views / routers are defined), auth flow (permission classes / middleware)
-- [ ] Environment: `scripts/task-stand.sh up <IDENT>-<N>` (agent-base §9.6) — URLs and accounts from its output
+- [ ] Environment: `task-stand.sh up <IDENT>-<N>` (agent-base §9.6) — URLs and accounts from its output
 
 ---
 
@@ -202,6 +202,7 @@ def test_orders_list_filters_by_tenant(stand_url, customer_session):
 
 ### curl + jq (one-off exploration)
 ```bash
+STAND=<API URL printed by task-stand.sh up>
 curl -s -H "Authorization: Bearer $TOKEN" \
   "$STAND/api/v1/orders/?status=pending&page_size=10" \
 | jq '.results | length'
@@ -210,7 +211,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 ### Postman / Insomnia (manual exploration only — automate via pytest+requests for repeatable runs)
 
 ### Scope of tools per environment
-- Task stand (agent-base §9.6): pytest + requests against the URLs `scripts/task-stand.sh up` prints
+- Task stand (agent-base §9.6): pytest + requests against the URLs `task-stand.sh up` prints
 - Prod: NO testing in prod. Read-only smoke at most, only if the initiator explicitly asks.
 
 ---
@@ -226,7 +227,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 - [ ] Idempotency TCs for non-GET endpoints declared in SPEC §3
 
 ### Phase 2 (execution)
-- [ ] All TCs executed; a case blocked by the stand (it stopped answering) re-run after `scripts/task-stand.sh up <IDENT>-<N>` — never hand off with one blocked
+- [ ] All TCs executed; a case blocked by the stand (it stopped answering) re-run after `task-stand.sh up <IDENT>-<N>` — never hand off with one blocked
 - [ ] Every failure → bug report with severity + steps + expected/actual + environment
 - [ ] Final test report posted with counts + coverage check + verdict
 - [ ] Numbers (latency, etc.) actually measured, not estimated

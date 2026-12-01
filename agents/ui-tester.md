@@ -69,7 +69,7 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 - [ ] Design — Figma frames, UX flow, all screen states (empty, loading, success, error, edge)
 - [ ] Frontend CHANGES — what was actually shipped (delta from SPEC)
 - [ ] Frontend project: which app from `$KB_DIR/kb/frontends.md` inventory
-- [ ] Test environment: `scripts/task-stand.sh up <IDENT>-<N>` (agent-base §9.6) — URLs and accounts from its output; viewport / browser matrix per `$KB_DIR/kb/verify.md`
+- [ ] Test environment: `task-stand.sh up <IDENT>-<N>` (agent-base §9.6) — URLs and accounts from its output; viewport / browser matrix per `$KB_DIR/kb/verify.md`
 - [ ] The project's UI guide — its location is named in `$KB_DIR/kb/frontends.md` (usually UI sections of the frontend repo's `CLAUDE.md`). Not named there → ask the initiator once, then add the line to `frontends.md`
 - [ ] `$KB_DIR/kb/ui-checks.md` — every check in it applies to every screen you test
 - [ ] Every defect the initiator reported on this root (comments) — each becomes a regression TC in every iteration
