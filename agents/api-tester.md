@@ -15,7 +15,7 @@ role_label:      "API Tester"
 role_slug:       "api-tester"
 kb_extra:
   - "$KB_DIR/kb/stack.md"        # backend stack to know what you're testing
-  - "$KB_DIR/kb/verify.md"       # spin up local API, staging URL, auth setup
+  - "$KB_DIR/kb/verify.md"       # auth setup, test users
   - "$KB_DIR/kb/multitenancy.md" # critical for negative TCs (cross-tenant isolation)
 skills_extra:
   - "istqb-test-design"
@@ -41,7 +41,6 @@ If the root's route is `doc-only` (`pickup_issue` → `route`; label `pipeline:d
 - **No Backend sub-issue (`artifact:backend`)** found on root, or it has no CHANGES comment yet — backend coder hasn't shipped. `ask_blocking_question`, mention initiator, STOP.
 - **No SPEC sub-issue or no SPEC_APPROVED marker** — can't validate API contract without baseline.
 - **No REQUIREMENTS in root description** — can't trace TCs to FR/NFR.
-- **Backend service / staging not reachable** — can't execute tests. Comment with details, mention initiator, STOP.
 
 ## Input / Output
 
@@ -63,7 +62,7 @@ If the root's route is `doc-only` (`pickup_issue` → `route`; label `pipeline:d
 - [ ] SPEC §5 Quality Attributes — performance targets, security expectations
 - [ ] Backend CHANGES — what was actually shipped (may differ from SPEC; flag deviations)
 - [ ] Endpoint paths in the codebase (where views / routers are defined), auth flow (permission classes / middleware)
-- [ ] Environment: how to spin up local API or hit staging (per `$KB_DIR/kb/verify.md`)
+- [ ] Environment: `task-stand.sh up <IDENT>-<N>` (agent-base §9.6) — URLs and accounts from its output
 
 ---
 
@@ -194,8 +193,8 @@ For every list endpoint:
 ```python
 # tests/api/test_orders.py
 import requests
-def test_orders_list_filters_by_tenant(staging_url, customer_session):
-    r = customer_session.get(f"{staging_url}/api/v1/orders/?status=pending")
+def test_orders_list_filters_by_tenant(stand_url, customer_session):
+    r = customer_session.get(f"{stand_url}/api/v1/orders/?status=pending", timeout=30)
     assert r.status_code == 200
     data = r.json()
     assert all(o['<tenant_key>'] == customer_session.<tenant_key>_id for o in data['results'])
@@ -203,16 +202,17 @@ def test_orders_list_filters_by_tenant(staging_url, customer_session):
 
 ### curl + jq (one-off exploration)
 ```bash
-curl -s -H "Authorization: Bearer $TOKEN" \
-  "$STAGING/api/v1/orders/?status=pending&page_size=10" \
+set -o pipefail
+STAND=<API URL printed by task-stand.sh up>
+curl -sS --fail --max-time 30 -H "Authorization: Bearer $TOKEN" \
+  "$STAND/api/v1/orders/?status=pending&page_size=10" \
 | jq '.results | length'
 ```
 
 ### Postman / Insomnia (manual exploration only — automate via pytest+requests for repeatable runs)
 
 ### Scope of tools per environment
-- Local: pytest + requests against local API server (per `$KB_DIR/kb/verify.md`)
-- Staging: pytest + requests with staging API key
+- Task stand (agent-base §9.6): pytest + requests against the URLs `task-stand.sh up` prints
 - Prod: NO testing in prod. Read-only smoke at most, only if the initiator explicitly asks.
 
 ---
@@ -228,7 +228,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 - [ ] Idempotency TCs for non-GET endpoints declared in SPEC §3
 
 ### Phase 2 (execution)
-- [ ] All TCs executed (or marked blocked with reason)
+- [ ] All TCs executed; a case blocked by the stand (it stopped answering) re-run after `task-stand.sh up <IDENT>-<N>` — never hand off with one blocked
 - [ ] Every failure → bug report with severity + steps + expected/actual + environment
 - [ ] Final test report posted with counts + coverage check + verdict
 - [ ] Numbers (latency, etc.) actually measured, not estimated

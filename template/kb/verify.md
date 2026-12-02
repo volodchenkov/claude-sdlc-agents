@@ -36,6 +36,19 @@ After all PLAN steps complete, agents run these in order:
 
 Report actual command output in CHANGES "Verification" section. Don't claim "passed" without seeing it.
 
+## Task stand (testers)
+
+Testers run on a stand of the task's own, built from its worktrees on the pipeline host (agent-base §9.6). The backend repo provides one command, `scripts/task-stand.sh`; its `CLAUDE.md` gives the absolute path of the main checkout's copy, which agents call from anywhere (the script finds the task's backend and frontend worktrees by name, else runs `<base>` in its own checkout and says so — agents treat a part their task changed running from `<base>` as a gap, agent-base §9.6):
+
+```
+<absolute path>/task-stand.sh up <IDENT>-<N>     # free slot and ports, every service from the task's worktrees, waits until healthy, seeds, prints URLs and test accounts
+<absolute path>/task-stand.sh down <IDENT>-<N>   # removes the stand and its volumes (the session that merges the task)
+```
+
+One stand per task: `up` takes a per-task lock; on a running stand it keeps the data, applies the branch's pending migrations first, then rebuilds / restarts the services whose worktree changed since the last `up` and re-runs the idempotent seed (restores the seed accounts — present, active, with the credentials the seed sets — touches nothing else); a refresh, a reseed or `down` never touches the stand while another agent's run on it is in progress, and every wait (health, build) has a deadline that ends `up` non-zero with the step that failed (the script tracks runs; how is the script's design), same ports — so testers and the reviewer calling it at once or again test the current code on the same stand. Every container, volume and network name carries the task, so `down` removes only this stand. Any failed step exits non-zero with the reason. Test accounts are ensured by the seed command (`manage.py seed_e2e` or the stack's equivalent) on every `up`, so they always exist. They live only there and in the output of `up`; here list their roles and logins for people — never passwords or codes (no secrets in the KB) — and change this line in the same commit as the seed.
+
+- Accounts: `<role> — <login>` (fill in; credentials come from the output of `up`)
+
 ## Activation prerequisites
 
 Most commands need a virtualenv / nvm / poetry shell active. Document:

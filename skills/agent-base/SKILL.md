@@ -409,7 +409,18 @@ The initiator reads digests, not full artifacts. Post one comment, ≤40 lines, 
 
 ### 9.6 Stand — where testers run the code
 
-API and browser tests run against a stand built from the coder's worktree. Commands come from the **«Stand»** section of the repo `CLAUDE.md`. No such section → `escalate_upstream_gap` ("no stand commands for worktrees") and stop. Never improvise a stand with ad-hoc docker / ssh / kubectl commands. Before escalating, look for the repo's own compose files (`local.yml`, `local.e2e.yml`, `docker-compose*.yml`, `compose*.yml`); if one brings the app up, put a ready «Stand» section in the escalation — exact commands with a per-worktree compose project name and ports, so it never touches the shared stack — so the initiator adds it once and every later run just uses it. A missing system package or tool on the host (a library for PDF, a browser dependency) is the same kind of gap: never `sudo apt`, never edit `/etc` — machines change only through the `ops` repo; report it in the escalation and list what it blocks.
+Testers run every check on the task stand — the app built from the coders' worktrees on the pipeline host. One command, run from anywhere by the absolute path the backend repo's `CLAUDE.md` gives for `task-stand.sh` (its Commands table and «Stand» section):
+
+```
+<absolute path>/task-stand.sh up <IDENT>-<N>     # finds the task's worktrees itself, prints the stand's URLs and test accounts
+```
+
+Everywhere in this plugin, `task-stand.sh` means that absolute path.
+
+`up` is the same stand for the whole task: every tester and the reviewer call it before each run and get the task's current code with the seed accounts in place; the script owns the stand's lifecycle (refresh, accounts, teardown). Work with the URLs and accounts it prints; create your own data for a check, never change or delete the seed accounts. The shared dev / staging stand is for accepted work only — testers never use it and never ask for it. Never build a stand by hand with docker / ssh / kubectl. The output names where each part runs from: a part this task changed running from `<base>` means the coder's worktree is missing or misnamed. That, no `task-stand.sh` path in the backend repo `CLAUDE.md`, or `up` exiting non-zero → `escalate_upstream_gap` with the output minus its accounts block, STOP.
+
+❌ QSALE-132: ui-tester asked the initiator to deploy the branches to dev and create users there.
+✅ ui-tester runs `<absolute path>/task-stand.sh up QSALE-132`, logs in with the printed account, creates the promo it needs.
 
 ### 9.6a Who calls the reviewer
 

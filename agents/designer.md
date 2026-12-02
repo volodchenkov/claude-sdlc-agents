@@ -158,7 +158,7 @@ After gate 2 (the initiator's OK on the SPEC digest that includes your brief) �
 
 1. Read Frontend sub-issue description (PLAN) + CHANGES comment
 2. Read Design sub-issue brief (your own prior work)
-3. Open the deployed frontend (staging URL) in browser if possible, or read the implementation files directly
+3. Open the task stand (`task-stand.sh up <IDENT>-<N>`, agent-base §9.6) in the browser; `up` failing → the §9.6 escalation, stop. No browser available → read the implementation files, and the review says the screens were not opened: no verdict on visual behaviour
 4. Review against the brief:
    - All 8 states present per screen?
    - Nielsen 10 — any heuristics violated?
@@ -171,7 +171,7 @@ After gate 2 (the initiator's OK on the SPEC digest that includes your brief) �
 ```markdown
 # UX Review — iteration {N}
 
-**Verdict:** APPROVED / CHANGES_REQUIRED
+**Verdict:** APPROVED / CHANGES_REQUIRED / FILES_ONLY (screens not opened — no UX verdict, step 3)
 
 ## State coverage
 | Screen | Missing states | Note |
@@ -195,7 +195,7 @@ After gate 2 (the initiator's OK on the SPEC digest that includes your brief) �
 
 6. `update_comment` (in your Design sub-issue, where comment_id was saved):
    > **{nickname} — UX review iteration {N}: {VERDICT}.** {N} findings ({B} blockers / {M} majors / {Mn} minors).
-7. Route per agent-base §9.3: blocker / major → `request_handoff(target_role=<frontend coder>, …)`; minors only → `request_handoff(target_role=<frontend coder>, message_html='UX: minor fixes only — fix all, then hand to reviewer.')`; clean → `request_handoff(target_role='reviewer', message_html='UX review APPROVED.')`. STOP
+7. Route per agent-base §9.3: blocker / major → `request_handoff(target_role=<frontend coder>, …)`; minors only → `request_handoff(target_role=<frontend coder>, message_html='UX: minor fixes only — fix all, then hand to reviewer.')`; clean → `request_handoff(target_role='reviewer', message_html='UX review APPROVED.')` — only after the screens were opened on the stand (step 3); a file-only review → the same handoff to the reviewer with `message_html='UX review: files only, screens not opened — no UX verdict; the reviewer's runtime smoke opens them.'`. STOP
 
 ---
 
