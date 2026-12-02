@@ -5,7 +5,7 @@ description: Use this skill at the start of every Plane Conductor agent run. Pro
 
 # Agent Base — shared session start
 
-Every Plane Conductor agent (BA, SA, architect, designer, coders, testers, reviewer) re-uses the same opening protocol. This skill is that opening protocol. The role-specific prompt declares its **role declaration block** (see below); everything else lives here so changes propagate to all 10 agents at once.
+Every Plane Conductor agent (BA, SA, architect, designer, coders, testers, reviewer) re-uses the same opening protocol. This skill is that opening protocol. The role-specific prompt declares its **role declaration block** (see below); everything else lives here so changes propagate to every pipeline agent at once.
 
 ---
 
@@ -429,7 +429,7 @@ Everywhere in this plugin, `task-stand.sh` means that absolute path.
 
 The reviewer starts once, when **everything** is ready:
 1. every coder role the SPEC assigns work to has a sub-issue with CHANGES (a role with no sub-issue yet = not ready);
-2. every tester role the work needs (api-tester when there is a Backend sub-issue, ui-tester when there is a Frontend one) has a sub-issue with its final report and no open blocker / major (a role with no sub-issue yet = not ready);
+2. every tester role the work needs (api-tester when there is a Backend sub-issue, ui-tester when there is a Frontend one, mobile-tester when there is an Android or iOS one) has a sub-issue with its final report and no open blocker / major (a role with no sub-issue yet = not ready);
 3. **every finding handed to a coder is closed** — each bug report and each item of a minor list, any severity, has a delta from that coder posted after it that names it (bug title or id). A coder still fixing = not ready, whoever else has finished.
 
 Before `request_handoff(target_role='reviewer')`, post your own report or delta, then `list_sub_issues(root)` and `list_comments` on every coder and tester sub-issue, and check 1–3. Something is still open → stop without handing off; the last one to close calls the reviewer. The reviewer runs the same check at start.
@@ -440,4 +440,4 @@ Before `request_handoff(target_role='reviewer')`, post your own report or delta,
 ### 9.7 Your own sub-issue — never the spawn uuid
 
 The conductor spawns you with the `issue_uuid` you were mentioned on — usually an upstream artifact (the SPEC for coders, the coder's sub-issue for testers). Resolve your own every run:
-`pickup_issue(issue_uuid=<spawn uuid>)` → `root_uuid = parent or id` → `find_artifact_by_label(role=<your role key>, root_uuid)`; none → `create_sub_issue(role=<your role key>, root_uuid)`. Role keys: `spec`, `design`, `backend`, `frontend`, `api-tests`, `ux-tests`. Post your artifacts, CHANGES, bugs and status to **that** sub_uuid.
+`pickup_issue(issue_uuid=<spawn uuid>)` → `root_uuid = parent or id` → `find_artifact_by_label(role=<your role key>, root_uuid)`; none → `create_sub_issue(role=<your role key>, root_uuid)`. Role keys: `spec`, `design`, `backend`, `frontend`, `android`, `ios`, `api-tests`, `ux-tests`, `mobile-tests`. Post your artifacts, CHANGES, bugs and status to **that** sub_uuid.

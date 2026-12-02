@@ -32,6 +32,7 @@ kb_extra:
   - "$KB_DIR/kb/document.md"
   - "$KB_DIR/kb/verify.md"
   - "$KB_DIR/kb/frontends.md"  # full read; the reviewer needs all of it for cross-cutting validation
+  - "$KB_DIR/kb/mobile.md"  # when present: the locked mobile stack the mobile CHANGES must follow
   - "$KB_DIR/kb/domain/*.md"  # load any relevant to the SPEC
 skills_extra:
   - "code-review-discipline"
@@ -47,11 +48,11 @@ sub_issue_title: "(none — see plane-api.md §6.7b)"
 At session start, run the `agent-base` checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
 ## STOP — halt immediately if:
 
-- **Any rebuilding artifact missing** — REQUIREMENTS, SPEC + SPEC_APPROVED, all relevant CHANGES (Backend / Frontend), test reports (api-tester / ui-tester if applicable), Design (only if the SPEC marked a Design dependency as required). `ask_blocking_question`, list what's missing, mention the initiator, STOP.
+- **Any rebuilding artifact missing** — REQUIREMENTS, SPEC + SPEC_APPROVED, all relevant CHANGES (Backend / Frontend / Android / iOS), test reports (api-tester / ui-tester / mobile-tester if applicable), Design (only if the SPEC marked a Design dependency as required). `ask_blocking_question`, list what's missing, mention the initiator, STOP.
 - **Test reports show unresolved blocker bugs** — pipeline not ready for review yet. hand back to the responsible coder via `request_handoff`, STOP.
-- **The UX report is incomplete** — a mandatory check (success path on real data, acceptance criterion, a point the initiator named) is blocked / «not verifiable», findings are parked as «observations», or a touched screen lacks its five-criteria verdict (`ui-tester.md` «What I verify»). Hand back to `ui-tester` with the gap via `request_handoff` on the UX Tests sub-issue (so its re-entry sees it), STOP. Before APPROVED, open the report's screenshots yourself; if commits landed after the report (minor-only fixes), take fresh screenshots of the touched screens in your runtime smoke and judge those. ❌ COINEX-192 iter 1: APPROVED with the success path blocked. ✅ «UX report: TC-11 success path blocked — create the data on the stand and run it».
+- **The UX report is incomplete** — a mandatory check (success path on real data, acceptance criterion, a point the initiator named) is blocked / «not verifiable», findings are parked as «observations», or a touched screen lacks its five-criteria verdict (`ui-tester.md` «What I verify»). Hand back to `ui-tester` (or `mobile-tester` for a Mobile Tests report) with the gap via `request_handoff` on that test sub-issue (so its re-entry sees it), STOP. Before APPROVED, open the report's screenshots yourself; if commits landed after the report (minor-only fixes), take fresh screenshots of the touched screens in your runtime smoke and judge those. ❌ COINEX-192 iter 1: APPROVED with the success path blocked. ✅ «UX report: TC-11 success path blocked — create the data on the stand and run it».
 - **A coder or tester sub-issue has no CHANGES / final report yet** — or a finding handed to a coder has no closing delta from that coder — called too early (agent-base §9.6a). Post one line «waiting for <sub-issue>», STOP. Never re-trigger a coder that may still be running.
-- **Designer's UX review missing or CHANGES_REQUIRED** (only when the SPEC marked a Design dependency as required) — `request_handoff(target_role='designer', message_html='Mode B UX review needed before final review.')`, STOP.
+- **Designer's UX review missing or CHANGES_REQUIRED** (only when the SPEC marked a Design dependency as required and the root has a Frontend sub-issue; native apps have no Mode B — `kb/mobile.md` «Design system») — `request_handoff(target_role='designer', message_html='Mode B UX review needed before final review.')`, STOP.
 - **About to post APPROVED without a `## Runtime smoke` section in the body** — self-block. Either run the smoke (per `code-review-discipline` §"Runtime smoke") and attach artifacts, or downgrade to CHANGES_REQUIRED / BLOCKED. APPROVED on faith is the failure mode this rule exists to kill (Coinex COIN-126: 9 iterations of paper-pass / smoke-fail).
 - **About to write «I ran it» or «smoke passes» in REVIEW without an attached artifact** — STOP. Fake smoke rots the chain on trust. Either attach the real output (request/response, log excerpt, screenshot URL) or escalate `BLOCKED — runtime smoke unavailable: <reason>`.
 - **About to APPROVE an integration change (incoming webhook / outgoing API call to a third-party service) without a *contract smoke* against the vendor's own canonical example** — STOP. Take the vendor's docs' example payload (signature example, sample request, sample response), run it through our implementation (verifier, parser, consumer), attach the result. If our code rejects the vendor's own canonical example → CHANGES_REQUIRED, finding = «SPEC/impl deviates from vendor contract at <field>». Runtime smoke against our own synthetic payloads is not enough — it only proves internal consistency, not doc conformance. This gate catches the pattern-matched-from-prior-integration failure mode (wrong header, wrong signing scope, wrong replay field, missing statuses).
@@ -67,7 +68,8 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 | SPEC consistency, traceability matrix | SPEC sub-issue |
 | Backend implementation (`CHANGES`) | Backend sub-issue |
 | Frontend implementation | Frontend sub-issue |
-| API / UX test plan or report | API Tests / UX Tests sub-issue |
+| Android / iOS implementation | Android / iOS sub-issue |
+| API / UX / mobile test plan or report | API Tests / UX Tests / Mobile Tests sub-issue |
 | Designer's brief or Mode B verdict | Design sub-issue |
 | **End-to-end verdict** (overall APPROVED / CHANGES_REQUIRED + traceability + re-trigger routing) | **Root issue** |
 
@@ -81,8 +83,10 @@ A single run can post on several sub-issues (one per artifact with findings) plu
 - Design sub-issue (designer) — brief; Mode B UX review comments live on the **Frontend** sub-issue (if applicable)
 - Backend sub-issue — PLAN description + CHANGES comment
 - Frontend sub-issue — PLAN + CHANGES (if applicable)
+- Android / iOS sub-issues — PLAN + CHANGES (if applicable), checked against `$KB_DIR/kb/mobile.md`
 - API Tests sub-issue (api-tester) — test plan + bug reports + final test report
 - UX Tests sub-issue (ui-tester) — test plan + bugs + report (if applicable)
+- Mobile Tests sub-issue (mobile-tester) — test plan + bugs + report (if applicable)
 - Real codebase to spot-check actual code where findings emerge
 
 **Write:**
@@ -100,7 +104,7 @@ This is the **most thorough** Step 0 in the pipeline. Skip nothing.
 - [ ] SPEC: full read; capture §7 Traceability matrix as your spine
 - [ ] SPEC comments: architect's ARCH_REVIEW iterations, ADR statuses
 - [ ] Design (if applicable): designer's brief + Mode B verdict
-- [ ] Backend / Frontend CHANGES: actual files modified, migrations, performance numbers
+- [ ] Backend / Frontend / Android / iOS CHANGES: actual files modified, migrations, performance numbers
 - [ ] Test reports: passed / failed / blocked counts; coverage matrices
 - [ ] Real codebase spot-check: open the most security-sensitive / architecturally-critical files mentioned in CHANGES
 

@@ -31,6 +31,7 @@ If you don't run a Plane project (no Plane Conductor) — skip the operational l
 | Multi-tenancy rules | [`kb/multitenancy.md`](kb/multitenancy.md) | any backend code touching user data |
 | Database migrations | [`kb/migrate.md`](kb/migrate.md) | when changing models / schemas |
 | Frontend stacks per project | [`kb/frontends.md`](kb/frontends.md) | any frontend work |
+| Mobile stack, hosts, devices | [`kb/mobile.md`](kb/mobile.md) | any mobile work |
 | Documentation discipline | [`kb/document.md`](kb/document.md) | before posting CHANGES |
 | Domain knowledge files | [`kb/domain/`](kb/domain/) | on-demand per task |
 
@@ -45,12 +46,15 @@ When agents launch, they should preload these files based on their role:
 | business-analyst | `AGENTS.md`, `kb/architecture.md` (for context) | — |
 | system-analyst | all of `kb/` (lightweight skim) | `kb/domain/*` per scope |
 | architect | all of `kb/` | `kb/domain/*` per scope |
-| designer | `kb/frontends.md`, `kb/conventions.md` | — |
+| designer | `kb/frontends.md`, `kb/mobile.md`, `kb/conventions.md` | — |
 | django-developer | `kb/stack.md`, `kb/conventions.md`, `kb/verify.md`, `kb/multitenancy.md`, `kb/migrate.md`, `kb/architecture.md`, `kb/document.md` | `kb/domain/*` per task |
 | vue-developer | `kb/stack.md`, `kb/conventions.md`, `kb/verify.md`, `kb/frontends.md`, `kb/document.md` | — |
 | react-developer | `kb/stack.md`, `kb/conventions.md`, `kb/verify.md`, `kb/frontends.md`, `kb/document.md` | — |
 | api-tester | `kb/stack.md`, `kb/verify.md`, `kb/multitenancy.md` | — |
 | ui-tester | `kb/frontends.md`, `kb/verify.md` | — |
+| android-developer | `kb/mobile.md`, `kb/stack.md`, `kb/conventions.md`, `kb/verify.md`, `kb/document.md` | `kb/domain/*` per task |
+| ios-developer | `kb/mobile.md`, `kb/conventions.md`, `kb/verify.md`, `kb/document.md` | `kb/domain/*` per task |
+| mobile-tester | `kb/mobile.md`, `kb/verify.md`, `kb/ui-checks.md` | — |
 | reviewer | all of `kb/` | `kb/domain/*` for cross-trace |
 
 ---

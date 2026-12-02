@@ -22,6 +22,10 @@ target, npm script, or shell snippet it wraps).
 | `/check-migrations` | Pending-migrations across all apps | `manage.py makemigrations --check --dry-run --settings <canonical>` |
 | `/run-django-check` | Quick Django sanity | `manage.py check --fail-level WARNING` |
 | `/run-build-<frontend>` | Frontend typecheck + build | `<project>/yarn build` or `nuxi typecheck && nuxi build` |
+| `/run-mobile-shared-tests` | KMP shared tests — `shared` enables Android host tests in its `androidLibrary` block (off by default in the KMP Android library plugin), else on Linux this runs no test | `./gradlew :shared:allTests` |
+| `/run-build-android` | Android build + ktlint + Android Lint | `./gradlew :androidApp:assembleDebug ktlintCheck lint` |
+| `/run-build-ios` | iOS build + tests + swift-format (macOS host) | `xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -destination 'platform=iOS Simulator,name=<device>' build test && swift format lint --strict --recursive iosApp` |
+| `/run-maestro` | Maestro flows on a booted emulator / simulator | `maestro test .maestro/` |
 
 (Adjust to your project's actual commands.)
 
@@ -33,6 +37,7 @@ After all PLAN steps complete, agents run these in order:
 2. `/check-migrations` — must exit 0 (any pending in any app blocks deploy)
 3. `/run-tests-all` — must pass (= what `git commit` runs in pre-commit)
 4. (frontend) `/run-build-<frontend>` — must succeed
+5. (mobile) `/run-mobile-shared-tests`, then `/run-build-android` (Linux host) or `/run-build-ios` (macOS host) — must succeed. A worktree that touches only the mobile app runs `/check-style` (the repo's pre-commit) and this step; steps 2–3 apply when it touches backend code
 
 Report actual command output in CHANGES "Verification" section. Don't claim "passed" without seeing it.
 

@@ -1,6 +1,6 @@
 ---
 name: step-execution-discipline
-description: Use this skill when a coder (django-developer / vue-developer / react-developer) or a tester (api-tester / ui-tester) executes a multi-step PLAN. Encodes (a) how to size steps with the 5-budget AND-filter and vertical-slice rule, (b) the one-step-per-invocation loop with checkbox state in PLAN sub-issue description, and (c) the self-handoff that lets plane-conductor re-spawn the agent for the next step.
+description: Use this skill when a coder (django-developer / vue-developer / react-developer / android-developer / ios-developer) or a tester (api-tester / ui-tester / mobile-tester) executes a multi-step PLAN. Encodes (a) how to size steps with the 5-budget AND-filter and vertical-slice rule, (b) the one-step-per-invocation loop with checkbox state in PLAN sub-issue description, and (c) the self-handoff that lets plane-conductor re-spawn the agent for the next step.
 ---
 
 # Step-Execution Discipline

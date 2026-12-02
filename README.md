@@ -1,7 +1,7 @@
 # claude-sdlc-agents
 
 > SDLC agent pack for [Plane Conductor](https://github.com/volodchenkov/plane-conductor)
-> — 11 pipeline agents + 4 meta-agents, grounded in industry methodologies
+> — 14 pipeline agents + 4 meta-agents, grounded in industry methodologies
 > (BABOK, C4, ISTQB, OWASP, WCAG).
 
 A starter pack of specialised Claude Code agents wired to follow
@@ -20,7 +20,7 @@ directory in this repo.
 
 ### `agents/` — generic agent definitions
 
-#### SDLC pipeline (11) — triggered by Plane @-mentions
+#### SDLC pipeline (14) — triggered by Plane @-mentions
 
 | File (also the `name:` for `claude --agent <name>`) | Role | Methodology |
 |---|---|---|
@@ -31,10 +31,15 @@ directory in this repo.
 | `django-developer.md` | Django backend developer | project-conventions-driven |
 | `vue-developer.md` | Vue developer (Vue 2 / Vue 3) | project-conventions-driven |
 | `react-developer.md` | React / Next.js developer | project-conventions-driven |
+| `android-developer.md` | Kotlin Multiplatform core + Android (Compose) developer | house mobile stack (`template/kb/mobile.md`) |
+| `ios-developer.md` | iOS (SwiftUI) developer, runs on a macOS host | house mobile stack (`template/kb/mobile.md`) |
+| `mobile-tester.md` | Mobile tester — emulator, simulator, USB devices | ISTQB + Maestro + Material 3 / Apple HIG |
 | `api-tester.md` | API Tester | ISTQB Foundation (EP, BVA, decision tables, state transition, use-case) |
 | `ui-tester.md` | UX/E2E Tester | ISTQB + WCAG 2.1 AA |
 | `reviewer.md` | Final Reviewer | OWASP Top 10 + SOLID + Google review checklist |
 | `devops-engineer.md` | DevOps / infrastructure engineer | IaC (OpenTofu, Argo CD, Crossplane); never applies to prod — plan in CI, a human applies |
+
+The mobile roles need a plane-conductor whose tower knows the role keys `android`, `ios` and `mobile-tests`, and the workspace labels `artifact:android`, `artifact:ios`, `artifact:mobile-testing` (`plane-conductor setup`).
 
 #### Meta agents (4) — invoked directly by the user, not by Plane
 
@@ -109,6 +114,7 @@ template/
     ├── multitenancy.md  # tenant isolation rules (or "N/A")
     ├── migrate.md       # DB migration discipline
     ├── frontends.md     # per-frontend stacks, build commands
+    ├── mobile.md        # house mobile stack, hosts, devices (if any mobile app)
     ├── document.md      # docstring style, doc-generation tool
     ├── seo.md           # SEO profile: sites, markets, engines, data sources (read by seo-specialist)
     └── domain/          # ad-hoc domain knowledge files
@@ -168,7 +174,7 @@ claude plugin marketplace add volodchenkov/claude-sdlc-agents
 claude plugin install sdlc-agents@sdlc-agents-marketplace
 ```
 
-This makes 15 agents (11 SDLC pipeline + 4 meta) and 13 skills
+This makes 18 agents (14 SDLC pipeline + 4 meta) and 13 skills
 available globally — `claude --agent business-analyst`, `system-analyst`,
 `tron`, `zuse`, `alan`, `paige`, …. Updates are pulled from the github default branch on
 each Claude Code session start; force a refresh with `/plugin update`.
@@ -241,6 +247,9 @@ agents:
   - { nickname: beck,    prompt_role: react-developer }
   - { nickname: yori,    prompt_role: api-tester }
   - { nickname: gem,     prompt_role: ui-tester }
+  - { nickname: zed,     prompt_role: android-developer }
+  - { nickname: mara,    prompt_role: ios-developer }
+  - { nickname: link,    prompt_role: mobile-tester }
   - { nickname: dumont,  prompt_role: reviewer }
 ```
 

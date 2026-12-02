@@ -36,10 +36,15 @@ Root issue                       ← REQUIREMENTS in description (business-analy
 ├── Frontend sub-issue           ← PLAN in description (vue-developer / react-developer)
 │       comments = step updates, CHANGES, bug reports
 │
+├── Android / iOS sub-issues ← PLAN in description (android-developer / ios-developer)
+│       comments = step updates, CHANGES, bug reports
+│
 ├── API Tests sub-issue          ← test plan in description, immutable (api-tester)
 │       comments = bugs, final test report
 │
-└── UX Tests sub-issue           ← test plan in description, immutable (ui-tester)
+├── UX Tests sub-issue           ← test plan in description, immutable (ui-tester)
+│
+└── Mobile Tests sub-issue       ← test plan in description, immutable (mobile-tester)
         comments = bugs (with screenshot links), final report
 ```
 
@@ -66,8 +71,11 @@ Each role = a bot member account in Plane workspace + project. Agent prompt file
 | `designer.md` | `artifact:design` |
 | `django-developer.md` (or other backend) | `artifact:backend` |
 | `vue-developer.md` / `react-developer.md` | `artifact:frontend` |
+| `android-developer.md` | `artifact:android` |
+| `ios-developer.md` | `artifact:ios` |
 | `api-tester.md` | `artifact:api-testing` |
 | `ui-tester.md` | `artifact:ux-testing` |
+| `mobile-tester.md` | `artifact:mobile-testing` |
 | `reviewer.md` | (no sub-issue; comments on each reviewed artifact + cross-cut on root) |
 
 **Routing in Plane Conductor:** the webhook contains the mentioned member's UUID. Conductor resolves UUID → member → email → local-part nickname → prompt file (per `conductor.d/<workspace>.yaml` roster).
@@ -86,8 +94,11 @@ artifact:spec           system-analyst
 artifact:design         designer
 artifact:backend        backend coder
 artifact:frontend       frontend coder
+artifact:android        android-developer
+artifact:ios            ios-developer
 artifact:api-testing    api-tester
 artifact:ux-testing     ui-tester
+artifact:mobile-testing mobile-tester
 ```
 
 There is no `artifact:review` label — the reviewer (and the architect) post review comments on the relevant artifact's sub-issue rather than owning their own sub-issue.
@@ -97,6 +108,7 @@ There is no `artifact:review` label — the reviewer (and the architect) post re
 ```
 role:business-analyst   role:system-analyst   role:architect      role:designer
 role:python-developer   role:vue-developer    role:react-developer
+role:android-developer      role:ios-developer      role:mobile-tester
 role:api-tester         role:ui-tester        role:reviewer
 ```
 
@@ -282,8 +294,10 @@ Returns `{id, sequence_id, name, labels, parent, ...}`.
 - `Design: Add user dashboard (QSALE-42)` (designer)
 - `Backend: Add user dashboard (QSALE-42)` (backend coder)
 - `Frontend: Add user dashboard (QSALE-42)` (vue) or `Frontend (React): Add user dashboard (QSALE-42)` (react — `(React)` qualifier prevents collision with vue-developer when both run)
+- `Android: Add user dashboard (QSALE-42)` (android-developer) and `iOS: Add user dashboard (QSALE-42)` (ios-developer)
 - `API Tests: Add user dashboard (QSALE-42)` (api-tester)
 - `UX Tests: Add user dashboard (QSALE-42)` (ui-tester)
+- `Mobile Tests: Add user dashboard (QSALE-42)` (mobile-tester)
 
 **Reviews live as comments on the artifact being reviewed** — same pattern the architect already uses for `ARCH_REVIEW` on SPEC. Review of SPEC → comment on SPEC sub-issue. Review of Backend → comment on Backend sub-issue. Cross-cutting end-to-end verdict → comment on root. See §6.7b for the full pattern, including the iteration marker.
 
@@ -347,7 +361,7 @@ A review is a comment posted on the sub-issue (or root) whose contents you revie
 **How to get `sub_uuid`:**
 
 - **Everyone**: the spawn `issue_uuid` is the issue you were mentioned on — usually the upstream artifact, not yours. Resolve your own: `pickup_issue(spawn uuid)` → `root_uuid = parent or id`; `find_artifact_by_label(role, root_uuid)` (or `create_sub_issue(role, root_uuid)` on the first run). The architect reviews the SPEC sub-issue found the same way.
-- **Final reviewer** iterating over multiple artifacts: resolve per-artifact via `find_artifact_by_label(role, root_uuid)` where `role` ∈ `spec` / `design` / `backend` / `frontend` / `api-tests` / `ux-tests`. For the cross-cutting verdict use `sub_uuid=root_uuid`.
+- **Final reviewer** iterating over multiple artifacts: resolve per-artifact via `find_artifact_by_label(role, root_uuid)` where `role` ∈ `spec` / `design` / `backend` / `frontend` / `android` / `ios` / `api-tests` / `ux-tests` / `mobile-tests`. For the cross-cutting verdict use `sub_uuid=root_uuid`.
 
 **How to compute `iter_n`:** read existing comments on the sub-issue (via `read_artifact`, which already returns the latest `comments_limit` comments by default), scan for prior `REVIEW (iter X) —` markers authored by your member id, and pass `iter_n = max(X) + 1` (or `1` if none).
 
@@ -398,7 +412,7 @@ The coders' final CHANGES summary on a Backend / Frontend sub-issue. Wraps the `
 ```python
 post_changes(
     sub_uuid=<your own sub_uuid>,   # agent-base §9.7 — not the spawn uuid
-    target='backend',               # 'backend' | 'frontend' | 'infra' — display label + OpenAPI defense
+    target='backend',               # 'backend' | 'frontend' | 'android' | 'ios' | 'infra' — display label + OpenAPI defense
     summary='<implementation summary, agent-base §9.4>',
     files=[                          # changed files with one-line summaries
         ["apps/orders/models.py", "Add `Order.tracking_number`"],
@@ -425,13 +439,13 @@ Validations the operation enforces:
 - **API documentation defense (Django coders).** When `target='backend'` and any path in `files` matches `**/views.py` / `**/serializers.py` / `**/schemas.py` (or a file diff touches a `class .*View` / `class .*Serializer` / `@extend_schema`), the op refuses `ready_for_review=True` unless `verification` contains a passing run of the project's OpenAPI verifier slash-command (typically `/verify-openapi`, defined in `$KB_DIR/kb/verify.md`; under the hood it wraps `manage.py spectacular --validate --fail-on-warn`). Zero warnings, zero errors. Catches the common pattern where coders ship endpoints without docstrings → ReDoc/Swagger empty in production. Full requirements (view docstring, `@extend_schema`, serializer `help_text`) live in `documentation-discipline` SKILL §"API endpoint documentation — drf-spectacular contract". If the project hasn't yet registered the verifier — `escalate_upstream_gap` (§6.7c).
 - **Frontend coders** (target='frontend') — analogous defense pending; for now `verification` must include the project's own type-check (e.g. `tsc --noEmit`) and lint runs as separate lines.
 
-### 6.7e post_bug_report (api-tester, ui-tester)
+### 6.7e post_bug_report (api-tester, ui-tester, mobile-tester)
 A bug found during testing. Single op writes the ISTQB-structured comment on **your test sub-issue** (`test_sub_uuid` = your own test sub-issue, agent-base §9.7) and (optionally) links the affected coder's sub-issue.
 
 ```python
 post_bug_report(
     test_sub_uuid=<your own test sub_uuid>,   # agent-base §9.7
-    affected_sub_uuid=<resolved via find_artifact_by_label('backend' or 'frontend', root_uuid)>,  # or None to skip back-link
+    affected_sub_uuid=<resolved via find_artifact_by_label('backend' | 'frontend' | 'android' | 'ios', root_uuid)>,  # or None to skip back-link
     severity='major',            # blocker | major | minor | cosmetic
     title='Order tracking link returns 500 when tracking_number contains special chars',
     environment={'app': 'storefront-app Vue 3', 'browser': 'Chrome 120'},
@@ -443,7 +457,7 @@ post_bug_report(
     actual='500 Internal Server Error, browser console "URLError: invalid char"',
     expected='per FR-2, opens https://cdek.ru/track/ABC%2F123 in new tab',
     fix_hint='slash not URL-encoded in serializer.tracking_url',
-    screenshots=['<https-url>'],   # ui-tester only; api-tester passes []
+    screenshots=['<https-url>'],   # ui-tester / mobile-tester; api-tester passes []
 )
 ```
 
@@ -549,8 +563,8 @@ A documentation update or a one-line config tweak doesn't need 7 sub-issues + AR
 
 Flow:
 1. Initiator creates the root issue with the label `pipeline:doc-only` (in addition to any artifact label).
-2. Initiator triggers the relevant **coder** (django / react / vue) directly — there is no BA, SA, architect, designer, or tester run.
-3. The coder works in **doc-only mode**: in its own worktree (agent-base §9.5), no PLAN, writes only documentation, posts `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target='backend'|'frontend', summary='docs only — see diff', files=[…doc files…], verification=[], ready_for_review=False)`.
+2. Initiator triggers the relevant **coder** (django / react / vue / android / ios) directly — there is no BA, SA, architect, designer, or tester run.
+3. The coder works in **doc-only mode**: in its own worktree (agent-base §9.5), no PLAN, writes only documentation, posts `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target='backend'|'frontend'|'android'|'ios', summary='docs only — see diff', files=[…doc files…], verification=[], ready_for_review=False)`.
 4. Initiator reviews the diff; on «accepted» Tron pushes the branch and opens the MR (agent-base §9.5 step 7), the initiator merges it and closes the task. No final reviewer pass.
 
 Every other agent (BA, SA, architect, designer, testers, reviewer) MUST detect this route at startup (`pickup_issue` → `route == 'doc-only'`) and `redirect_task` to the coder before doing any work — see role prompts.
@@ -643,6 +657,8 @@ What must already exist on the root issue for an agent to do meaningful work. Th
 | frontend coder | no `artifact:backend` with CHANGES (when API integration needed) **or** no `artifact:design` sub-issue (when SPEC declared design dep) |
 | api-tester | no `artifact:backend` sub-issue (or no CHANGES comment in it) |
 | ui-tester | no `artifact:frontend` sub-issue (or no CHANGES comment in it) |
+| android-developer / ios-developer | no `artifact:spec` sub-issue **or** no `SPEC_APPROVED` marker; ios-developer also: the SPEC's `shared` work not merged into `<base>` |
+| mobile-tester | no `artifact:android` / `artifact:ios` sub-issue (or no CHANGES comment in it) |
 | reviewer | no sub-issue with CHANGES — nothing to review yet |
 
 ---
@@ -667,7 +683,7 @@ Before the first pipeline run, `plane-conductor setup` should:
 
 - [ ] Create one bot member account per role nickname in your Plane workspace
 - [ ] Add bots as project members
-- [ ] Create labels per §4 (8 artifact + 10 role)
+- [ ] Create labels per §4 (10 artifact + 13 role)
 - [ ] Optional: create `Review` and `Blocked` states
 - [ ] Configure your screenshot store (S3 bucket / object storage) for §6.10
 - [ ] Persist resolved UUIDs (project, members, labels, states) into the workspace's `conductor.d/<workspace>.yaml` — the tower hydrates them at boot and exposes them to agents through the structured MCP tools
