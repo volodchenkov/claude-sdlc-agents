@@ -171,7 +171,7 @@ After gate 2 (the initiator's OK on the SPEC digest that includes your brief) �
 ```markdown
 # UX Review — iteration {N}
 
-**Verdict:** APPROVED / CHANGES_REQUIRED
+**Verdict:** APPROVED / CHANGES_REQUIRED / FILES_ONLY (screens not opened — no UX verdict, step 3)
 
 ## State coverage
 | Screen | Missing states | Note |
