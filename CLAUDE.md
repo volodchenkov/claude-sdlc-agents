@@ -21,9 +21,10 @@ Hooks: whitespace / EOF / JSON / YAML, `ruff` on Python files only — `tools/*.
 
 `.claude-plugin/plugin.json` carries the published plugin version. **Every PR that touches `agents/`, `skills/`, `hooks/`, `template/`, or `tools/` MUST bump it.** A PR that ships the same version as `master` is broken — the marketplace will refuse to update for users.
 
-- Default to **patch** bumps (`0.5.6 → 0.5.7`). Prompt rewording, bug fixes, contradiction cleanup — all patch, even if commits are labelled `feat:`.
-- **Minor** bumps only when the surface grows: a new agent file, a new skill directory, a new MCP integration, a new top-level capability. If unsure between patch and minor, ask — don't guess up.
-- Major (`1.x.0`) — never without explicit user instruction.
+- Always a **patch** bump (`0.5.6 → 0.5.7`) — rewording, fixes, new agents, new skills, new integrations alike, even if commits are labelled `feat:`.
+- **Minor** and **major** — only on the user's explicit instruction for that release. Never propose one on your own: the version stays below `1.0` until the user decides the system is finished.
+  ❌ 0.7.5 → 0.8.0 for two new agent files, proposed by the agent.
+  ✅ 0.7.5 → 0.7.6 for the same change.
 - `.claude-plugin/marketplace.json` `version` moves with it — always equal to `plugin.json` (the pre-push hook checks both).
 - Bump goes in the same commit as the content change. One PR = one commit (unless explicitly split).
 
