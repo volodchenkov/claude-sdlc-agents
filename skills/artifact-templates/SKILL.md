@@ -523,7 +523,7 @@ Every step in §Steps MUST pass the **5-budget AND-filter** from `step-execution
 - `{app}`: {description}, backward-compatible / breaking + multi-step plan
 ```
 
-**Frontend version** (the vue-developer / the react-developer) is the same shape with frontend-relevant Files (components, routes, state modules); no Migrations section. The **mobile version** (the android-developer / the ios-developer) is the frontend shape with mobile Files (`shared` modules, ViewModels, screens, platform implementations). A change to a persisted schema in `shared` (a Room entity, a DataStore key) keeps the Migrations section: the migration, and a test that upgrades a database written by the previous version.
+**Frontend version** (the vue-developer / the react-developer) is the same shape with frontend-relevant Files (components, routes, state modules); no Migrations section. The **mobile version** (the android-developer / the ios-developer) is the frontend shape with mobile Files (`shared` modules, ViewModels, screens, platform implementations). A change to a persisted schema in `shared` (a Room entity, a DataStore key) keeps the Migrations section: the migration, and a test that upgrades data written by the previous version — a Room database for an entity, a DataStore file for a key.
 
 **Sizing rules** are enforced by `step-execution-discipline` SKILL — read it before drafting Steps. A PLAN whose steps don't pass the 5-budget AND-filter is rejected on review; redraft instead of executing.
 

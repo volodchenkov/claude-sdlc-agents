@@ -54,6 +54,14 @@ One stand per task: `up` takes a per-task lock; on a running stand it keeps the 
 
 - Accounts: `<role> — <login>` (fill in; credentials come from the output of `up`)
 
+## Screenshot store
+
+Smoke screenshots (coders, reviewer) and bug screenshots (testers) go here; the URL goes into CHANGES or `post_bug_report(screenshots=[…])` (`plane-api.md` §6.10). Never base64 in a comment.
+
+- Store: `<bucket / object storage and prefix>` (fill in)
+- Upload: `<command that uploads a PNG and prints its URL>` (fill in; credentials from the environment, never in this file)
+- URL lifetime: `<permanent, or expiry of a presigned link>` (fill in)
+
 ## Activation prerequisites
 
 Most commands need a virtualenv / nvm / poetry shell active. Document:
