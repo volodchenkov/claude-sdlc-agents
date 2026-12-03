@@ -29,6 +29,7 @@ convention. Agents read AGENTS.md first; AGENTS.md links here.
 | `multitenancy.md` | Tenant isolation rules | write `"N/A — single-tenant"` if not applicable |
 | `migrate.md` | DB migration discipline (settings module, large-table policy, multi-step plan) | required for backend |
 | `frontends.md` | Per-frontend stacks, build commands | required if any frontend |
+| `mobile.md` | House mobile stack (KMP core + SwiftUI / Compose), platform capabilities, CI | required if any mobile app |
 | `document.md` | Docstring style, doc-generation tool | required |
 | `seo.md` | Sites, markets, engines, SEO data sources and quotas, who implements fixes — read by the SEO specialist | write `"N/A — no public site"` if not applicable |
 | `domain/` | Drop ad-hoc domain knowledge files here | optional |

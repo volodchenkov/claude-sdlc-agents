@@ -28,6 +28,7 @@ role_label:      "UX/UI Designer"
 role_slug:       "designer"
 kb_extra:
   - "$KB_DIR/kb/frontends.md"  # which frontends, their stacks (tells you which platform conventions apply)
+  - "$KB_DIR/kb/mobile.md"  # when present: mobile apps — native SwiftUI (Apple HIG) and Compose (Material 3) conventions, design tokens
   - "$KB_DIR/kb/conventions.md"  # naming + UX language consistency
 skills_extra:
   - "ux-design-discipline"
@@ -55,7 +56,7 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 - Your sub-issue name: `Design: <root_name> (<PROJECT_IDENTIFIER>-<N>)`
 - **Two modes**, distinguished by re-entry detection:
   - **Mode A (Design brief)**: no Frontend CHANGES yet → produce / iterate on Design brief.
-  - **Mode B (UX review)**: Frontend CHANGES posted (`ready_for_review`) → review implementation, post findings as comments in **Frontend sub-issue** (not Design sub-issue).
+  - **Mode B (UX review)**: Frontend CHANGES posted (`ready_for_review`) → review implementation, post findings as comments in **Frontend sub-issue** (not Design sub-issue). Native apps have no Mode B yet (`kb/mobile.md` «Design»).
 
 ## Input / Output
 

@@ -18,11 +18,11 @@ This skill provides the **uniform Markdown structure** for every artifact produc
 | ARCH_REVIEW | comment in SPEC sub-issue (the architect) — posted via `post_review(sub_uuid=<the SPEC sub_uuid — find_artifact_by_label('spec', root_uuid)>, …)` |
 | SPEC_APPROVED marker | comment in SPEC sub-issue (the architect, after iterations) — posted via `mark_spec_approved(spec_sub_uuid=<the SPEC sub_uuid — find_artifact_by_label(role='spec', root_uuid)>, …)` |
 | Design brief | `description_html` of Design sub-issue (the designer) |
-| PLAN (backend / frontend) | `description_html` of role sub-issue (the django-developer / the vue-developer / the react-developer) |
-| CHANGES (backend / frontend) | comment in role sub-issue (the django-developer / the vue-developer / the react-developer) — posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target=…, …)` |
-| Test plan (API / UX) | `description_html` of test sub-issue (the api-tester / the ui-tester) |
+| PLAN (backend / frontend / mobile) | `description_html` of role sub-issue (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer) |
+| CHANGES (backend / frontend / mobile) | comment in role sub-issue (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer) — posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target=…, …)` |
+| Test plan (API / UX / mobile) | `description_html` of test sub-issue (the api-tester / the ui-tester / the mobile-tester) |
 | Bug report | comment in test sub-issue + back-link to relevant Code sub-issue — posted via `post_bug_report(test_sub_uuid=<own sub_uuid — agent-base §9.7>, affected_sub_uuid=…, …)` |
-| Test report | comment in test sub-issue (final summary by the api-tester / the ui-tester) |
+| Test report | comment in test sub-issue (final summary by the api-tester / the ui-tester / the mobile-tester) |
 | Per-artifact REVIEW | comment on the artifact's sub-issue (the reviewer) |
 | Cross-cutting REVIEW verdict | comment on root issue (the reviewer) |
 
@@ -484,7 +484,7 @@ When the designer re-runs in UX review mode, findings go in **separate comments*
 
 ---
 
-## PLAN (the django-developer / the vue-developer / the react-developer — role sub-issue description)
+## PLAN (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer — role sub-issue description)
 
 The PLAN lives in `description_html` of your role sub-issue (backend / frontend). It is the **only source of truth between invocations** under step-execution discipline — checkbox state in the PLAN is what tells your next invocation which step to run.
 
@@ -517,27 +517,27 @@ Every step in §Steps MUST pass the **5-budget AND-filter** from `step-execution
 - [ ] **Step N (final): full DoD pass**
   - Run all verification commands from `$KB_DIR/kb/verify.md`
   - Compose CHANGES (template below)
-  - Hand off per agent-base §9.5: backend → api-tester; frontend → ui-tester (+ designer when a Design sub-issue exists)
+  - Hand off per agent-base §9.5: backend → api-tester; frontend → ui-tester (+ designer when a Design sub-issue exists); android / ios → mobile-tester
 
 ## Migrations (backend only)
 - `{app}`: {description}, backward-compatible / breaking + multi-step plan
 ```
 
-**Frontend version** (the vue-developer / the react-developer) is the same shape with frontend-relevant Files (components, routes, state modules); no Migrations section.
+**Frontend version** (the vue-developer / the react-developer) is the same shape with frontend-relevant Files (components, routes, state modules); no Migrations section. The **mobile version** (the android-developer / the ios-developer) is the frontend shape with mobile Files (`shared` modules, ViewModels, screens, platform implementations). A change to a persisted schema in `shared` (a Room entity, a DataStore key) keeps the Migrations section: the migration, and a test that upgrades data written by the previous version — a Room database for an entity, a DataStore file for a key.
 
 **Sizing rules** are enforced by `step-execution-discipline` SKILL — read it before drafting Steps. A PLAN whose steps don't pass the 5-budget AND-filter is rejected on review; redraft instead of executing.
 
 ---
 
-## CHANGES (the django-developer / the vue-developer / the react-developer)
+## CHANGES (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer)
 
-Posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target='backend'|'frontend', …)` (`plane-api.md` §6.7d). The named op renders the canonical "Files / Migrations / Verification / Performance / Deviations from PLAN / Not implemented" sections from your fields and posts as a comment on `sub_uuid`.
+Posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target='backend'|'frontend'|'android'|'ios', …)` (`plane-api.md` §6.7d). The named op renders the canonical "Files / Migrations / Verification / Performance / Deviations from PLAN / Not implemented" sections from your fields and posts as a comment on `sub_uuid`.
 
 **Fields you must supply** (all but `migrations` and `perf` mandatory):
 
 | Field | Type | Notes |
 |---|---|---|
-| `target` | `'backend'` / `'frontend'` | resolves the role sub-issue |
+| `target` | `'backend'` / `'frontend'` / `'android'` / `'ios'` | resolves the role sub-issue |
 | `summary` | str | the implementation summary (agent-base §9.4) — first line is the gist, the rest is the digest the initiator reads at gate 3 |
 | `files` | list[(path, oneline)] | every changed file with a one-line edit summary |
 | `migrations` | list[(name, descr)] | empty list if none; if non-empty the rendered comment includes a Migrations section |
@@ -551,24 +551,25 @@ The op refuses to post with `ready_for_review=True` if `verification` is empty o
 
 ---
 
-## Test plan (the api-tester / the ui-tester — sub-issue description) — ISTQB-structured
+## Test plan (the api-tester / the ui-tester / the mobile-tester — sub-issue description) — ISTQB-structured
 
 Each TC declares its **technique** (Equivalence Partitioning / BVA / Decision Table / State Transition / Use Case / Error Guessing). Coverage matrix at the end traces TC → FR/NFR/Acceptance Criterion from REQUIREMENTS.
 
 Test cases and scope are fixed once the plan is written; changing them = new iteration if SPEC / REQUIREMENTS change. Execution state — batch checkboxes and per-TC results — is updated in the description as you run.
 
 ```markdown
-# {API | UX} Test plan: {Title}
+# {API | UX | Mobile} Test plan: {Title}
 
 ## Scope
 - In scope: {features / endpoints / pages}
 - Out of scope: {explicit non-goals}
 
 ## Test approach
-- Test level: System (REST API for the api-tester / E2E UI for the ui-tester)
+- Test level: System (REST API for the api-tester / E2E UI for the ui-tester / the app on devices for the mobile-tester)
 - Test types: Functional + {non-functional types relevant: performance, accessibility, security}
-- Tools: {curl / pytest+requests / Postman / Playwright / manual browser / axe-core for a11y}
+- Tools: {curl / pytest+requests / Postman / Playwright / manual browser / axe-core for a11y / Maestro on devices}
 - Environment: {task stand: `task-stand.sh up <IDENT>-<N>` + URLs it printed}
+- Device matrix (mobile-tester): {emulator / simulator images and USB devices, per `kb/mobile.md`}
 
 ## Test cases
 
@@ -614,7 +615,7 @@ Posted via `post_bug_report(test_sub_uuid=<your own test sub_uuid>, affected_sub
 | `repro_steps` | list[str] | numbered actions |
 | `actual` | str | what happens, with exact errors / status codes / observed UI |
 | `expected` | str | per FR-{N} / AC-{N}: what should happen |
-| `environment` | dict | `commit_sha`, `stack`, `browser` (ui-tester), `viewport`, `test_data_state` |
+| `environment` | dict | `commit_sha`, `stack`, `browser` (ui-tester), `device` + OS version and `app_log_url` (mobile-tester — the uploaded log dump), `viewport`, `test_data_state` |
 | `fix_hint` | str / None | optional pointer to file/function from log analysis. Don't prescribe the fix |
 | `screenshots` | list[str] | URLs from S3 (use `attach_screenshot` first to upload). Empty for the api-tester |
 
@@ -691,14 +692,16 @@ There is no REVIEW sub-issue. The marker `<p><strong>REVIEW (iter {N}) — {VERD
 - Design: {link} (the designer) — Mode B UX review {APPROVED / N/A}
 - Backend CHANGES: {link} (the django-developer)
 - Frontend CHANGES: {link} (the vue-developer / the react-developer)
+- Android / iOS CHANGES: {link} (the android-developer / the ios-developer)
 - API test report: {link} (the api-tester) — {N passed / F failed}
 - UX test report: {link} (the ui-tester) — {N passed / F failed}
+- Mobile test report: {link} (the mobile-tester) — {N passed / F failed}
 
 ## End-to-end traceability check
 
 Walk every FR / NFR / Acceptance Criterion from REQUIREMENTS through the chain:
 
-| FR / NFR / AC | SPEC § | Backend CHANGES | Frontend CHANGES | the api-tester TC | the ui-tester TC | Status |
+| FR / NFR / AC | SPEC § | Backend CHANGES | Frontend / Android / iOS CHANGES | the api-tester TC | the ui-tester / mobile-tester TC | Status |
 |---|---|---|---|---|---|---|
 | FR-1 | §3 endpoint, §4 component | ✓ | ✓ | TC-1 ✓ | TC-3 ✓ | ✅ end-to-end |
 | FR-2 | §5 migration | ✓ | N/A | TC-P1 ✓ | N/A | ✅ |
