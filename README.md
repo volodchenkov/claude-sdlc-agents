@@ -97,6 +97,10 @@ the missing file with the user.
 | `iac-discipline` | devops-engineer | OpenTofu / Argo CD / Crossplane stack, blast-radius classes, `tofu plan` review |
 | `plane-operations` | every agent | the Plane read/write protocol (pickup, sub-issue, comments, mentions, re-entry) |
 
+### `runtimes/` — overrides for agents run outside Claude Code
+
+`codex.md` — appended by plane-conductor to a role it runs with `runtime: codex`: skills read by path, no slash-commands or subagents, self-review instead of `codex-review`.
+
 ### `template/` — KB template you copy into your project
 
 Project-specific facts go in your own repo — versioned alongside your

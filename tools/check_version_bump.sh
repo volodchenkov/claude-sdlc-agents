@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pre-push hook: a branch that changes agents/, skills/, hooks/, template/ or tools/
+# pre-push hook: a branch that changes agents/, skills/, hooks/, runtimes/, template/ or tools/
 # must carry a plugin version greater than origin/master (SemVer) (CLAUDE.md
 # «Release / version bump»). Without it the marketplace refuses to update.
 #
@@ -44,7 +44,9 @@ then
   exit 1
 fi
 
-changed=$(git diff --name-only "$base"..."$ref" -- agents skills hooks template tools)
+paths="agents skills hooks runtimes template tools"
+# shellcheck disable=SC2086  # word-split on purpose: one pathspec per directory
+changed=$(git diff --name-only "$base"..."$ref" -- $paths)
 [ -z "$changed" ] && exit 0
 
 base_v=$(version "$base")
@@ -61,7 +63,7 @@ def key(v):
 sys.exit(0 if key(sys.argv[1]) > key(sys.argv[2]) else 1)
 PY
 then
-  echo "version-bump: $ref changes agents/skills/hooks/template/tools but" >&2
+  echo "version-bump: $ref changes $(echo "$changed" | cut -d/ -f1 | sort -u | tr '\n' ' ')but" >&2
   echo "  .claude-plugin/plugin.json has $ref_v, not greater than $base_v on $base." >&2
   echo "  Bump the patch version in the same commit (CLAUDE.md «Release / version bump»)." >&2
   exit 1

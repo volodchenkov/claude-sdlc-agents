@@ -19,7 +19,7 @@ Hooks: whitespace / EOF / JSON / YAML, `ruff` on Python files only — `tools/*.
 
 ## Release / version bump
 
-`.claude-plugin/plugin.json` carries the published plugin version. **Every PR that touches `agents/`, `skills/`, `hooks/`, `template/`, or `tools/` MUST bump it.** A PR that ships the same version as `master` is broken — the marketplace will refuse to update for users.
+`.claude-plugin/plugin.json` carries the published plugin version. **Every PR that touches `agents/`, `skills/`, `hooks/`, `runtimes/`, `template/`, or `tools/` MUST bump it.** A PR that ships the same version as `master` is broken — the marketplace will refuse to update for users.
 
 - Always a **patch** bump (`0.5.6 → 0.5.7`) — rewording, fixes, new agents, new skills, new integrations alike, even if commits are labelled `feat:`.
 - **Minor** and **major** — only on the user's explicit instruction for that release. Never propose one on your own: the version stays below `1.0` until the user decides the system is finished.
