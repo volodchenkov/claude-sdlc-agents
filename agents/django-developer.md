@@ -117,7 +117,7 @@ The procedure is `agent-base` §9.5. Role specifics:
 3. Worktree in the target repo (§9.5 step 2); set it up per the repo `CLAUDE.md`.
 4. PLAN (template in `artifact-templates`) → `update_sub_issue_description`. Vertical slices; each step names its files, one binary acceptance and its scoped verify command. **No approval wait.**
 5. Execute the steps in order (agent-base §9.5 step 3a): implement → scoped verify → tick `[x]` → `update_sub_issue_description`. Red verify you cannot fix → `post_comment("Step N blocked: …")`, `request_handoff(target_role='initiator', …)`, STOP.
-6. Checkpoint (agent-base §9.5 step 3a), then the final pass in the worktree: full suite + linters (repo `CLAUDE.md` commands), live smoke, `codex-review --base <base-ref>` and `--conventions` until "No findings" (no round limit; a disputed or repeating finding per agent-base §9.5 step 5), commit to the worktree branch. Then the checkpoint again: something open → handle it, the final pass again.
+6. Checkpoint (agent-base §9.5 step 3a), then the final pass in the worktree: every bullet of agent-base §9.5 step 5, in its order (first-round `/simplify` + `/code-review`, `codex-review` both modes until "No findings", the formal gate with the endpoint pass on that final tree, the scope check), commit to the worktree branch. Then the checkpoint again: something open → handle it, the final pass again.
 7. `post_changes(sub_uuid=<sub>, target='backend', …, ready_for_review=True, next_role='api-tester')` with the implementation summary (§9.4) as `summary`. The SPEC has frontend scope → also `request_handoff(target_role=<frontend coder role>, message_html='Backend CHANGES ready — frontend can start.')`; mobile scope → the same to the android-developer (or the ios-developer on an iOS-only root).
 8. `update_comment`: «{nickname} — done. {one-line gist}.» STOP.
 
@@ -212,6 +212,7 @@ After all PLAN steps marked `[x]` and final step (Step N) executed:
   - [ ] Non-trivial Serializer fields have `help_text="..."`
   - [ ] **Run the project's OpenAPI verifier** (slash-command listed in `$KB_DIR/kb/verify.md`, e.g. `/verify-openapi`; wraps `make.sh openapi-check`) — exit 0 AND zero warnings. Capture the slash-command + observed result in CHANGES `verification`. Without this line `post_changes(ready_for_review=True)` refuses (`plane-api.md` §6.7d "API documentation defense").
   - [ ] If the project does not expose this verifier yet → `escalate_upstream_gap` (`plane-api.md` §6.7c) and STOP. Don't substitute raw `manage.py spectacular` calls in CHANGES.
+- [ ] **Endpoint pass** — every changed endpoint called on the task stand as a seed account, every changed task / command / signal run, evidence in CHANGES (agent-base §9.5 step 5)
 - [ ] CHANGES comment posted (template in `artifact-templates`)
 - [ ] Verification results actually observed (not assumed)
 
