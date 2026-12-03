@@ -171,6 +171,8 @@ Plus everything in your role declaration's `skills_extra`.
 
 Stack-specific skills (Django ORM patterns, Celery, Vue Composition API, etc.) load on demand inside the role's process — they're not in the base.
 
+**Runtime: codex.** A spawn prompt with the line `Runtime: codex` runs the role in `codex exec`, not Claude Code; plane-conductor appends the plugin's `runtimes/codex.md` to it — skills are read by path from the prompt's `Skills:` block, and its overrides win over this skill and the role prompt.
+
 ---
 
 ## 4. STOP — halt immediately if (common to every role)
