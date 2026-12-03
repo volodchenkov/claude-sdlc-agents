@@ -54,6 +54,10 @@ One stand per task: `up` takes a per-task lock; on a running stand it keeps the 
 
 - Accounts: `<role> — <login>` (fill in; credentials come from the output of `up`)
 
+## Viewports (coders' screen pass, ui-tester)
+
+- `<fill in>` (left empty → the defaults of agent-base §9.5 step 5)
+
 ## Screenshot store
 
 Smoke screenshots (coders, reviewer) and bug screenshots (testers) go here; the URL goes into CHANGES or `post_bug_report(screenshots=[…])` (`plane-api.md` §6.10). Never base64 in a comment.

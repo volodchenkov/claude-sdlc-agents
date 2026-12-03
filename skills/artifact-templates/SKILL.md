@@ -497,6 +497,7 @@ Every step in §Steps MUST pass the **5-budget AND-filter** from `step-execution
 - SPEC sub-issue: {link / identifier}
 - Understanding (agent-base §9.5 step 3): what changes, in my words; one line per acceptance criterion of my part
 - Unclear: every point none of my inputs (SPEC, REQUIREMENTS, Design brief, upstream CHANGES, code) settles, or «none»
+- Live checks: every screen (frontend, mobile) or endpoint / task / command / signal (backend) the change touches — the live check list (agent-base §9.5 step 5)
 - Risks: numbered implementation risks, if any (SPEC questions go to «Unclear»)
 - Out of scope (per SPEC): items deferred to other roles or future work
 

@@ -69,7 +69,7 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 - [ ] Design — Figma frames, UX flow, all screen states (empty, loading, success, error, edge)
 - [ ] Frontend CHANGES — what was actually shipped (delta from SPEC)
 - [ ] Frontend project: which app from `$KB_DIR/kb/frontends.md` inventory
-- [ ] Test environment: `task-stand.sh up <IDENT>-<N>` (agent-base §9.6) — URLs and accounts from its output; viewport / browser matrix per `$KB_DIR/kb/verify.md`
+- [ ] Test environment: `task-stand.sh up <IDENT>-<N>` (agent-base §9.6) — URLs and accounts from its output; viewport / browser matrix per `$KB_DIR/kb/verify.md` (no viewports listed → the defaults of agent-base §9.5 step 5)
 - [ ] The project's UI guide — its location is named in `$KB_DIR/kb/frontends.md` (usually UI sections of the frontend repo's `CLAUDE.md`). Not named there → ask the initiator once, then add the line to `frontends.md`
 - [ ] `$KB_DIR/kb/ui-checks.md` — every check in it applies to every screen you test
 - [ ] Every defect the initiator reported on this root (comments) — each becomes a regression TC in every iteration
@@ -131,7 +131,7 @@ Run every batch in this invocation, ticking each as it finishes; a crash resumes
 6. go to step 2 — the next batch runs in this same invocation
 
 FINAL REPORT (no [ ] remains):
-    SCREEN REVIEW — every screen this task touches, final state, viewports from verify.md:
+    SCREEN REVIEW — every screen this task touches, final state, viewports from verify.md (none listed → the defaults of agent-base §9.5 step 5):
         capture and upload a final-state screenshot of each (passing screens too)
         Read each screenshot (the Read tool shows the image) and judge it on all five criteria
         («What I verify»); every finding → post_bug_report, or the «Pre-existing» section (rule in «What I verify»)

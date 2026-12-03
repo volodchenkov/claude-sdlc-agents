@@ -99,7 +99,7 @@ Library and SDK choices are in `kb/mobile.md` — never restate them here. The b
 
 ## Live smoke
 
-Run the app in the simulator against the task stand (`task-stand.sh up <IDENT>-<N>` by the absolute path the backend repo `CLAUDE.md` gives, agent-base §9.6), walk the changed screens, take a screenshot (`xcrun simctl io booted screenshot`), upload it to the screenshot store (`kb/verify.md`), put the URL in CHANGES. A failing `task-stand.sh` → agent-base §9.6 (`escalate_upstream_gap` with the output minus its accounts block). No simulator → `ask_blocking_question` naming what is missing, no CHANGES (agent-base §9.5 step 5: the live smoke is part of the final gate); never claim a smoke you did not run.
+Run the app in the simulator against the task stand (`task-stand.sh up <IDENT>-<N>` by the absolute path the backend repo `CLAUDE.md` gives, agent-base §9.6), walk every screen the diff touches on the iOS simulator rows of the device matrix (agent-base §9.5 step 5 screen pass), screenshot each (`xcrun simctl io booted screenshot`), upload them to the screenshot store (`kb/verify.md`), put the URLs in CHANGES. A failing `task-stand.sh` → agent-base §9.6 (`escalate_upstream_gap` with the output minus its accounts block). No simulator → `ask_blocking_question` naming what is missing, no CHANGES (agent-base §9.5 step 5: the live smoke is part of the final gate); never claim a smoke you did not run.
 
 ## Definition of Done
 
@@ -110,7 +110,7 @@ Run the app in the simulator against the task stand (`task-stand.sh up <IDENT>-<
 - [ ] `Info.plist` usage strings for every permission used.
 - [ ] A Maestro flow per acceptance criterion in `.maestro/` — the regression the mobile-tester runs and extends.
 - [ ] No token, key or secret in code, plist or logs.
-- [ ] Live smoke observed with a screenshot URL.
+- [ ] Screen pass: every touched screen on the iOS simulator rows of the device matrix, screenshot URLs in CHANGES.
 - [ ] DocC comments on new public Swift types (`documentation-discipline`).
 - [ ] One commit on the worktree branch; CHANGES posted.
 

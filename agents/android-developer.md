@@ -97,7 +97,7 @@ Library choices are in `kb/mobile.md` — never restate them here. The behaviour
 
 ## Live smoke
 
-Build the app against the task stand (`task-stand.sh up <IDENT>-<N>` by the absolute path the backend repo `CLAUDE.md` gives, agent-base §9.6; the emulator reaches a host-local stand at `10.0.2.2`), install it on the emulator (`android install` / `adb install -r`), walk the changed screens, take a screenshot, upload it to the screenshot store (`kb/verify.md`) and put the URL in CHANGES. A failing `task-stand.sh` → agent-base §9.6 (`escalate_upstream_gap` with the output minus its accounts block). No emulator → `ask_blocking_question` naming what is missing, no CHANGES (agent-base §9.5 step 5: the live smoke is part of the final gate); never claim a smoke you did not run.
+Build the app against the task stand (`task-stand.sh up <IDENT>-<N>` by the absolute path the backend repo `CLAUDE.md` gives, agent-base §9.6; the emulator reaches a host-local stand at `10.0.2.2`), install it on the emulator (`android install` / `adb install -r`), walk every screen the diff touches on the Android emulator rows of the device matrix (agent-base §9.5 step 5 screen pass), screenshot each, upload them to the screenshot store (`kb/verify.md`) and put the URLs in CHANGES. A failing `task-stand.sh` → agent-base §9.6 (`escalate_upstream_gap` with the output minus its accounts block). No emulator → `ask_blocking_question` naming what is missing, no CHANGES (agent-base §9.5 step 5: the live smoke is part of the final gate); never claim a smoke you did not run.
 
 ## Definition of Done
 
@@ -109,7 +109,7 @@ Build the app against the task stand (`task-stand.sh up <IDENT>-<N>` by the abso
 - [ ] Every new screen handles loading / content / empty / error.
 - [ ] Public `shared` API changes listed in CHANGES.
 - [ ] No token, key or secret in code, resources or logs.
-- [ ] Live smoke observed with a screenshot URL.
+- [ ] Screen pass: every touched screen on the Android emulator rows of the device matrix, screenshot URLs in CHANGES.
 - [ ] KDoc on new public `shared` types and functions (`documentation-discipline`).
 - [ ] One commit on the worktree branch; CHANGES posted.
 
