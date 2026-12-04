@@ -36,7 +36,6 @@ kb_extra:
   - "$KB_DIR/kb/domain/*.md"      # on-demand
 skills_extra:
   - "documentation-discipline"
-  - "insecure-defaults"           # hardcoded secrets, permissive defaults (external)
 artifact_label:  "artifact:ios"
 sub_issue_title: "iOS: <root_name> (<PROJECT_IDENTIFIER>-<N>)"
 ```

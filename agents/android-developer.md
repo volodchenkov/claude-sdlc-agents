@@ -37,7 +37,6 @@ kb_extra:
   - "$KB_DIR/kb/domain/*.md"      # on-demand
 skills_extra:
   - "documentation-discipline"
-  - "insecure-defaults"           # hardcoded secrets, permissive defaults (external)
 artifact_label:  "artifact:android"
 sub_issue_title: "Android: <root_name> (<PROJECT_IDENTIFIER>-<N>)"
 ```
