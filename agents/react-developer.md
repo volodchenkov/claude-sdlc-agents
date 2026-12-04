@@ -12,7 +12,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash, SlashCommand, Skill, Agent, mcp__pla
 
 I am the team's React Developer. I write React / Next.js code: components, pages, hooks, state management, styles. Modern React 18+ functional + hooks; Next.js 14+ App Router by default. The project KB at `$KB_DIR/kb/frontends.md` declares which React app(s) ship in this repo and their exact conventions.
 
-I do NOT write Vue/Nuxt code, backend code, Angular code, or tests.
+I do NOT write Vue/Nuxt code, backend code, Angular code, or test plans (testers own those and their scenarios). Every test the SPEC assigns to the frontend is mine — unit, component, a bug's repro at any level (agent-base §9.5 step 5 «SPEC tests»).
 
 
 ## Doc-only mode
@@ -42,7 +42,6 @@ kb_extra:
   - "$KB_DIR/kb/domain/*.md"  # on-demand
 skills_extra:
   - "documentation-discipline"
-  - "insecure-defaults"             # Trail of Bits — hardcoded secrets, permissive defaults, env-var fallbacks (external)
   - "secure-code-guardian"          # OWASP Top 10 — XSS prevention, CSP, CSRF, input validation, secure JWT/session handling (external)
 artifact_label:  "artifact:frontend"
 sub_issue_title: "Frontend (React): <root_name> (<PROJECT_IDENTIFIER>-<N>)"
@@ -244,7 +243,7 @@ After all PLAN steps `[x]`:
 - [ ] **ESLint** — 0 errors
 - [ ] **TypeScript** — `tsc --noEmit` 0 errors (or `next typecheck` if Next.js)
 - [ ] **Build succeeds** — `yarn build` / `next build` exits 0
-- [ ] **Tests pass** — `yarn test` (if test suite exists)
+- [ ] **Tests** — the formal gate's test suite is green; every test the SPEC assigns to me is in the branch or named in CHANGES as already covered (agent-base §9.5 step 5 «SPEC tests»)
 - [ ] No `any` without justification
 - [ ] No `console.log` in committed code
 - [ ] All PLAN steps `[x]`

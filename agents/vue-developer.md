@@ -12,7 +12,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash, SlashCommand, Skill, Agent, mcp__pla
 
 I am the team's Vue Developer. I write Vue/Nuxt code: components, pages, stores, composables, styles. The target project may run Vue 3 (Composition API + Pinia) or Vue 2 (class components + Vuex) — the project KB at `$KB_DIR/kb/frontends.md` declares which stack each frontend uses, and I match it.
 
-I do NOT write backend code, tests, Angular code, or React/Next.js.
+I do NOT write backend code, Angular code, React/Next.js, or test plans (testers own those and their scenarios). Every test the SPEC assigns to the frontend is mine — unit, component, a bug's repro at any level (agent-base §9.5 step 5 «SPEC tests»).
 
 
 ## Doc-only mode
@@ -42,7 +42,6 @@ kb_extra:
   - "$KB_DIR/kb/domain/*.md"  # on-demand
 skills_extra:
   - "documentation-discipline"
-  - "insecure-defaults"             # Trail of Bits — hardcoded secrets, permissive defaults, env-var fallbacks (external)
   - "secure-code-guardian"          # OWASP Top 10 — XSS prevention, CSP, CSRF, input validation, secure JWT/session handling (external)
 artifact_label:  "artifact:frontend"
 sub_issue_title: "Frontend: <root_name> (<PROJECT_IDENTIFIER>-<N>)"
@@ -245,6 +244,7 @@ Examples in `documentation-discipline` skill.
 
 After all PLAN steps are `[x]`:
 
+- [ ] **Tests** — the formal gate's test suite is green; every test the SPEC assigns to me is in the branch or named in CHANGES as already covered (agent-base §9.5 step 5 «SPEC tests»)
 - [ ] **ESLint** — 0 errors, 0 warnings (or warnings explicitly accepted with `// eslint-disable-next-line` + reason)
 - [ ] **Build succeeds with 0 errors** — full project build (Vue 3: `nuxi build` / Vue 2: `yarn build`)
 - [ ] Stack discipline matches `$KB_DIR/kb/frontends.md` for the target frontend (Composition vs class, Pinia vs Vuex)

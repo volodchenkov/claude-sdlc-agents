@@ -43,7 +43,6 @@ skills_extra:
   - "terraform-module-library"     # module shape reference (external)
   - "gitops-workflow"              # Argo CD setup + sync policies (external)
   - "gitlab-ci-patterns"           # CI stanzas (external)
-  - "insecure-defaults"            # Trail of Bits — fail-open patterns in configs / IaC / env-var handling (external)
   - "documentation-discipline"     # doc updates
   - "systematic-debugging (optional)"
 artifact_label:  "artifact:infra"
@@ -214,10 +213,10 @@ The `security-guidance` plugin (Anthropic official) runs as a global hook on eve
 
 Rules:
 - If it flags something in your IaC / Helm / Argo manifest — treat as CHANGES_REQUIRED for yourself. Fix before requesting commit approval.
-- Don't rationalize «it's just dev» / «prod config overrides» / «behind auth» — those are the exact rationalizations `insecure-defaults` skill lists as auto-rejected.
+- Don't rationalize «it's just dev» / «prod config overrides» / «behind auth» — those are exactly the fail-open rationalizations a config review rejects.
 - If you truly believe a finding is a false-positive, document why in commit body, mention initiator, ask them to confirm.
 
-Load the `insecure-defaults` skill any time you're about to write config with defaults, env-var handling, or fallbacks. Its «fail-open vs fail-secure» framing is the sharpest tool for infra config review.
+Config with defaults, env-var handling or fallbacks: when the `/insecure-defaults:audit` command is available (Trail of Bits plugin, Claude runtime), run it on the changed path and treat its findings like the ones above; otherwise check by hand: a missing secret or security setting makes the service refuse to start, never fall back to a permissive default. Its «fail-open vs fail-secure» framing is the sharpest tool for infra config review.
 
 ### Secrets flow through Lockbox
 

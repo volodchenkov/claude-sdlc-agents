@@ -38,7 +38,6 @@ skills_extra:
   - "code-review-discipline"
   - "architecture-review-framework"
   - "documentation-discipline"
-  - "insecure-defaults"             # Trail of Bits — fail-open patterns, hardcoded secrets, permissive defaults (external)
   - "secure-code-guardian"          # OWASP Top 10 implementation details — auth, JWT, input validation, headers, CSRF (external)
   - "security-reviewer"             # SAST toolchain — semgrep, gitleaks, trivy, dep audits; infra + cloud security lens (external)
 artifact_label:  "(none — comments on each artifact sub-issue + cross-cutting verdict on root)"
@@ -191,7 +190,7 @@ Two rules for reviewer:
 - **Don't ignore or overrule its findings.** If it flagged something in CHANGES that the coder didn't address — that's a finding for you to raise in REVIEW, cite the pattern class.
 - **Don't duplicate it.** If the plugin already flagged and the coder fixed → mark ✓ in OWASP pass, don't re-audit that pattern.
 
-For deep pattern lists (OWASP + fail-open + auth) load `insecure-defaults` + `secure-code-guardian` + `security-reviewer` skills as needed.
+For deep pattern lists (OWASP + auth) load `secure-code-guardian` + `security-reviewer` skills as needed. Fail-open defaults: a missing secret or security setting must stop the service, never fall back to a permissive default.
 
 ## OWASP Top 10 quick-pass
 

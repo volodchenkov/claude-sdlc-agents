@@ -45,6 +45,10 @@ Hooks: whitespace / EOF / JSON / YAML, `ruff` on Python files only — `tools/*.
 - `--amend` is normal while you work on your task branch.
 - A failed pre-commit hook makes no commit: fix the cause, re-run the same command. A failed pre-push hook leaves the commit in place: fix, amend, push again.
 
+## Product-neutral content
+
+The plugin is a product for any team. `agents/`, `skills/`, `runtimes/`, `template/` and `hooks/` carry no names of our projects, clients, hosts or issues — examples use placeholders (`PROJ-123`, «the task stand»).
+
 ## Memory hygiene
 
 Project rules live here (in this file). Personal preferences / tone live under `~/.claude/projects/<this>/memory/`. If a rule is universal to anyone working on this repo, it belongs in this file, not in private memory.
