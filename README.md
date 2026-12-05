@@ -99,7 +99,7 @@ the missing file with the user.
 
 ### `runtimes/` — overrides for agents run outside Claude Code
 
-`codex.md` — appended by plane-conductor to a role it runs with `runtime: codex`: skills read by path, no slash-commands or subagents, self-review instead of `codex-review`.
+`codex.md` — appended by plane-conductor to a role it runs with `runtime: codex`: skills read by path, no slash-commands or subagents, the diff review by Claude (`claude-review`) instead of `codex-review --base`.
 
 ### `template/` — KB template you copy into your project
 
