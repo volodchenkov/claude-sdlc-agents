@@ -183,7 +183,7 @@ The coder's own `/simplify`, `/code-review` and Codex runs (`agent-base` §9.5) 
 | Not in the PLAN, declared in CHANGES `deviations_from_plan` with a reason that holds | ⚠ |
 | Not in the PLAN, not declared | ✗ **major** — cleanup belongs in the `-cleanup` branch (`agent-base` §9.5 step 4a), anything else in a new task |
 
-Inside a file that passes, every removed or rewritten line (`git diff <base-ref>...HEAD`, the `-` lines) is the task's too: one that `agent-base` §9.5 step 4a «Every removed or rewritten line is the task's» does not allow is the same ✗ **major** — restore it, the cleanup goes to the `-cleanup` branch.
+Inside a file that passes, every removed or rewritten line (the `-` lines of the same diff, without `--stat`) is the task's too: one that `agent-base` §9.5 step 4a «Every removed or rewritten line is the task's» does not allow is the same ✗ **major** — restore it; cleanup goes to the `-cleanup` branch, a change of behaviour is a new task (step 4a).
 
 Doc-only task (`pipeline:doc-only`, no PLAN): every file must be documentation; a code file is a major finding.
 
