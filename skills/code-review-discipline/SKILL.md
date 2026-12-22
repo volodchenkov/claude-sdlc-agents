@@ -175,7 +175,7 @@ If `kb/conventions.md` is missing or stale, raise it as a `BLOCKED — upstream 
 
 ## Scope audit — the diff against the PLAN
 
-The coder's own `/simplify`, `/code-review` and Codex runs (`agent-base` §9.5) judge the code inside the diff; nobody but the reviewer checks the diff's edges. From the coder's worktree run `git diff --stat <base-ref>...HEAD` — the coder's one commit against its merge base, so a `<base>` that moved on adds nothing — and match every file against the PLAN's Files list:
+The coder's own `/code-review high` and Codex runs (`agent-base` §9.5) judge the code inside the diff; nobody but the reviewer checks the diff's edges. From the coder's worktree run `git diff --stat <base-ref>...HEAD` — the coder's one commit against its merge base, so a `<base>` that moved on adds nothing — and match every file against the PLAN's Files list:
 
 | File | Verdict |
 |---|---|
