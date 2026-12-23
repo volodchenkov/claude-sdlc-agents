@@ -40,7 +40,7 @@ kb_extra:
   - "$KB_DIR/kb/domain/*.md"      # on-demand
 skills_extra:
   - "documentation-discipline"
-  - "secure-code-guardian"          # OWASP Top 10 — auth, input validation, injection (external)
+  - "secure-code-guardian (optional)"  # OWASP Top 10 — auth, input validation, injection (external companion)
   - "systematic-debugging (optional)"
 artifact_label:  "artifact:backend"
 sub_issue_title: "Backend (Rust): <root_name> (<PROJECT_IDENTIFIER>-<N>)"  # qualifier for humans; the label is artifact:backend
