@@ -69,7 +69,7 @@ Each role = a bot member account in Plane workspace + project. Agent prompt file
 | `system-analyst.md` | `artifact:spec` |
 | `architect.md` | (no sub-issue; comments on SPEC) |
 | `designer.md` | `artifact:design` |
-| `django-developer.md` (or other backend) | `artifact:backend` |
+| `django-developer.md` / `rust-developer.md` (or other backend) | `artifact:backend` |
 | `vue-developer.md` / `react-developer.md` | `artifact:frontend` |
 | `android-developer.md` | `artifact:android` |
 | `ios-developer.md` | `artifact:ios` |
@@ -107,7 +107,7 @@ There is no `artifact:review` label — the reviewer (and the architect) post re
 
 ```
 role:business-analyst   role:system-analyst   role:architect      role:designer
-role:python-developer   role:vue-developer    role:react-developer
+role:python-developer   role:rust-developer   role:vue-developer    role:react-developer
 role:android-developer      role:ios-developer      role:mobile-tester
 role:api-tester         role:ui-tester        role:reviewer
 ```
@@ -289,15 +289,15 @@ Returns `{id, sequence_id, name, labels, parent, ...}`.
 
 **Sub-issue title format:** `<Role>: <root_name> (<PROJECT_IDENTIFIER>-<N>)`. The root name comes from `pickup_issue` (§6.1). Don't truncate — Plane handles UI overflow itself. Always include the parent identifier in parentheses so the title remains traceable when sub-issues are listed out of context (e.g. global "assigned to me" view).
 
-**Sub-issue names per role** (root issue named `Add user dashboard`, key `QSALE-42`, for illustration):
-- `SPEC: Add user dashboard (QSALE-42)` (system-analyst)
-- `Design: Add user dashboard (QSALE-42)` (designer)
-- `Backend: Add user dashboard (QSALE-42)` (backend coder)
-- `Frontend: Add user dashboard (QSALE-42)` (vue) or `Frontend (React): Add user dashboard (QSALE-42)` (react — `(React)` qualifier prevents collision with vue-developer when both run)
-- `Android: Add user dashboard (QSALE-42)` (android-developer) and `iOS: Add user dashboard (QSALE-42)` (ios-developer)
-- `API Tests: Add user dashboard (QSALE-42)` (api-tester)
-- `UX Tests: Add user dashboard (QSALE-42)` (ui-tester)
-- `Mobile Tests: Add user dashboard (QSALE-42)` (mobile-tester)
+**Sub-issue names per role** (root issue named `Add user dashboard`, key `PROJ-123`, for illustration):
+- `SPEC: Add user dashboard (PROJ-123)` (system-analyst)
+- `Design: Add user dashboard (PROJ-123)` (designer)
+- `Backend: Add user dashboard (PROJ-123)` (django-developer) or `Backend (Rust): Add user dashboard (PROJ-123)` (rust-developer — the qualifier is for humans; both use `artifact:backend`)
+- `Frontend: Add user dashboard (PROJ-123)` (vue) or `Frontend (React): Add user dashboard (PROJ-123)` (react — `(React)` qualifier prevents collision with vue-developer when both run)
+- `Android: Add user dashboard (PROJ-123)` (android-developer) and `iOS: Add user dashboard (PROJ-123)` (ios-developer)
+- `API Tests: Add user dashboard (PROJ-123)` (api-tester)
+- `UX Tests: Add user dashboard (PROJ-123)` (ui-tester)
+- `Mobile Tests: Add user dashboard (PROJ-123)` (mobile-tester)
 
 **Reviews live as comments on the artifact being reviewed** — same pattern the architect already uses for `ARCH_REVIEW` on SPEC. Review of SPEC → comment on SPEC sub-issue. Review of Backend → comment on Backend sub-issue. Cross-cutting end-to-end verdict → comment on root. See §6.7b for the full pattern, including the iteration marker.
 
@@ -551,6 +551,7 @@ mcp__plane-<workspace>__update_work_item(
 Sometimes mid-pipeline it becomes clear the work spans more than one cohesive deliverable: a follow-up phase, a parallel feature, a prerequisite that deserves its own SPEC. The wrong move is to add another SPEC sub-issue, or to nest sub-issues two levels deep. The right move:
 
 - The first check is at the start: one root = one deliverable that ships and is accepted on its own. The business-analyst proposes the split at gate 1, the system-analyst stops before Phase 2 if the SPEC would still cover several (role prompts). Growth found before `SPEC_APPROVED` takes the same path. On the yes to a split, Tron files the new roots and relays their ids to the business-analyst, who narrows REQUIREMENTS in place to this root's part and re-locks at gate 1; a system-analyst stopped on scope growth resumes from that narrowed REQUIREMENTS and edits its SPEC in place. After `SPEC_APPROVED` nothing the SPEC approved is split off: only work outside the approved SPEC goes to a new root; the approved scope stays and ships here.
+- **Two backend coders on one root** (Django and Rust work) is a split the system-analyst stops on in Phase 1 even when REQUIREMENTS record a declined split — the business-analyst does not assign coders, and a root has one Backend sub-issue and one backend coder, whom the testers wait for and who starts the frontend and mobile coders. On the initiator's yes, Tron files the roots as above; the root that needs the other's work names in SPEC §1 the upstream root, its merged commit and its repository when it is another one, and its coder checks that merge first (agent-base §9.5 step 2a).
 - Agents do not split scope themselves. They post a `BLOCKED — scope growth` comment in their own sub-issue (per §6.7c structure but with `Issue: scope of root <PROJECT-N> has grown beyond original SPEC; <one-line description of split>`), mention initiator, STOP.
 - On the user's yes to that split, Tron creates each **new root issue** describing the new phase / feature, links it with `relation: related-to` (or `blocks` / `blocked-by` as appropriate) and relays the ids; the pipeline on a new root starts in the order the split named.
 - Sub-issues never have grandchildren. The tree is exactly two levels deep: root → role sub-issue → (comments). Any work that doesn't fit in the role sub-issue's `description_html` belongs in a different root.
@@ -563,7 +564,7 @@ A documentation update or a one-line config tweak doesn't need 7 sub-issues + AR
 
 Flow:
 1. Initiator creates the root issue with the label `pipeline:doc-only` (in addition to any artifact label).
-2. Initiator triggers the relevant **coder** (django / react / vue / android / ios) directly — there is no BA, SA, architect, designer, or tester run.
+2. Initiator triggers the relevant **coder** (django / rust / react / vue / android / ios) directly — there is no BA, SA, architect, designer, or tester run.
 3. The coder works in **doc-only mode**: in its own worktree (agent-base §9.5), no PLAN, writes only documentation, posts `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target='backend'|'frontend'|'android'|'ios', summary='docs only — see diff', files=[…doc files…], verification=[], ready_for_review=False)`.
 4. Initiator reviews the diff; on «accepted» Tron pushes the branch and opens the MR (agent-base §9.5 step 7), the initiator merges it and closes the task. No final reviewer pass.
 
@@ -653,7 +654,7 @@ What must already exist on the root issue for an agent to do meaningful work. Th
 | system-analyst | root description empty / no REQUIREMENTS |
 | architect | no sub-issue with `artifact:spec` |
 | designer | no `artifact:spec` sub-issue **or** no APPROVED ARCH_REVIEW on it (the designer runs before gate 2; `SPEC_APPROVED` comes after) |
-| backend coder | no `artifact:spec` sub-issue **or** no `SPEC_APPROVED` marker |
+| backend coder (django-developer / rust-developer) | no `artifact:spec` sub-issue **or** no `SPEC_APPROVED` marker; also: SPEC §1 names an upstream backend root whose commit is not merged (agent-base §9.5 step 2a) |
 | frontend coder | no `artifact:backend` with CHANGES (when API integration needed) **or** no `artifact:design` sub-issue (when SPEC declared design dep) |
 | api-tester | no `artifact:backend` sub-issue (or no CHANGES comment in it) |
 | ui-tester | no `artifact:frontend` sub-issue (or no CHANGES comment in it) |

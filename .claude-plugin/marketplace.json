@@ -9,8 +9,8 @@
     {
       "name": "sdlc-agents",
       "source": "./",
-      "description": "14 SDLC workflow agents (BA, SA, architect, designer, coders, testers, reviewer), 4 meta-agents and 13 reusable skills.",
-      "version": "0.7.12",
+      "description": "15 SDLC workflow agents (BA, SA, architect, designer, coders, testers, reviewer), 4 meta-agents and 13 reusable skills.",
+      "version": "0.7.13",
       "author": {
         "name": "Dmitry Volodchenkov"
       },

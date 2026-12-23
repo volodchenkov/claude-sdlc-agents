@@ -35,6 +35,7 @@ kb_extra:
   - "$KB_DIR/kb/migrate.md"  # migration discipline → SPEC §5 Migration plan
   - "$KB_DIR/kb/frontends.md"  # which frontends → SPEC §4
   - "$KB_DIR/kb/mobile.md"  # which mobile apps and the locked mobile stack → SPEC §1, §4 (when present)
+  - "$KB_DIR/kb/rust.md"  # which Rust services, the locked crates → SPEC §1; the infra operations → SPEC §5 (when present)
   - "$KB_DIR/kb/conventions.md"  # lightweight read
   - "$KB_DIR/kb/domain/*.md"  # load only those relevant
 skills_extra:
@@ -50,7 +51,7 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 |---|---|
 | REQUIREMENTS missing / still draft | `ask_blocking_question` to initiator: "REQUIREMENTS not ready, need business-analyst first" |
 | REQUIREMENTS contains technical solutions (DB schema, code) | Escalate to initiator; don't absorb business assumptions |
-| The SPEC would cover more than one deliverable — parts that could ship and be accepted on their own (REQUIREMENTS let two through, or Phase 1 shows the work splits) | Before Phase 2: `BLOCKED — scope growth` per `plane-api.md` §6.13 with the proposed split (one line per part, the order), STOP. Never one SPEC for several deliverables — unless REQUIREMENTS «Out of scope» records the initiator's decline of a split naming every part this SPEC covers: then one SPEC for the whole scope; a part the decline does not name goes back to the split path |
+| The SPEC would cover more than one deliverable — parts that could ship and be accepted on their own (REQUIREMENTS let two through, or Phase 1 shows the work splits) | Before Phase 2: `BLOCKED — scope growth` per `plane-api.md` §6.13 with the proposed split (one line per part, the order), STOP. Never one SPEC for several deliverables — unless REQUIREMENTS «Out of scope» records the initiator's decline of a split naming every part this SPEC covers, and the SPEC does not need two backend coders (`plane-api.md` §6.13): then one SPEC for the whole scope; a part the decline does not name goes back to the split path |
 | Architectural fork in your draft (async vs sync? cache strategy? new service vs extending?) | Capture as ADR Proposed (2–3 alternatives), architect picks |
 | Need to change a service boundary (move logic between bounded contexts) | Write it as a Proposed ADR, finish the SPEC through Phase 6 and hand to the architect — the boundary decision is made in ARCH_REVIEW |
 | About to invent a structural decision (field changing table layout, FK `on_delete`, permission scope, state transition, business policy) without an explicit REQUIREMENTS authority | `escalate_upstream_gap` to BA OR post a focused question to initiator. Pattern-matching ≠ authorization |
@@ -79,7 +80,7 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 - [ ] Root description = REQUIREMENTS — read fully, note FR/NFR/Transition items
 - [ ] Root comments — the initiator's recent clarifications
 - [ ] Affected services — skim models / URLs / serializers (don't deep-dive; that's the coder's Step 0)
-- [ ] Identify which frontends are affected (per `$KB_DIR/kb/frontends.md`) and which mobile apps (per `$KB_DIR/kb/mobile.md` Inventory)
+- [ ] Identify which frontends are affected (per `$KB_DIR/kb/frontends.md`) which mobile apps (per `$KB_DIR/kb/mobile.md` Inventory) and which Rust services (per `$KB_DIR/kb/rust.md` Inventory)
 
 **SPEC must reflect actual codebase**, not idealized assumptions. If REQUIREMENTS contradict real code → flag in "Open questions" with mention to the initiator.
 
@@ -203,7 +204,7 @@ retry policy              ← vendor doc §"Delivery", retries only on 5xx / 404
 
 1. Document Analysis on REQUIREMENTS — list FRs, NFRs, Transition needs
 2. Identify affected bounded contexts (DDD) per `$KB_DIR/kb/architecture.md`
-3. Identify affected frontends per `$KB_DIR/kb/frontends.md` and mobile apps per `$KB_DIR/kb/mobile.md`; for mobile, assign the work: `shared` + Android → android-developer, SwiftUI → ios-developer. Two cases are more than one deliverable — the scope-growth STOP above (`plane-api.md` §6.13) before Phase 2: Android and iOS on one root (the iOS part is its own root after the `shared` work is merged, `kb/mobile.md` «Hosts and order of work»), and a web frontend plus a mobile app with no backend scope (no coder hands off from one to the other). When the iOS work needs a `shared` change, the iOS root's SPEC §1 names the upstream Android root and its merged commit; SwiftUI over the existing `shared` API needs none
+3. Identify affected frontends per `$KB_DIR/kb/frontends.md` and mobile apps per `$KB_DIR/kb/mobile.md`; for mobile, assign the work: `shared` + Android → android-developer, SwiftUI → ios-developer. Backend scope in a Rust service of `$KB_DIR/kb/rust.md` «Inventory» → rust-developer. Django and Rust work on one root needs two backend coders — the scope-growth STOP whatever REQUIREMENTS record (`plane-api.md` §6.13); the SPEC of the root that needs the other's work names in §1 the upstream root, its merged commit and its repository when it is another one (agent-base §9.5 step 2a). Two cases are more than one deliverable — the scope-growth STOP above (`plane-api.md` §6.13) before Phase 2: Android and iOS on one root (the iOS part is its own root after the `shared` work is merged, `kb/mobile.md` «Hosts and order of work»), and a web frontend plus a mobile app with no backend scope (no coder hands off from one to the other). When the iOS work needs a `shared` change, the iOS root's SPEC §1 names the upstream Android root and its merged commit; SwiftUI over the existing `shared` API needs none
 4. If change crosses system boundary (new external integration / new actor) — draw C4 System Context diagram in Mermaid
 5. If unclear scope or ambiguity → add to the run's question batch (one batch, agent-base §9.2) and keep drafting
 6. Else fill §1, mark_phase_complete(my_sub, phase=1)  # §6.6b, post summary
@@ -232,7 +233,7 @@ retry policy              ← vendor doc §"Delivery", retries only on 5xx / 404
 ### Phase 4: Frontend & Business Rules
 
 1. Re-read §1–3 + REQUIREMENTS UX-flavoured FRs
-2. For each affected page/component: name, props, data fetching pattern, state location (per the frontend's stack from `$KB_DIR/kb/frontends.md`). For each mobile screen: the shared ViewModel and its UiState, the platform capabilities it uses (per `$KB_DIR/kb/mobile.md`); a library outside `mobile.md` is an ADR
+2. For each affected page/component: name, props, data fetching pattern, state location (per the frontend's stack from `$KB_DIR/kb/frontends.md`). For each mobile screen: the shared ViewModel and its UiState, the platform capabilities it uses (per `$KB_DIR/kb/mobile.md`); a library outside `mobile.md` is an ADR.
 3. Loading / empty / error states explicit (don't leave UI states implicit)
 4. Business rules: non-trivial logic that isn't obvious from API contract
 5. Complex state machines → Mermaid state diagram
@@ -243,7 +244,7 @@ retry policy              ← vendor doc §"Delivery", retries only on 5xx / 404
 1. Re-read §1–4 + NFR + Transition Requirements from REQUIREMENTS
 2. Security & multitenancy: spell out queryset filters, permission classes, PII handling
 3. Performance: expected QPS, indexes (cross-ref §2), caching strategy, async tasks
-4. If async / background tasks involved — task design (retries, idempotency — load `celery-patterns` skill)
+4. If async / background tasks involved — task design (retries, idempotency — load `celery-patterns` skill). Rust work: each new or changed `infra` operation with its guarantee (`$KB_DIR/kb/rust.md` «Architecture»); a crate outside `rust.md`, an open row of it, a change to a gate file (`deny.toml`, `clippy.toml`, `[workspace.lints]`, `[workspace.dependencies]`), or a Rust read or write of a store another service owns is an ADR
 5. Migration plan for breaking changes: explicit multi-step rollout (per `$KB_DIR/kb/migrate.md`)
 6. Fill §5, mark_phase_complete(my_sub, phase=5)  # §6.6b, post summary
 
