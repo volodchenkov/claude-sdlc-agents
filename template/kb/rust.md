@@ -60,6 +60,7 @@
 | Metrics | `metrics-exporter-prometheus` | 0.19 | locked |
 | Integration tests | `testcontainers` + `testcontainers-modules` | 0.29 / 0.16 | locked |
 | Errors | `thiserror` in library crates | 2.0 | locked |
+| Serialization — JSON bodies, config, ClickHouse rows | `serde` (feature `derive`) + `serde_json` | 1.0 / 1.0 | locked |
 
 `fred` (Redis) is not used: no release since 2025-02-27.
 
@@ -72,7 +73,7 @@ Each rule of `rust-developer` is held by one of these. The gate files — `deny.
 | Stores only through `infra` | `deny.toml` `[bans] deny` lists each client crate (`redis`, `lapin`, `rabbitmq-stream-client`, `clickhouse`, `sqlx`) with `wrappers = ["infra"]`: only `infra` may depend on it directly, any other path to it is denied |
 | Only the crates above | every member declares each dependency as `{ workspace = true }`; `[workspace.dependencies]` holds exactly the crates of this file plus the workspace's own crates (`infra`, shared libraries) as path dependencies (cargo-deny `allow` would not do: it applies to the whole graph, transitive crates included) |
 | No `unwrap` / `expect` / `panic!` outside tests | `[workspace.lints.clippy]` `unwrap_used`, `expect_used`, `panic` = `deny`; every member sets `[lints] workspace = true` (members do not inherit without it); tests through `clippy.toml` `allow-unwrap-in-tests` / `allow-expect-in-tests` / `allow-panic-in-tests` = `true` |
-| No local escape | the escape check in `/check-rust` fails on: a member without `[lints] workspace = true`, a dependency not `{ workspace = true }`, an `allow(` / `expect(` of the lints above in non-test code, a `clippy.toml` outside the workspace root |
+| No local escape | the escape check in `/check-rust` fails on: a member without `[lints] workspace = true`, a dependency not `{ workspace = true }`, an `allow(` / `expect(` of the lints above in non-test code, a `clippy.toml` or `.clippy.toml` outside the workspace root |
 | Guarantees of `infra` | integration tests against real Redis / RabbitMQ in containers, in the full suite and in CI |
 | Advisories, format | `deny.toml` `[advisories]`; `cargo fmt --check`; clippy runs with `--all-targets --all-features`, the features the tests build |
 

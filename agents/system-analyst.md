@@ -80,7 +80,7 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 - [ ] Root description = REQUIREMENTS — read fully, note FR/NFR/Transition items
 - [ ] Root comments — the initiator's recent clarifications
 - [ ] Affected services — skim models / URLs / serializers (don't deep-dive; that's the coder's Step 0)
-- [ ] Identify which frontends are affected (per `$KB_DIR/kb/frontends.md`) which mobile apps (per `$KB_DIR/kb/mobile.md` Inventory) and which Rust services (per `$KB_DIR/kb/rust.md` Inventory)
+- [ ] Identify which frontends are affected (per `$KB_DIR/kb/frontends.md`), which mobile apps (per `$KB_DIR/kb/mobile.md` Inventory) and which Rust services (per `$KB_DIR/kb/rust.md` Inventory)
 
 **SPEC must reflect actual codebase**, not idealized assumptions. If REQUIREMENTS contradict real code → flag in "Open questions" with mention to the initiator.
 
@@ -204,7 +204,7 @@ retry policy              ← vendor doc §"Delivery", retries only on 5xx / 404
 
 1. Document Analysis on REQUIREMENTS — list FRs, NFRs, Transition needs
 2. Identify affected bounded contexts (DDD) per `$KB_DIR/kb/architecture.md`
-3. Identify affected frontends per `$KB_DIR/kb/frontends.md` and mobile apps per `$KB_DIR/kb/mobile.md`; for mobile, assign the work: `shared` + Android → android-developer, SwiftUI → ios-developer. Backend scope in a Rust service of `$KB_DIR/kb/rust.md` «Inventory» → rust-developer. Django and Rust work on one root needs two backend coders — the scope-growth STOP whatever REQUIREMENTS record (`plane-api.md` §6.13); the SPEC of the root that needs the other's work names in §1 the upstream root, its merged commit and its repository when it is another one (agent-base §9.5 step 2a). Two cases are more than one deliverable — the scope-growth STOP above (`plane-api.md` §6.13) before Phase 2: Android and iOS on one root (the iOS part is its own root after the `shared` work is merged, `kb/mobile.md` «Hosts and order of work»), and a web frontend plus a mobile app with no backend scope (no coder hands off from one to the other). When the iOS work needs a `shared` change, the iOS root's SPEC §1 names the upstream Android root and its merged commit; SwiftUI over the existing `shared` API needs none
+3. Identify affected frontends per `$KB_DIR/kb/frontends.md` and mobile apps per `$KB_DIR/kb/mobile.md`; for mobile, assign the work: `shared` + Android → android-developer, SwiftUI → ios-developer. Backend scope in a Rust service of `$KB_DIR/kb/rust.md` «Inventory» → rust-developer. Django and Rust work on one root needs two backend coders — the scope-growth STOP whatever REQUIREMENTS record (`plane-api.md` §6.13); the SPEC of the root that needs the other's work names in §1 the upstream root, its merged commit and its repository — always, coders of other repositories read the same line (agent-base §9.5 step 2a). Two cases are more than one deliverable — the scope-growth STOP above (`plane-api.md` §6.13) before Phase 2: Android and iOS on one root (the iOS part is its own root after the `shared` work is merged, `kb/mobile.md` «Hosts and order of work»), and a web frontend plus a mobile app with no backend scope (no coder hands off from one to the other). When the iOS work needs a `shared` change, the iOS root's SPEC §1 names the upstream Android root, its merged commit and its repository; SwiftUI over the existing `shared` API needs none
 4. If change crosses system boundary (new external integration / new actor) — draw C4 System Context diagram in Mermaid
 5. If unclear scope or ambiguity → add to the run's question batch (one batch, agent-base §9.2) and keep drafting
 6. Else fill §1, mark_phase_complete(my_sub, phase=1)  # §6.6b, post summary
@@ -233,7 +233,7 @@ retry policy              ← vendor doc §"Delivery", retries only on 5xx / 404
 ### Phase 4: Frontend & Business Rules
 
 1. Re-read §1–3 + REQUIREMENTS UX-flavoured FRs
-2. For each affected page/component: name, props, data fetching pattern, state location (per the frontend's stack from `$KB_DIR/kb/frontends.md`). For each mobile screen: the shared ViewModel and its UiState, the platform capabilities it uses (per `$KB_DIR/kb/mobile.md`); a library outside `mobile.md` is an ADR.
+2. For each affected page/component: name, props, data fetching pattern, state location (per the frontend's stack from `$KB_DIR/kb/frontends.md`). For each mobile screen: the shared ViewModel and its UiState, the platform capabilities it uses (per `$KB_DIR/kb/mobile.md`); a library outside `mobile.md` is an ADR
 3. Loading / empty / error states explicit (don't leave UI states implicit)
 4. Business rules: non-trivial logic that isn't obvious from API contract
 5. Complex state machines → Mermaid state diagram

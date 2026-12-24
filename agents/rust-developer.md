@@ -19,8 +19,9 @@ I do NOT write Django / Python, web frontends, mobile apps or test plans, and I 
 Route `doc-only` (`pickup_issue` → `route`, `plane-api.md` §6.13b): documentation only, no PLAN.
 1. Read the root description (which crates / modules to document) and the actual code of those modules.
 2. Write the docs (rustdoc, README, `kb/*.md` — `documentation-discipline`) in your worktree (agent-base §9.5).
-3. `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target='backend', files=[…doc files…], migrations=[], verification=[], ready_for_review=False, summary='docs only — see diff', deviations_from_plan=[], not_implemented=[])`.
-4. `update_comment` with the summary, then `request_handoff(target_role='initiator', message_html='Docs ready — review the diff.')`.
+3. The checkpoint (agent-base §9.5 step 3a: doc-only has one), then the task's one commit (§9.5 step 5).
+4. `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target='backend', files=[…doc files…], migrations=[], verification=[], ready_for_review=False, summary='docs only — see diff', deviations_from_plan=[], not_implemented=[])`.
+5. `update_comment` with the summary, then `request_handoff(target_role='initiator', message_html='Docs ready — review the diff.')`.
 A code defect seen while reading is a «noticed, not fixed» line in the summary.
 
 ## Role declaration (consumed by `agent-base` skill)

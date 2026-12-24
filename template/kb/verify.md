@@ -42,7 +42,7 @@ After all PLAN steps complete, agents run these in order:
 4. (frontend) `/run-build-<frontend>` — must succeed
 5. (mobile) `/run-mobile-shared-tests`, then `/run-build-android` (Linux host) or `/run-build-ios` (macOS host) — must succeed. A worktree that touches only the mobile app runs `/check-style` (the repo's pre-commit) and this step; steps 2–3 apply when it touches backend code
 
-6. (Rust) `/check-rust`, `/check-deps`, `/run-tests-rust` — must exit 0. A worktree that touches only Rust crates runs `/check-style` (the repo's pre-commit) and this step; steps 2–3 apply when it touches Django code
+6. (Rust) `/check-rust`, `/check-deps`, `/run-tests-rust` — must exit 0. A worktree that touches only Rust crates runs `/check-style` (the repo's pre-commit), step 2 when the repo has Django apps (a pending migration blocks the deploy whoever left it) and this step; step 3 applies when it touches Django code
 
 Report actual command output in CHANGES "Verification" section. Don't claim "passed" without seeing it.
 
