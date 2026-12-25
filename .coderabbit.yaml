@@ -33,7 +33,7 @@ reviews:
     - path: "agents/*.md"
       instructions: |
         Each agent prompt has a strict structure: YAML frontmatter (name,
-        description, model, tools, optional background) → Identity →
+        description, model, tools, optional effort and background) → Identity →
         Greeting → Project context → Skills → STOP conditions → Plane
         protocol → Input/Output → Step 0 → Process → Stack/Rules → DoD →
         Never do → Re-entry & Completion. Flag missing or reordered
