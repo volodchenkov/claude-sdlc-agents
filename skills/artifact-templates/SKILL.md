@@ -18,8 +18,8 @@ This skill provides the **uniform Markdown structure** for every artifact produc
 | ARCH_REVIEW | comment in SPEC sub-issue (the architect) — posted via `post_review(sub_uuid=<the SPEC sub_uuid — find_artifact_by_label('spec', root_uuid)>, …)` |
 | SPEC_APPROVED marker | comment in SPEC sub-issue (the architect, after iterations) — posted via `mark_spec_approved(spec_sub_uuid=<the SPEC sub_uuid — find_artifact_by_label(role='spec', root_uuid)>, …)` |
 | Design brief | `description_html` of Design sub-issue (the designer) |
-| PLAN (backend / frontend / mobile) | `description_html` of role sub-issue (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer) |
-| CHANGES (backend / frontend / mobile) | comment in role sub-issue (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer) — posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target=…, …)` |
+| PLAN (backend / frontend / mobile) | `description_html` of role sub-issue (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer) |
+| CHANGES (backend / frontend / mobile) | comment in role sub-issue (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer) — posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target=…, …)` |
 | Test plan (API / UX / mobile) | `description_html` of test sub-issue (the api-tester / the ui-tester / the mobile-tester) |
 | Bug report | comment in test sub-issue + back-link to relevant Code sub-issue — posted via `post_bug_report(test_sub_uuid=<own sub_uuid — agent-base §9.7>, affected_sub_uuid=…, …)` |
 | Test report | comment in test sub-issue (final summary by the api-tester / the ui-tester / the mobile-tester) |
@@ -484,7 +484,7 @@ When the designer re-runs in UX review mode, findings go in **separate comments*
 
 ---
 
-## PLAN (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer — role sub-issue description)
+## PLAN (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer — role sub-issue description)
 
 The PLAN lives in `description_html` of your role sub-issue (backend / frontend). It is the **only source of truth between invocations** under step-execution discipline — checkbox state in the PLAN is what tells your next invocation which step to run.
 
@@ -526,11 +526,13 @@ Every step in §Steps MUST pass the **5-budget AND-filter** from `step-execution
 
 **Frontend version** (the vue-developer / the react-developer) is the same shape with frontend-relevant Files (components, routes, state modules); no Migrations section. The **mobile version** (the android-developer / the ios-developer) is the frontend shape with mobile Files (`shared` modules, ViewModels, screens, platform implementations). A change to a persisted schema in `shared` (a Room entity, a DataStore key) keeps the Migrations section: the migration, and a test that upgrades data written by the previous version — a Room database for an entity, a DataStore file for a key.
 
+The **Rust version** (the rust-developer) is the backend shape: its Migrations section covers every persisted format the service owns (Redis keys and values, message formats, a schema an ADR gives it), each changed format with tests that the new version reads the old data and the old version reads the new (both run during a rollout) — or a staged rollout in the SPEC, each new one with a test of its first version; its live checks list protocol flows and consumers next to endpoints.
+
 **Sizing rules** are enforced by `step-execution-discipline` SKILL — read it before drafting Steps. A PLAN whose steps don't pass the 5-budget AND-filter is rejected on review; redraft instead of executing.
 
 ---
 
-## CHANGES (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer)
+## CHANGES (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer)
 
 Posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target='backend'|'frontend'|'android'|'ios', …)` (`plane-api.md` §6.7d). The named op renders the canonical "Files / Migrations / Verification / Performance / Deviations from PLAN / Not implemented" sections from your fields and posts as a comment on `sub_uuid`.
 
@@ -691,7 +693,7 @@ There is no REVIEW sub-issue. The marker `<p><strong>REVIEW (iter {N}) — {VERD
 - REQUIREMENTS: root description (the business-analyst) — {short note on completeness}
 - SPEC: {link to <PROJECT_IDENTIFIER>-{seq}} (the system-analyst, the architect APPROVED)
 - Design: {link} (the designer) — Mode B UX review {APPROVED / N/A}
-- Backend CHANGES: {link} (the django-developer)
+- Backend CHANGES: {link} (the django-developer / the rust-developer)
 - Frontend CHANGES: {link} (the vue-developer / the react-developer)
 - Android / iOS CHANGES: {link} (the android-developer / the ios-developer)
 - API test report: {link} (the api-tester) — {N passed / F failed}

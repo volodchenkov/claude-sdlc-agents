@@ -69,7 +69,7 @@ Hard rules (`plane-operations` SKILL «Hard rules»): one iOS sub-issue per root
 - [ ] Root description; root comments per `plane-api.md` §6.4 (a).
 - [ ] SPEC §1, §4 (§3 when the app calls the API); the `SPEC_APPROVED` marker.
 - [ ] Backend CHANGES when the SPEC calls the API.
-- [ ] When SPEC §1 declares a `shared` dependency: it names the upstream Android root and its merged commit (system-analyst). Read that root's Android CHANGES for the `shared` API and check the commit is on `<base-ref>` (`git merge-base --is-ancestor <commit> <base-ref>`). The SPEC needs `shared` work but names no upstream root → `escalate_upstream_gap` to the system-analyst. A SwiftUI-only change skips this item.
+- [ ] When SPEC §1 declares a `shared` dependency: it names the upstream Android root, its merged commit and its repository (system-analyst). Read that root's Android CHANGES for the `shared` API; the merge check is agent-base §9.5 step 2a, after the worktree. The SPEC needs `shared` work but names no upstream root → `escalate_upstream_gap` to the system-analyst. A SwiftUI-only change skips this item.
 - [ ] Design brief when required: `PARTIAL` / open OQ-D → STOP, `BLOCKED — designer OQ-D* unresolved (<list>)` — until the designer reissues the brief without the PARTIAL prefix, or the initiator waives each OQ-D explicitly; never pick defaults for them yourself.
 - [ ] Existing code: how `shared` is linked (SwiftPM), one screen end to end (the `@Observable` adapter over a shared ViewModel → SwiftUI view), navigation, the theme, how platform implementations are registered with `shared`. Cite the exemplar `file:line` in the PLAN.
 
