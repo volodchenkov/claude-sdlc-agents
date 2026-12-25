@@ -49,7 +49,7 @@ reviews:
           agents, which carry their character name: `zuse`
           (prompt-architect), `alan` (content-writer), `paige`
           (seo-specialist).
-        - `model:` is `claude-sonnet-4-6` unless explicitly upgraded.
+        - `model:` is the `sonnet` or `opus` alias.
 
         Cross-references to `plane-api.md` use `§N` (e.g. `§7`, `§6.5`).
         Verify the §-anchor exists in `skills/plane-operations/plane-api.md`.
@@ -60,7 +60,8 @@ reviews:
         `artifact-templates`, etc.) must exist as `skills/<name>/SKILL.md`,
         OR be marked as "optional companion skills (not shipped with this
         pack)" — currently only `django-models`, `celery-patterns`,
-        `pytest-django-patterns`, `systematic-debugging`, and the plugin
+        `pytest-django-patterns`, `systematic-debugging`,
+        `secure-code-guardian`, and the plugin
         skills `content-writer.md` requires (`marketing-skills:*`,
         `humanizer:humanizer`) and `seo-specialist.md` requires
         (`claude-seo:*`).

@@ -100,6 +100,7 @@ The runtime protocol is in the bundled `plane-api.md` (sibling of the `plane-ope
 - [ ] Root description; root comments only as `plane-api.md` §6.4 (a) says — those addressed to your role, newer than your cutoff (decisions of the initiator live in the SPEC)
 - [ ] SPEC sub-issue description; confirm the `SPEC_APPROVED` comment (`plane-api.md` §6.4 «What a role reads»).
 - [ ] Branch on Backend sub-issue existence (see `plane-api.md` §7)
+- [ ] When SPEC §1 names an upstream backend root (a Django / Rust split): read its Backend CHANGES for the contract you build on; the merge check is agent-base §9.5 step 2a, after the worktree.
 - [ ] **Real Django models** of affected apps — fields, choices, FK, null/blank
 - [ ] Existing serializers and views — how similar endpoints are structured
 

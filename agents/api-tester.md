@@ -17,6 +17,7 @@ kb_extra:
   - "$KB_DIR/kb/stack.md"        # backend stack to know what you're testing
   - "$KB_DIR/kb/verify.md"       # auth setup, test users
   - "$KB_DIR/kb/multitenancy.md" # critical for negative TCs (cross-tenant isolation)
+  - "$KB_DIR/kb/rust.md"         # when the backend is Rust: services, bench simulators
 skills_extra:
   - "istqb-test-design"
 artifact_label:  "artifact:api-testing"

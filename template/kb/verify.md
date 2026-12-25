@@ -25,6 +25,9 @@ target, npm script, or shell snippet it wraps).
 | `/run-mobile-shared-tests` | KMP shared tests — `shared` enables Android host tests in its `androidLibrary` block (off by default in the KMP Android library plugin), else on Linux this runs no test | `./gradlew :shared:allTests` |
 | `/run-build-android` | Android build + ktlint + Android Lint | `./gradlew :androidApp:assembleDebug ktlintCheck lint` |
 | `/run-build-ios` | iOS build + tests + swift-format (macOS host) | `xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -destination 'platform=iOS Simulator,name=<device>' build test && swift format lint --strict --recursive iosApp` |
+| `/check-rust` | Rust format, clippy and the escape check of `kb/rust.md` «Gates» | `cargo fmt --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && <escape-check script>` |
+| `/run-tests-rust` | Rust unit + integration tests (containers — needs Docker) | `cargo test --workspace --all-features` |
+| `/check-deps` | `deny.toml` bans (client crates only in `infra`) and advisories — `kb/rust.md` «Gates» | `cargo deny check` |
 | `/run-maestro` | Maestro flows on a booted emulator / simulator | `maestro test .maestro/` |
 
 (Adjust to your project's actual commands.)
@@ -38,6 +41,8 @@ After all PLAN steps complete, agents run these in order:
 3. `/run-tests-all` — must pass (= what `git commit` runs in pre-commit)
 4. (frontend) `/run-build-<frontend>` — must succeed
 5. (mobile) `/run-mobile-shared-tests`, then `/run-build-android` (Linux host) or `/run-build-ios` (macOS host) — must succeed. A worktree that touches only the mobile app runs `/check-style` (the repo's pre-commit) and this step; steps 2–3 apply when it touches backend code
+
+6. (Rust) `/check-rust`, `/check-deps`, `/run-tests-rust` — must exit 0. A worktree that touches only Rust crates runs `/check-style` (the repo's pre-commit), step 2 when the repo has Django apps (a pending migration blocks the deploy whoever left it) and this step; step 3 applies when it touches Django code
 
 Report actual command output in CHANGES "Verification" section. Don't claim "passed" without seeing it.
 

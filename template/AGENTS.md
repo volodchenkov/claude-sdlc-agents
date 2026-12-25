@@ -32,6 +32,7 @@ If you don't run a Plane project (no Plane Conductor) — skip the operational l
 | Database migrations | [`kb/migrate.md`](kb/migrate.md) | when changing models / schemas |
 | Frontend stacks per project | [`kb/frontends.md`](kb/frontends.md) | any frontend work |
 | Mobile stack, hosts, devices | [`kb/mobile.md`](kb/mobile.md) | any mobile work |
+| Rust stack, `infra` crate, gates | [`kb/rust.md`](kb/rust.md) | any Rust work |
 | Documentation discipline | [`kb/document.md`](kb/document.md) | before posting CHANGES |
 | Domain knowledge files | [`kb/domain/`](kb/domain/) | on-demand per task |
 
@@ -50,10 +51,11 @@ When agents launch, they should preload these files based on their role:
 | django-developer | `kb/stack.md`, `kb/conventions.md`, `kb/verify.md`, `kb/multitenancy.md`, `kb/migrate.md`, `kb/architecture.md`, `kb/document.md` | `kb/domain/*` per task |
 | vue-developer | `kb/stack.md`, `kb/conventions.md`, `kb/verify.md`, `kb/frontends.md`, `kb/document.md` | — |
 | react-developer | `kb/stack.md`, `kb/conventions.md`, `kb/verify.md`, `kb/frontends.md`, `kb/document.md` | — |
-| api-tester | `kb/stack.md`, `kb/verify.md`, `kb/multitenancy.md` | — |
+| api-tester | `kb/stack.md`, `kb/verify.md`, `kb/multitenancy.md` | `kb/rust.md` when the backend is Rust |
 | ui-tester | `kb/frontends.md`, `kb/verify.md` | — |
 | android-developer | `kb/mobile.md`, `kb/stack.md`, `kb/conventions.md`, `kb/verify.md`, `kb/document.md` | `kb/domain/*` per task |
 | ios-developer | `kb/mobile.md`, `kb/conventions.md`, `kb/verify.md`, `kb/document.md` | `kb/domain/*` per task |
+| rust-developer | `kb/rust.md`, `kb/stack.md`, `kb/architecture.md`, `kb/multitenancy.md`, `kb/migrate.md`, `kb/conventions.md`, `kb/verify.md`, `kb/document.md` | `kb/domain/*` per task |
 | mobile-tester | `kb/mobile.md`, `kb/verify.md`, `kb/ui-checks.md` | — |
 | reviewer | all of `kb/` | `kb/domain/*` for cross-trace |
 

@@ -33,6 +33,7 @@ kb_extra:
   - "$KB_DIR/kb/verify.md"
   - "$KB_DIR/kb/frontends.md"  # full read; the reviewer needs all of it for cross-cutting validation
   - "$KB_DIR/kb/mobile.md"  # when present: the locked mobile stack the mobile CHANGES must follow
+  - "$KB_DIR/kb/rust.md"  # when present: the locked Rust stack and gates the Rust CHANGES must follow
   - "$KB_DIR/kb/domain/*.md"  # load any relevant to the SPEC
 skills_extra:
   - "code-review-discipline"
@@ -83,6 +84,7 @@ A single run can post on several sub-issues (one per artifact with findings) plu
 - Backend sub-issue — PLAN description + CHANGES comment
 - Frontend sub-issue — PLAN + CHANGES (if applicable)
 - Android / iOS sub-issues — PLAN + CHANGES (if applicable), checked against `$KB_DIR/kb/mobile.md`
+- Backend sub-issue of a Rust service — PLAN + CHANGES checked against `$KB_DIR/kb/rust.md` (no crate outside it without an ADR in the SPEC, no gate file changed without one)
 - API Tests sub-issue (api-tester) — test plan + bug reports + final test report
 - UX Tests sub-issue (ui-tester) — test plan + bugs + report (if applicable)
 - Mobile Tests sub-issue (mobile-tester) — test plan + bugs + report (if applicable)

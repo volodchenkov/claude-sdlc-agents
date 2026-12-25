@@ -30,6 +30,7 @@ convention. Agents read AGENTS.md first; AGENTS.md links here.
 | `migrate.md` | DB migration discipline (settings module, large-table policy, multi-step plan) | required for backend |
 | `frontends.md` | Per-frontend stacks, build commands | required if any frontend |
 | `mobile.md` | House mobile stack (KMP core + SwiftUI / Compose), platform capabilities, CI | required if any mobile app |
+| `rust.md` | House Rust stack (crates, the `infra` crate, the gates that hold the rust-developer's rules) | required if any Rust service |
 | `document.md` | Docstring style, doc-generation tool | required |
 | `seo.md` | Sites, markets, engines, SEO data sources and quotas, who implements fixes — read by the SEO specialist | write `"N/A — no public site"` if not applicable |
 | `domain/` | Drop ad-hoc domain knowledge files here | optional |

@@ -89,7 +89,7 @@ The pipeline uses two label families. The setup script creates them; agents quer
 artifact:requirements   # root issue (optional)
 artifact:spec           # system-analyst
 artifact:design         # designer
-artifact:backend        # django-developer (or other backend role)
+artifact:backend        # django-developer / rust-developer (or other backend role)
 artifact:frontend       # vue-developer or react-developer
 artifact:android        # android-developer (shared KMP core + Android)
 artifact:ios            # ios-developer (SwiftUI)
@@ -102,7 +102,7 @@ There is no `artifact:review` label. The reviewer (and the architect) own no sub
 
 ```
 role:business-analyst   role:system-analyst   role:architect      role:designer
-role:python-developer   role:vue-developer    role:react-developer
+role:python-developer   role:rust-developer   role:vue-developer    role:react-developer
 role:android-developer      role:ios-developer      role:mobile-tester
 role:api-tester         role:ui-tester        role:reviewer
 ```

@@ -1,6 +1,6 @@
 ---
 name: documentation-discipline
-description: Use this skill when working as a coder (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer) and your implementation is complete — what documentation to update, where, and how. Covers docstrings, README updates, API endpoint docs, ADR status updates, migration notes, inline comments. The author of the change is responsible for the documentation.
+description: Use this skill when working as a coder (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer / the rust-developer) and your implementation is complete — what documentation to update, where, and how. Covers docstrings, README updates, API endpoint docs, ADR status updates, migration notes, inline comments. The author of the change is responsible for the documentation.
 ---
 
 # Documentation Discipline
@@ -166,6 +166,12 @@ For the android-developer and the ios-developer:
 - **KDoc** on every public type and function in `shared` — purpose, params, returns, which platform implements an injected interface. The iOS side reads these through the generated Swift API, so they are the contract.
 - **DocC comments** (`///`) on public Swift types and on each platform implementation behind a `shared` interface.
 - **README.md** in `shared/`, `androidApp/` and `iosApp/` when a module gains a new convention (DI module layout, a new platform capability).
+
+### 1d. Rust documentation
+
+For the rust-developer:
+- **rustdoc** (`///`) on every public item of a library crate — purpose, errors (`# Errors`), panics if any (`# Panics`); on every `infra` operation also the guarantee it gives (confirm, idempotency, timeout).
+- **README.md** in a crate when it gains a new convention (a new `infra` operation family, a new service).
 
 ### 2. Inline comments
 
