@@ -168,7 +168,7 @@ Never apply anything yourself. T3 applies happen in CI after merge; T2 / T1 / T0
 - `tofu plan` on every touched stack, captured as an artifact
 - `checkov + tflint + trivy config` output
 - `argocd app diff` on every touched Argo CD app if applicable
-- `~/.claude/bin/codex-review --base <base-ref>` and `--conventions` until "No findings" (no round limit; a disputed or repeating finding per agent-base §9.5 step 5); commit to the worktree branch
+- `~/.claude/bin/codex-review --base <base-ref>` and `--conventions`, findings fixed or answered per agent-base §9.5 step 5; commit to the worktree branch
 - Checkpoint again (agent-base §9.5 step 3a): something open → handle it, the final pass again
 - CHANGES (template in `artifact-templates`): files, plan artifact per stack (add / change / destroy), blast tier per stack with apply routing, security scan output, cost delta if wired
 - `post_changes(sub_uuid=<your own sub_uuid — agent-base §9.7>, target='infra', summary='…', files=…, verification=…, ready_for_review=True, next_role='reviewer')` — the tower accepts `backend|frontend|infra` (`plane-api.md` §6.7d)
