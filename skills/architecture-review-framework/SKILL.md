@@ -28,9 +28,9 @@ This skill focuses on **Mode A**; Mode B uses the same area lens.
 
 ---
 
-## The 7 Review Areas
+## The 8 Review Areas
 
-Every ARCH_REVIEW iteration covers all 7 — even if some are N/A for the given SPEC, **explicitly state why N/A**. Silent skipping is the most common architecture review failure mode.
+Every ARCH_REVIEW iteration covers all 8 — even if some are N/A for the given SPEC, **explicitly state why N/A**. Silent skipping is the most common architecture review failure mode.
 
 ### Area 0: Implementation-readiness (ATAM-style concrete scenarios)
 

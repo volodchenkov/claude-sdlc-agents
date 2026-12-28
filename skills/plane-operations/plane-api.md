@@ -604,7 +604,7 @@ Every agent run is one of: first run, continuation, rework, or idle. Algorithm:
 
 3. If my_sub is None:
    → FIRST RUN: the role's full process (see role prompt); its own sub-issue, if the
-     role owns one, and the startup comment as agent-base §9.7 and §8 say.
+     role owns one, and the startup comment as agent-base §9.7 and §7 say.
 
 4. If my_sub exists:
    → Read my_sub comments with `list_comments(limit=200)` (newest first; one call, so no page
