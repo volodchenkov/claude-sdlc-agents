@@ -152,7 +152,7 @@ the system-analyst fills this template across **6 phases** (chained inside one r
 
 ### Conciseness rules — keep SPEC under control
 
-A SPEC is read by the architect, designer, coders, testers, and the final reviewer, often multiple times. A bloated SPEC hits Claude Code's MCP tool-result token cap and silently hangs the reader (the COIN-38 incident: ~110 KB description blocked every downstream agent). Apply these four rules whenever you write or revise the SPEC.
+A SPEC is read by the architect, designer, coders, testers, and the final reviewer, often multiple times. A bloated SPEC hits Claude Code's MCP tool-result token cap and silently hangs the reader (the PROJ-38 incident: ~110 KB description blocked every downstream agent). Apply these four rules whenever you write or revise the SPEC.
 
 1. **Revisions REPLACE in place. Never accumulate parallel versions.** When the architect's `CHANGES_REQUIRED` or a downstream `BLOCKED — upstream gap` lands on §X.Y, rewrite §X.Y so it reflects the *final, correct* decision — overwrite the prior text. Do not add a "Revision 2" block below the original. Do not paste both versions side-by-side. The whole point of one-sub-per-role is that the SPEC has *exactly one current state*. Record the change as a single line in the `## Revision history` footer (template below): `Rev N — YYYY-MM-DD: <one-line summary; link to the BLOCKED / ARCH_REVIEW comment>`.
 

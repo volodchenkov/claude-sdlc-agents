@@ -9,6 +9,7 @@
 .env
 .env.local
 *.local.md
+handoff/
 
 # npx skills add — local installations, not part of plugin
 .agents/
