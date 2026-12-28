@@ -13,7 +13,7 @@
 | CodeRabbit locally, before every push to a PR | `cr review --agent --base master` |
 | CodeRabbit CLI install (once) | `curl -fsSL https://cli.coderabbit.ai/install.sh \| sh`, then in a new shell `cr auth login` (`cr auth login --region eu` for EU accounts) |
 
-Run `cr review` before pushing and fix everything it reports in one pass: the PR bot reviews incrementally (only commits it has not seen) and its hourly PR allowance is small (this repo got one per hour), so findings left for it arrive one round at a time. The CLI has a separate allowance. Limits per plan: <https://docs.coderabbit.ai/management/plans>. On the PR, read the review **body** too — "Outside diff range" findings are there, not in the threads.
+Run `cr review` before pushing and fix or answer everything it reports in one pass, as `agent-base` §9.5 step 5 says for review findings: the PR bot reviews incrementally (only commits it has not seen) and its hourly PR allowance is small (this repo got one per hour), so findings left for it arrive one round at a time. The CLI has a separate allowance. Limits per plan: <https://docs.coderabbit.ai/management/plans>. On the PR, read the review **body** too — "Outside diff range" findings are there, not in the threads.
 
 Hooks: whitespace / EOF / JSON / YAML, `ruff` on Python files only — `tools/*.py`, `hooks/*.py` (it would rewrite Python examples inside markdown), `shellcheck`, agent / skill frontmatter (`name` + `description`), and on pre-push the plugin version vs `origin/master`.
 

@@ -603,10 +603,8 @@ Every agent run is one of: first run, continuation, rework, or idle. Algorithm:
 2. find_artifact_by_label(role=<my role key>, root_uuid=root_uuid) (§6.3) → my_sub or None
 
 3. If my_sub is None:
-   → FIRST RUN.
-   → check the role's preconditions (unmet → ask_blocking_question, STOP, nothing created);
-     then create_sub_issue (§6.5) and the startup comment (§6.2) (agent-base §9.7, §8),
-     then the role's full process (see role prompt).
+   → FIRST RUN: the role's full process (see role prompt); its own sub-issue, if the
+     role owns one, and the startup comment as agent-base §9.7 and §8 say.
 
 4. If my_sub exists:
    → Read my_sub comments with `list_comments(limit=200)` (newest first; one call, so no page

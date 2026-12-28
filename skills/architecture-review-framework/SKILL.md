@@ -132,7 +132,7 @@ If multitenancy is N/A, mark this area N/A with reason and skip.
 
 ### Area 7: Project rules and exemplars
 
-**What to check:** every SPEC row against the repo `CLAUDE.md` rules for its element type, and its `Follows:` exemplar opened and compared.
+**What to check:** every SPEC row for a new or changed code element (not traceability rows) against the repo `CLAUDE.md` rules for its element type, and its `Follows:` exemplar opened and compared.
 
 **Failure modes:** a row with neither a `Follows:` exemplar nor a `New pattern` with its reason, an exemplar that does not match, or a `New pattern` where an existing one fits — each is a major: coders copy what the SPEC points at.
 
