@@ -89,7 +89,7 @@ If a single TC takes >15 min on its own (e.g. it waits for a Celery task chain) 
 5. `post_startup_comment` → save comment_id
 6. Compose test plan (template in `artifact-templates`):
    - **Capture SPEC Rev N** at top of plan as the version-under-test
-   - Every TC header MUST cite `Tests: SPEC §X.Y (Rev N) — FR-Z` per `istqb-test-design` SKILL §"SPEC-Rev citation". Catches the COIN-126 stale-test pattern (TR-01 asserting `PeriodicTask created` after backend dropped it)
+   - Every TC header MUST cite `Tests: SPEC §X.Y (Rev N) — FR-Z` per `istqb-test-design` SKILL §"SPEC-Rev citation". Catches the PROJ-126 stale-test pattern (TR-01 asserting `PeriodicTask created` after backend dropped it)
    - Scope (in / out)
    - Test approach (level, types, tools — pytest+requests / curl / Postman / etc.)
    - **TC-batches with checkboxes** (`- [ ] **Batch 1: <name>**` followed by the TCs it contains, each with its ISTQB technique). Apply the right technique per FR/NFR/AC:

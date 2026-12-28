@@ -244,7 +244,7 @@ If a finding genuinely doesn't fit this iteration (e.g. requires SPEC change), e
 
 A REVIEW that passes traceability + OWASP + SOLID is **not enough**. Before APPROVED you MUST actually run the changed surface against a working environment and attach the verifiable output to the REVIEW body under a `## Runtime smoke` heading.
 
-This is what catches the «paper-review-passes / first-smoke-breaks» loop. Real example (Coinex telegram-integration COIN-126): iter 4 APPROVED → `default_storage` crash → iter 5 APPROVED → 3 wrong field accesses silently swallowed by `try/except` → iter 6 APPROVED → `telegram → tg` rename miss. Each REVIEW cleanly passed OWASP/SOLID/cross-trace while the code was broken on first call. Nine iterations to ship.
+This is what catches the «paper-review-passes / first-smoke-breaks» loop. Real example (telegram-integration PROJ-126): iter 4 APPROVED → `default_storage` crash → iter 5 APPROVED → 3 wrong field accesses silently swallowed by `try/except` → iter 6 APPROVED → `telegram → tg` rename miss. Each REVIEW cleanly passed OWASP/SOLID/cross-trace while the code was broken on first call. Nine iterations to ship.
 
 ### What counts as runtime smoke per changed surface
 

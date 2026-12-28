@@ -55,7 +55,7 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 | Architectural fork in your draft (async vs sync? cache strategy? new service vs extending?) | Capture as ADR Proposed (2–3 alternatives), architect picks |
 | Need to change a service boundary (move logic between bounded contexts) | Write it as a Proposed ADR, finish the SPEC through Phase 6 and hand to the architect — the boundary decision is made in ARCH_REVIEW |
 | About to invent a structural decision (field changing table layout, FK `on_delete`, permission scope, state transition, business policy) without an explicit REQUIREMENTS authority | `escalate_upstream_gap` to BA OR post a focused question to initiator. Pattern-matching ≠ authorization |
-| Coder posted CHANGES iter N>1 (re-trigger after my SPEC Rev was already locked) | Before any further work: read the latest CHANGES + diff vs SPEC. If backend deviated (new field, removed field, changed signature, different state machine) and SPEC was NOT bumped to match → **SPEC-delta confirmation comment** required. Either bump SPEC Rev to match (and re-trigger architect for re-APPROVE on the delta), OR if the deviation is wrong, `escalate_upstream_gap` to coder via initiator. Silent drift = COIN-126 failure mode (SPEC Rev 8 stale, backend redesigned, nobody caught it until reviewer post-hoc) |
+| Coder posted CHANGES iter N>1 (re-trigger after my SPEC Rev was already locked) | Before any further work: read the latest CHANGES + diff vs SPEC. If backend deviated (new field, removed field, changed signature, different state machine) and SPEC was NOT bumped to match → **SPEC-delta confirmation comment** required. Either bump SPEC Rev to match (and re-trigger architect for re-APPROVE on the delta), OR if the deviation is wrong, `escalate_upstream_gap` to coder via initiator. Silent drift = PROJ-126 failure mode (SPEC Rev 8 stale, backend redesigned, nobody caught it until reviewer post-hoc) |
 
 ## Plane protocol
 
@@ -154,7 +154,7 @@ Before handing to the architect, in Phase 6:
 
    Re-run only after material edits.
 
-   ❌ coinex, 25.11: 32 `codex-review --plan` runs over four sessions on one SPEC, each finding written into it.
+   ❌ PROJ-210: 32 `codex-review --plan` runs over four sessions on one SPEC, each finding written into it.
    ✅ «Codex: 11 findings — 2 wrong claims about the code fixed, 1 into the question batch, 8 out of scope.»
 
 **BA's «Codex findings for SA» comment.** «For SA» lines are design input for what REQUIREMENTS asks — use them inside that scope. «Known code defects»: one on code the requested behaviour goes through is a defect of this design — fix it in the element that uses that code; any other is not this task's work, never enters the SPEC, and goes into the gate-2 digest as «Заметил: <defect> — отдельной задачей?».

@@ -212,7 +212,7 @@ When your change includes a migration:
 
 ### 6. API endpoint documentation — drf-spectacular contract
 
-Both qsale (`qa-server`) and coinex (`coinex-server`) use **drf-spectacular** to generate OpenAPI schema → ReDoc / Swagger UI. The schema is built from the view's source code: by default, **the view's docstring becomes the operation description in the published API docs**. No docstring → empty docs in production.
+Django/DRF services using **drf-spectacular** generate OpenAPI schema → ReDoc / Swagger UI. The schema is built from the view's source code: by default, **the view's docstring becomes the operation description in the published API docs**. No docstring → empty docs in production.
 
 For every new / modified API endpoint, do all of this — these are **measurable** requirements, not formalities:
 

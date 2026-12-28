@@ -66,7 +66,7 @@ Every artifact (REQUIREMENTS, SPEC, PLAN, CHANGES, test plan, test report, ARCH_
 | 1 | Backend endpoint `POST /plans/assign` | done | — |
 | 2 | Console UI: plan assignment on ЮЛ card | blocked | ждёт ответа initiator: «раздельно для ФЛ/ЮЛ или общая форма?» |
 | 3 | Migration for `owner_agent=null` | done | — |
-| 4 | Tests for legal-entity assign | skipped | — вне scope PLAN, отдельным тикетом COIN-77 |
+| 4 | Tests for legal-entity assign | skipped | — вне scope PLAN, отдельным тикетом PROJ-77 |
 ```
 
 **Status vocabulary — exactly three values:**
@@ -171,7 +171,7 @@ Plus everything in your role declaration's `skills_extra`.
 
 Stack-specific skills (Django ORM patterns, Celery, Vue Composition API, etc.) load on demand inside the role's process — they're not in the base.
 
-**Runtime: codex.** A spawn prompt with the line `Runtime: codex` runs the role in `codex exec`, not Claude Code; plane-conductor appends the plugin's `runtimes/codex.md` to it — skills are read by path from the prompt's `Skills:` block, and its overrides win over this skill and the role prompt.
+**Non-Claude runtimes (`Runtime: codex`, `Runtime: agy`).** A spawn prompt with `Runtime: codex` runs the role in `codex exec` (`runtimes/codex.md`); `Runtime: agy` runs the role in Antigravity `agy -p` (`runtimes/agy.md`). plane-conductor appends the matching `runtimes/<runtime>.md` to the prompt — skills are read by path from the prompt's `Skills:` block, and the runtime overlay's overrides win over this skill and the role prompt.
 
 ---
 

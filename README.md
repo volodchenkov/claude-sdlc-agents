@@ -100,7 +100,8 @@ the missing file with the user.
 
 ### `runtimes/` — overrides for agents run outside Claude Code
 
-`codex.md` — appended by plane-conductor to a role it runs with `runtime: codex`: skills read by path, no slash-commands or subagents, the diff review by Claude (`claude-review`) instead of `codex-review` (both diff modes) — where `claude-review` is not installed or fails, Codex's own `code-review-discipline` pass, flagged in its summary.
+- `codex.md` — appended by plane-conductor to a role it runs with `runtime: codex`: skills read by path, no slash-commands or subagents, the diff review by Claude (`claude-review`) instead of `codex-review` (both diff modes) — where `claude-review` is not installed or fails, Codex's own `code-review-discipline` pass, flagged in its summary.
+- `agy.md` — appended by plane-conductor to a role it runs with `runtime: agy` (Antigravity CLI): skills read by path, Antigravity tool-name mapping, explicit `CLAUDE.md` reads, native subagents (`invoke_subagent`), second-model diff review via `codex-review` with `claude-review` fallback.
 
 ### `template/` — KB template you copy into your project
 

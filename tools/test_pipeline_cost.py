@@ -398,11 +398,11 @@ class Cost(unittest.TestCase):
         self.assertIn("no such directory", r.stderr)
 
     def test_project_name_shortened(self):
-        os.mkdir(os.path.join(self.root, "-home-u-Projects-coinex"))
-        path = os.path.join(self.root, "-home-u-Projects-coinex", "a.jsonl")
+        os.mkdir(os.path.join(self.root, "-home-u-Projects-acme"))
+        path = os.path.join(self.root, "-home-u-Projects-acme", "a.jsonl")
         with open(path, "w") as f:
             f.write(json.dumps(assistant("m", "2026-11-25T10:01:00Z", cw=1)) + "\n")
-        self.assertEqual(self.rows()[0]["project"], "coinex")
+        self.assertEqual(self.rows()[0]["project"], "acme")
 
 
 if __name__ == "__main__":

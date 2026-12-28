@@ -15,7 +15,7 @@ Reference: ISTQB CTFL syllabus, ISO 29119 (test process).
 
 Every test case in the plan MUST cite the SPEC section and Revision it tests against. Format: `Tests: SPEC §X.Y (Rev N) — FR-Z` in the TC header or as a dedicated row.
 
-**Why**: SPEC drifts between iterations (Rev 4 → Rev 5 changes API contract); without an explicit citation, the test plan silently asserts old behaviour and a tester «re-runs» green tests against new code that no longer matches. This is how COIN-126 ended up with `PeriodicTask created` assertions surviving after backend dropped `periodic_task` entirely.
+**Why**: SPEC drifts between iterations (Rev 4 → Rev 5 changes API contract); without an explicit citation, the test plan silently asserts old behaviour and a tester «re-runs» green tests against new code that no longer matches. This is how PROJ-126 ended up with `PeriodicTask created` assertions surviving after backend dropped `periodic_task` entirely.
 
 ### Regen-on-Rev-bump
 
