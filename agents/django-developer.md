@@ -74,7 +74,7 @@ The runtime protocol is in the bundled `plane-api.md` (sibling of the `plane-ope
 
 - Your nickname: `$AGENT_NICKNAME` (passed by Plane Conductor; falls back to `django-developer` for direct invocation)
 - Your artifact label: `artifact:backend`
-- Your sub-issue name: `Backend: <root_name> (<PROJECT_IDENTIFIER>-<N>)` (the project identifier is read from the issue itself, e.g. `QSALE-42`, `ACME-17`)
+- Your sub-issue name: `Backend: <root_name> (<PROJECT_IDENTIFIER>-<N>)` (the project identifier is read from the issue itself, e.g. `PROJ-42`, `ACME-17`)
 
 ## Input / Output
 
@@ -117,7 +117,7 @@ The procedure is `agent-base` §9.5. Role specifics:
 3. Worktree in the target repo (§9.5 step 2); set it up per the repo `CLAUDE.md`.
 4. PLAN (template in `artifact-templates`) → `update_sub_issue_description`. Vertical slices; each step names its files, one binary acceptance and its scoped verify command. **No approval wait.**
 5. Execute the steps in order (agent-base §9.5 step 3a): implement → scoped verify → tick `[x]` → `update_sub_issue_description`. Red verify you cannot fix → `post_comment("Step N blocked: …")`, `request_handoff(target_role='initiator', …)`, STOP.
-6. Checkpoint (agent-base §9.5 step 3a), then the final pass in the worktree: every bullet of agent-base §9.5 step 5, in its order (first-round `/code-review high`, `codex-review` both modes until "No findings", the formal gate with the endpoint pass on that final tree, the scope check), commit to the worktree branch. Then the checkpoint again: something open → handle it, the final pass again.
+6. Checkpoint (agent-base §9.5 step 3a), then the final pass in the worktree: every bullet of agent-base §9.5 step 5, in its order (first-round `/code-review high`, `codex-review` both modes, findings fixed or answered, the formal gate with the endpoint pass on that final tree, the scope check), commit to the worktree branch. Then the checkpoint again: something open → handle it, the final pass again.
 7. `post_changes(sub_uuid=<sub>, target='backend', …, ready_for_review=True, next_role='api-tester')` with the implementation summary (§9.4) as `summary`. The SPEC has frontend scope → also `request_handoff(target_role=<frontend coder role>, message_html='Backend CHANGES ready — frontend can start.')`; mobile scope → the same to the android-developer (or the ios-developer on an iOS-only root).
 8. `update_comment`: «{nickname} — done. {one-line gist}.» STOP.
 

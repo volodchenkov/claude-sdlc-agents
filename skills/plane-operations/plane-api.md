@@ -239,10 +239,10 @@ mcp__plane-tower__read_artifact(
 - (b) the structured comments you need from another sub-issue — the latest `SPEC_APPROVED`, `ARCH_REVIEW` or test report; for CHANGES, the CHANGES comment and every delta after it (a delta names only what a rework changed): `list_comments(sub_uuid, limit=20)`, newest first; not found → `limit=200`, then page back with `offset` += 200 until found or `has_more` is false (a comment added meanwhile shifts a page by one: skip ids already seen) (match the canonical opening, e.g. `<p><strong>SPEC_APPROVED</strong>`);
 - (c) a review thread your own prompt names (architect: the SPEC review thread — its ARCH_REVIEW comments and the system-analyst's answers to each; reviewer: its own REVIEW comments for the iteration, and the open-findings check of agent-base §9.6a).
 
-❌ xenon, all runs to 26.11: react-developer took in 2.7M characters of artifact descriptions and 6.8M of comments, ui-tester 3.2M and 5.4M — `read_artifact` sends 5 comments by default on every call.
+❌ The pipeline host, all runs over a month: react-developer took in 2.7M characters of artifact descriptions and 6.8M of comments, ui-tester 3.2M and 5.4M — `read_artifact` sends 5 comments by default on every call.
 ✅ react-developer: REQUIREMENTS, SPEC and Design brief descriptions with `comments_limit=0`, the `SPEC_APPROVED` comment and the Backend CHANGES with its deltas by (b), its own sub-issue by (a).
 
-**Once per session.** Read each artifact's description once per session. Comments after that → `list_comments` (it does not re-send the description); `comments_limit=0` when you need no comments. Re-read a description only at re-entry, at the agent-base §9.5 step 3a checkpoint, after a comment says it changed, or when you are not sure it is still in your context (after a compaction). Coder runs on xenon (20–25.11): 4.3 calls on 1.9 artifacts per session, the description re-sent each time.
+**Once per session.** Read each artifact's description once per session. Comments after that → `list_comments` (it does not re-send the description); `comments_limit=0` when you need no comments. Re-read a description only at re-entry, at the agent-base §9.5 step 3a checkpoint, after a comment says it changed, or when you are not sure it is still in your context (after a compaction). Coder runs on the pipeline host over five days: 4.3 calls on 1.9 artifacts per session, the description re-sent each time.
 
 Response shape (all keys present on success):
 
@@ -603,9 +603,8 @@ Every agent run is one of: first run, continuation, rework, or idle. Algorithm:
 2. find_artifact_by_label(role=<my role key>, root_uuid=root_uuid) (§6.3) → my_sub or None
 
 3. If my_sub is None:
-   → FIRST RUN.
-   → Run the role's full process (see role prompt).
-   → At the end, create_sub_issue (§6.5) + post_startup_comment (§6.2) + summary.
+   → FIRST RUN: the role's full process (see role prompt); its own sub-issue, if the
+     role owns one, and the startup comment as agent-base §9.7 and §7 say.
 
 4. If my_sub exists:
    → Read my_sub comments with `list_comments(limit=200)` (newest first; one call, so no page

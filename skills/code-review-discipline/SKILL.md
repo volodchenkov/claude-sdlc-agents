@@ -149,7 +149,7 @@ In Django context, SOLID often means: thin views, fat models, services layer for
 
 ## Conventions audit (rule-by-rule against `kb/conventions.md`)
 
-Architecture (the architect's 7-area lens) covers macro-level decisions; SOLID covers code structure. **Coding conventions** — naming, file/module organisation, framework-idiomatic patterns, error-handling shape, test layout — live in `$KB_DIR/kb/conventions.md` and are nobody's lens by default. That gap is how «делают абы как» creeps in: lint passes, tests pass, but the code feels foreign and grows debt.
+Architecture (the architect's area lens) covers macro-level decisions; SOLID covers code structure. **Coding conventions** — naming, file/module organisation, framework-idiomatic patterns, error-handling shape, test layout — live in `$KB_DIR/kb/conventions.md` and are nobody's lens by default. That gap is how «делают абы как» creeps in: lint passes, tests pass, but the code feels foreign and grows debt.
 
 ### The audit
 

@@ -1,6 +1,6 @@
 ---
 name: architecture-review-framework
-description: Use this skill when working as the architect — reviewing a SPEC produced by the system-analyst, evaluating ADRs, checking cross-trace to REQUIREMENTS, producing ARCH_REVIEW with verdict (APPROVED / CHANGES_REQUIRED) and the SPEC_APPROVED marker. Encodes a 7-area review checklist (Area 0 implementation-readiness + 6 technical areas), SOLID and DDD lenses, and ADR governance.
+description: Use this skill when working as the architect — reviewing a SPEC produced by the system-analyst, evaluating ADRs, checking cross-trace to REQUIREMENTS, producing ARCH_REVIEW with verdict (APPROVED / CHANGES_REQUIRED) and the SPEC_APPROVED marker. Encodes an 8-area review checklist (Area 0 implementation-readiness, 6 technical areas, Area 7 project rules and exemplars), SOLID and DDD lenses, and ADR governance.
 ---
 
 # Architecture Review Framework
@@ -17,20 +17,20 @@ This skill defines how the architect reviews SPECs and CHANGES. Goal: produce a 
 ## Two review modes
 
 ### Mode A: SPEC review (most common)
-Triggered after the system-analyst posts SPEC. The architect reads SPEC + REQUIREMENTS, evaluates against 7 review areas (Area 0 implementation-readiness + 6 technical areas), evaluates each ADR, validates traceability matrix.
+Triggered after the system-analyst posts SPEC. The architect reads SPEC + REQUIREMENTS, evaluates against 8 review areas (Area 0 implementation-readiness, 6 technical areas, Area 7 project rules and exemplars), evaluates each ADR, validates traceability matrix.
 **Output:** ARCH_REVIEW comment in SPEC sub-issue + SPEC_APPROVED marker (when all green).
 
 ### Mode B: CHANGES review (less common — assist the reviewer)
 After coders post CHANGES. The architect cross-checks that implementation respects the architectural decisions in SPEC.
 **Output:** ARCH_REVIEW iteration comment in coder's sub-issue. Note: the reviewer is the canonical reviewer for CHANGES; the architect intervenes only when architectural drift is suspected.
 
-This skill focuses on **Mode A**; Mode B uses the same 7-area lens.
+This skill focuses on **Mode A**; Mode B uses the same area lens.
 
 ---
 
-## The 7 Review Areas
+## The 8 Review Areas
 
-Every ARCH_REVIEW iteration covers all 7 — even if some are N/A for the given SPEC, **explicitly state why N/A**. Silent skipping is the most common architecture review failure mode.
+Every ARCH_REVIEW iteration covers all 8 — even if some are N/A for the given SPEC, **explicitly state why N/A**. Silent skipping is the most common architecture review failure mode.
 
 ### Area 0: Implementation-readiness (ATAM-style concrete scenarios)
 
@@ -130,6 +130,12 @@ If multitenancy is N/A, mark this area N/A with reason and skip.
 - Massive-row migration without concurrent index creation — table locks, downtime.
 - Feature shipped without flag — can't kill-switch in incident.
 
+### Area 7: Project rules and exemplars
+
+**What to check:** every SPEC row for a new or changed code element (not traceability rows) against the repo `CLAUDE.md` rules for its element type, and its `Follows:` exemplar opened and compared.
+
+**Failure modes:** a row with neither a `Follows:` exemplar nor a `New pattern` with its reason, an exemplar that does not match, or a `New pattern` where an existing one fits — each is a major: coders copy what the SPEC points at.
+
 ---
 
 ## ADR governance — what the architect does with each ADR
@@ -173,8 +179,8 @@ ARCH_REVIEW concludes with one verdict:
 
 | Verdict | When |
 |---|---|
-| **APPROVED** | All 7 areas green (including Area 0 implementation-readiness), all ADRs accepted (or trivially modified), traceability complete, no blockers |
-| **APPROVED** (minors listed) | No blocker / major; minors listed in the body — the SA fixes them in one pass, no new review round (`agent-base` §9.3). `post_review` verdict value is still `APPROVED` |
+| **APPROVED** | All 8 areas green (including Area 0 implementation-readiness), all ADRs accepted (or trivially modified), traceability complete, no blockers |
+| **APPROVED** (minors listed) | No blocker / major; minors listed in the body — the architect applies them as exact edits before posting (`architect.md` step 12a), no new review round (`agent-base` §9.3). `post_review` verdict value is still `APPROVED` |
 | **CHANGES_REQUIRED** | Any blocker or major finding (with evidence), any rejected ADR, any traceability gap |
 | **BLOCKED** | Cannot complete review — missing input (SPEC incomplete, REQUIREMENTS too vague, system-analyst hasn't addressed prior CHANGES_REQUIRED) |
 
