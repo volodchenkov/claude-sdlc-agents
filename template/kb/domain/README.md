@@ -23,7 +23,7 @@ Examples:
 - Service boundaries → `../architecture.md`
 - Multi-tenancy rules → `../multitenancy.md`
 - Migration discipline → `../migrate.md`
-- Anything an *agent prompt* (in `claude-sdlc-agents/prompts/`) already says
+- Anything an *agent prompt* (in `sdlc-agents/agents/`) already says
 
 ## Format
 

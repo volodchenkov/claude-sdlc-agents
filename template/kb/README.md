@@ -1,7 +1,7 @@
 # `kb/` — detailed project knowledge
 
 This directory holds project-specific knowledge that the generic agent
-prompts in `claude-sdlc-agents/prompts/` need to do their job in your
+prompts in `sdlc-agents/agents/` need to do their job in your
 codebase.
 
 Entry point is [`../AGENTS.md`](../AGENTS.md) — it lives at the repo root by

@@ -91,8 +91,8 @@ I have access to `~/Projects/` and `~/.claude/`.
 
 | Layer | Path | Use |
 |-------|------|-----|
-| Generic agents (this repo) | `~/Projects/claude-sdlc-agents/agents/` | Cross-project SDLC pipeline + meta-agents (this prompt, `project-manager.md`) |
-| Generic skills (this repo) | `~/Projects/claude-sdlc-agents/skills/` | Cross-project skills |
+| Generic agents (this repo) | `~/Projects/sdlc-agents/agents/` | Cross-project SDLC pipeline + meta-agents (this prompt, `project-manager.md`) |
+| Generic skills (this repo) | `~/Projects/sdlc-agents/skills/` | Cross-project skills |
 | Installed agents | `~/.claude/agents/` | Symlinks into the repo above (set up by `setup.sh`) |
 | Project agents | `~/Projects/<project>/.claude/agents/` | Project-specific agents (overrides + addons) |
 | Project skills | `~/Projects/<project>/.claude/skills/` | Project-specific skills |

@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "sdlc-agents-marketplace",
-  "description": "SDLC workflow agents and skills for Plane Conductor",
+  "description": "Multi-runtime SDLC workflow agents and skills (Claude Code, Codex, Antigravity) for Plane Conductor",
   "owner": {
     "name": "Dmitry Volodchenkov"
   },
@@ -9,12 +9,12 @@
     {
       "name": "sdlc-agents",
       "source": "./",
-      "description": "15 SDLC workflow agents (BA, SA, architect, designer, coders, testers, reviewer), 4 meta-agents and 13 reusable skills.",
-      "version": "0.7.16",
+      "description": "15 SDLC workflow agents (BA, SA, architect, designer, coders, testers, reviewer), 4 meta-agents, 13 reusable skills, and runtime overlays for Codex and Antigravity.",
+      "version": "0.7.17",
       "author": {
         "name": "Dmitry Volodchenkov"
       },
-      "homepage": "https://github.com/volodchenkov/claude-sdlc-agents"
+      "homepage": "https://github.com/volodchenkov/sdlc-agents"
     }
   ]
 }
