@@ -22,7 +22,7 @@ This skill provides the **operational vocabulary** every agent uses to interact 
 | **list_sub_issues** | All children of a root in one call (regardless of label). Used by reviewer's audit pass. See `plane-api.md` §6.3b. |
 | **read_artifact** | Read a sub-issue's description + a slice of its comments. Returns Markdown by default (`description_format='markdown'`), with the newest 5 comments (`comments_limit=5`) and `has_more_comments` so you can page back via `comments_offset`. See `plane-api.md` §6.4. |
 | **create_sub_issue** | First-run only — create your role's sub-issue with proper label and assignee. |
-| **post_startup_comment** | First-run heartbeat. Tool: `mcp__plane-tower__request_handoff(sub_uuid, target_role='initiator', message_html='@<nick> picking up. Working on it — this comment will be updated when the agent finishes.')`. Save the returned `comment_id`; you'll edit the same comment at end of run via `update_comment`. |
+| **post_startup_comment** | First-run heartbeat. Tool: `mcp__plane-tower__request_handoff(sub_uuid, target_role='initiator', message_html='Picking up. Working on it — this comment will be updated when the agent finishes.')`. Save the returned `comment_id`; you'll edit the same comment at end of run via `update_comment`. |
 | **update_sub_issue_description** | When the artifact lives in `description_html` (PLAN, SPEC, Design brief) and needs to be updated. |
 | **mark_phase_complete** | BA / SA — flip `[ ] Phase N` → `[x] Phase N` in your sub-issue's description with ordering check. See `plane-api.md` §6.6b. |
 | **post_comment** | Free-form comment on any sub-issue or root (intermediate notes, ad-hoc updates). Tool: `mcp__plane-tower__post_comment(work_item_uuid, comment_html=…)`. For canonical CHANGES / bug reports / reviews use the dedicated ops below. Mentions in `comment_html` are rejected by `_assert_no_mentions` — use `request_handoff` for routing. |
@@ -194,6 +194,6 @@ Hand-written `@mention`s do not trigger anything and pollute the thread. Route t
 ## What this skill does NOT cover
 
 - Role-specific work (writing code, tests, design). That is in the role's agent prompt.
-- Deciding **which** agent should run next. That is the initiator's call, communicated via `@mention`.
+- Deciding **which** agent runs next. The role prompt and `agent-base` §9 name it; `request_handoff` / `next_role=` hand over, and the tower stamps the mention.
 - Setup of bot users, labels, states. That is `plane-conductor setup` CLI.
 - Artifact content templates (PLAN, SPEC, CHANGES). See sibling skill `artifact-templates`.

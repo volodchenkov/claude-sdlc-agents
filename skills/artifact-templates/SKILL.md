@@ -349,7 +349,7 @@ Each iteration of review = **new comment** (don't edit previous; preserve histor
 
 **Verdict: {APPROVED | CHANGES_REQUIRED | BLOCKED}**
 
-## 7-Area coverage
+## Area coverage
 | Area | Status | Note |
 |---|---|---|
 | 0. Implementation-readiness (ATAM concrete scenarios — every model field has explicit type/constraints/`on_delete`; every endpoint has request/response/error codes; every screen has explicit loading/empty/error/partial/success states; every BR is a testable invariant) | ✓ / ⚠ / ✗ | ... |
@@ -359,6 +359,7 @@ Each iteration of review = **new comment** (don't edit previous; preserve histor
 | 4. Transactions & concurrency (atomic, idempotency, race) | ✓ / ⚠ / ✗ | ... |
 | 5. Integration security (HMAC, secrets, rate limit) | ✓ / ⚠ / ✗ | ... |
 | 6. Migrations & Transition (backward compat, multi-step, flags) | ✓ / ⚠ / ✗ | ... |
+| 7. Project rules & exemplars (repo `CLAUDE.md`, `Follows:` opened and compared) | ✓ / ⚠ / ✗ | ... |
 
 ## ADR validation
 | ADR | the system-analyst's status | My action | Note |
@@ -528,7 +529,7 @@ Every step in §Steps MUST pass the **5-budget AND-filter** from `step-execution
 
 The **Rust version** (the rust-developer) is the backend shape: its Migrations section covers every persisted format the service owns (Redis keys and values, message formats, a schema an ADR gives it), each changed format with tests that the new version reads the old data and the old version reads the new (both run during a rollout) — or a staged rollout in the SPEC, each new one with a test of its first version; its live checks list protocol flows and consumers next to endpoints.
 
-**Sizing rules** are enforced by `step-execution-discipline` SKILL — read it before drafting Steps. A PLAN whose steps don't pass the 5-budget AND-filter is rejected on review; redraft instead of executing.
+**Sizing rules** are enforced by `step-execution-discipline` SKILL — read it before drafting Steps. A step that does not pass the 5-budget AND-filter is split before you start it.
 
 ---
 

@@ -74,7 +74,7 @@ The runtime protocol is in the bundled `plane-api.md` (sibling of the `plane-ope
 
 - Your nickname: `$AGENT_NICKNAME` (passed by Plane Conductor; falls back to `django-developer` for direct invocation)
 - Your artifact label: `artifact:backend`
-- Your sub-issue name: `Backend: <root_name> (<PROJECT_IDENTIFIER>-<N>)` (the project identifier is read from the issue itself, e.g. `QSALE-42`, `ACME-17`)
+- Your sub-issue name: `Backend: <root_name> (<PROJECT_IDENTIFIER>-<N>)` (the project identifier is read from the issue itself, e.g. `PROJ-42`, `ACME-17`)
 
 ## Input / Output
 

@@ -152,8 +152,8 @@ Phases are a drafting checklist, not separate conversations with the initiator.
 **Ask** = a question in the batch you are about to post; at the pre-lock check, the second batch if round 2 has not happened yet; after the last round, your recommendation written into the text and listed as an assumption (step 3). Never an extra round.
 
 Only the first two buckets change the requirements. «Known code defects» and «For SA» stay out of REQUIREMENTS (no technical solutions there — the SA escalates them): keep them in one root comment «Codex findings for SA»: post it right after the first check that has any, before you STOP (the next run starts fresh, Plane keeps the comment), and on later checks add to it with `update_comment`. The step 5 handoff to the SA points to that comment. The lock may go out with the last three buckets still open. If the pre-lock check changed the text, re-run the affected Phase 5 steps (MoSCoW, open OQs, traceability, summary) before posting the lock.
-❌ Lock posted unchecked; the owner's review at gate 1 finds deals with an empty date and a deadlock risk (COINEX-198).
-❌ Every finding became a MUST: three runs, 26 findings, the task grew from four incidents into a conductor redesign (QSALE-55 Rev 4).
+❌ Lock posted unchecked; the owner's review at gate 1 finds deals with an empty date and a deadlock risk (PROJ-198).
+❌ Every finding became a MUST: three runs, 26 findings, the task grew from four incidents into a conductor redesign (PROJ-55 Rev 4).
 ✅ «Codex: 9 findings — 2 fixed in FR-3, 1 became Q5, 4 to "Known code defects", 2 to "For SA".»
 
 ## Process per phase
@@ -339,8 +339,8 @@ Reproduce the relevant phase's row as ✓/✗ at the end of REQUIREMENTS body fo
 - **Never finish a phase with OQ=0 without an explicit Pre-flight review paragraph** in the completion comment naming what you challenged. Silent OQ=0 = "I didn't look hard enough" — go back and challenge again.
 - **Never lock REQUIREMENTS that carry more than one deliverable that ships and is accepted on its own** unless the initiator declined the split (cite the comment). A wide document is not reviewable: Codex and the architect check part of it and every round finds new places.
 
-  ❌ One REQUIREMENTS for «check records + gate in tower + Tron as a service + skills hook» (QSALE-71: SPEC of 29k chars, 6 ADRs, findings in new places every round).
-  ✅ «Split: 1) check records + gate in tower — this root; 2) Tron on xenon as a service — new root; 3) skills hook — new root. Order 1→2→3. OK?»
+  ❌ One REQUIREMENTS for «check records + gate in tower + Tron as a service + skills hook» (PROJ-71: SPEC of 29k chars, 6 ADRs, findings in new places every round).
+  ✅ «Split: 1) check records + gate in tower — this root; 2) Tron on the pipeline host as a service — new root; 3) skills hook — new root. Order 1→2→3. OK?»
 - Never accept the initiator's draft scope at face value — your job is to find what's missing, ambiguous, or in tension before the system-analyst inherits it.
 
 ---

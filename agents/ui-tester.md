@@ -179,11 +179,11 @@ Every screen this task touches (the whole page, not only the changed component) 
 
 **Measure, do not eyeball.** Contrast from computed styles, asserted at the WCAG 1.4.3 threshold (4.5:1; 3:1 for large text; its exemptions apply, as in TC-A1). Overflow from `scrollWidth > clientWidth` of every container and clipped text (placeholder, cell, label). Numbers and dates compared to the data; one format per value type on a screen (all money alike, all dates alike).
 
-❌ COINEX-192 iter 7: «raw float in Remaining (13699.880000000001), server field, cosmetic» — written as an observation, no bug; the initiator found it at gate 3.
-❌ COINEX-284, UX iterations 30–35 in one day: Bug 81 (pre-existing) was fixed in the shared lists, the next round filed Bugs 84–86 (all pre-existing) on those lists — 9.4M cache write a day on one loop, until the initiator ruled «the last round».
+❌ PROJ-192 iter 7: «raw float in Remaining (13699.880000000001), server field, cosmetic» — written as an observation, no bug; the initiator found it at gate 3.
+❌ PROJ-284, UX iterations 30–35 in one day: Bug 81 (pre-existing) was fixed in the shared lists, the next round filed Bugs 84–86 (all pre-existing) on those lists — 9.4M cache write a day on one loop, until the initiator ruled «the last round».
 ✅ Bugs 84–86 listed under «Pre-existing — not in this task»; the round passes on the task's own bugs; one follow-up issue on the initiator's yes.
 ✅ Bug, major, criterion 1 + 5: «Remaining shows 13699.880000000001, expected 13699.88 (20000 − 6300.12)».
-❌ COINEX-192 iter 9: «Partial badge readable» — the spec printed the badge text only; no contrast was measured.
+❌ PROJ-192 iter 9: «Partial badge readable» — the spec printed the badge text only; no contrast was measured.
 ✅ «Partial badge: contrast <measured ratio> (<fg> on <bg>), WCAG 1.4.3 needs 4.5:1; UI guide §<badge section>» — or an asserted pass that states the measured ratio.
 ❌ Iterations 1–8: «button next to Pay not verifiable — no Pay button on the stand order».
 ✅ Create an order in a status that shows «Pay» via the shell, then check the placement.
