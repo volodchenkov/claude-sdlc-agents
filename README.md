@@ -1,6 +1,6 @@
 # sdlc-agents
 
-[![version](https://img.shields.io/badge/version-0.7.17-blue)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-0.8.0-blue)](.claude-plugin/plugin.json)
 [![runtimes](https://img.shields.io/badge/runtimes-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-black)](#runtimes--run-across-claude-codex-and-antigravity)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -62,17 +62,23 @@ Every rule in this pack comes from running multi-agent SDLC in production across
 
 ### Option A — Try in 2 minutes (standalone, no Plane required)
 
-Use the **meta-agents** (`zuse`, `alan`, `paige`, `tron`), the **13 methodology skills**, and the **`AGENTS.md` + `kb/`** project template directly in your local repo. *(The 15 SDLC pipeline roles — `business-analyst`, `architect`, coders, testers, `reviewer` — coordinate via Plane sub-issues and require Option B below.)*
+**All 19 agents** work standalone with zero tracker setup via [`runtimes/standalone.md`](runtimes/standalone.md). When `mcp__plane-tower__*` is absent, agents store artifacts in local gitignored `.sdlc/<slug>/` files (`REQUIREMENTS.md`, `SPEC.md`, `ARCH_REVIEW.md`, `PLAN-*.md`, `CHANGES-*.md`, `TESTS-*.md`, `REVIEW.md`) and pause at all 3 human gates directly in chat.
+
+Run a single role directly, or let **`tron`** orchestrate the full pipeline locally — and when you outgrow manual tabs, drop in Plane Conductor (Option B) with the exact same roles and KB.
 
 #### Claude Code
 ```bash
 claude plugin marketplace add volodchenkov/sdlc-agents
 claude plugin install sdlc-agents@sdlc-agents-marketplace
 
-# Run standalone meta-agents directly
+# Let project-manager (Tron) orchestrate the pipeline locally (no Plane needed)
+claude --agent project-manager
+
+# Or invoke any pipeline role / meta-agent directly
+claude --agent business-analyst
+claude --agent architect
+claude --agent django-developer
 claude --agent zuse     # prompt & skill architect
-claude --agent alan     # fact-grounded technical content writer
-claude --agent paige    # technical SEO & AI-search auditor
 ```
 
 #### Antigravity (`agy`)
@@ -84,14 +90,14 @@ agy plugin install ~/Projects/sdlc-agents
 *(Or import an already-installed Claude plugin with `agy plugin import claude`.)*
 
 #### OpenAI Codex
-Register the reusable methodology skills in `~/.codex/skills/` (Codex reads `AGENTS.md` and `skills/*/SKILL.md` natively; for full pipeline runs in `codex exec`, Plane Conductor appends `runtimes/codex.md`):
+Register the reusable methodology skills in `~/.codex/skills/` (Codex reads `AGENTS.md` and `skills/*/SKILL.md` natively; pass `runtimes/standalone.md` + `runtimes/codex.md` when running a role standalone, or let Plane Conductor append `runtimes/codex.md` in Option B):
 ```bash
 git clone https://github.com/volodchenkov/sdlc-agents.git ~/Projects/sdlc-agents
 mkdir -p ~/.codex/skills
 ln -s ~/Projects/sdlc-agents/skills/* ~/.codex/skills/
 ```
 
-#### Add project KB to your repo (shared across Claude Code, Codex, Antigravity, Cursor)
+#### Add project KB to your repo (optional for first trial; recommended for real projects)
 ```bash
 cp ~/Projects/sdlc-agents/template/AGENTS.md  /your/project/
 cp -r ~/Projects/sdlc-agents/template/kb      /your/project/
@@ -141,7 +147,7 @@ agents:
 
 ### `agents/` — 19 generic agent definitions
 
-#### SDLC pipeline (15) — triggered by Plane `@`-mentions via Plane Conductor
+#### SDLC pipeline (15) — triggered by Plane `@`-mentions via Plane Conductor, or run standalone via `.sdlc/<slug>/`
 
 | File (`--agent <name>`) | Role | Methodology |
 |---|---|---|
@@ -165,7 +171,7 @@ agents:
 
 | File | `name:` (alias) | What it does |
 |---|---|---|
-| `project-manager.md` | `tron` | Personal tech lead / PM. Triages work into S-size FIX / Plane pipeline / Engineering route. Reads GitHub, GitLab, kubectl, helm freely; state changes require approval. |
+| `project-manager.md` | `project-manager` *(persona: Tron)* | Personal tech lead / PM. Triages work into S-size FIX / Plane or standalone pipeline / Engineering route. Reads GitHub, GitLab, kubectl, helm freely; state changes require approval. |
 | `prompt-architect.md` | `zuse` | Designs and audits agent prompts, skills, and KB docs. Plan-then-edit; runs a 9-block audit before changing any prompt. |
 | `content-writer.md` | `alan` | Researches demand and drafts articles / LinkedIn posts from verified facts: brief first, sourced fact sheet, humanizer pass, `[YOU]` voice slots. Companion plugins: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [blader/humanizer](https://github.com/blader/humanizer). |
 | `seo-specialist.md` | `paige` | Technical SEO & AI-search readiness audit, semantic core, migration parity, page briefs. Reads `kb/seo.md`; files fixes as issues. Companion plugin: [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo). |
@@ -212,6 +218,7 @@ One core set of prompts and skills, plus thin runtime overlays appended by Plane
 
 - [`runtimes/codex.md`](runtimes/codex.md) (`Runtime: codex` / `codex exec`): skills read by path from the `Skills:` block, explicit `CLAUDE.md` reads, no slash-commands or subagents, second-model diff review via `claude-review` (with `code-review-discipline` fallback).
 - [`runtimes/agy.md`](runtimes/agy.md) (`Runtime: agy` / `agy -p`): skills read in full via `read_file` (handling Antigravity's 24 KB auto-load / 46 KB read limits), tool-name mapping, explicit `CLAUDE.md` reads, native `invoke_subagent`, second-model diff review via `codex-review` with `claude-review` fallback.
+- [`runtimes/standalone.md`](runtimes/standalone.md) (no-Plane mode, composable with any runtime): replaces Plane issues/comments with local gitignored `.sdlc/<slug>/*.md` artifacts and chat gates so all 19 agents work standalone or via `tron` without setting up a tracker first.
 
 ---
 
@@ -259,7 +266,7 @@ template/
 
 ## Status
 
-`v0.7.17` — 19 agents (15 SDLC pipeline + 4 meta), 13 methodology skills, 3 runtimes (Claude Code, Codex, Antigravity), KB & Plane templates, and cost/session telemetry tools. Used daily in production across multiple multi-service repositories.
+`v0.8.0` — 19 agents (15 SDLC pipeline + 4 meta), 13 methodology skills, 3 runtimes (Claude Code, Codex, Antigravity) + standalone no-Plane mode, KB & Plane templates, and cost/session telemetry tools. Used daily in production across multiple multi-service repositories.
 
 PRs and issues welcome — especially new runtime overlays, tracker adapters, or methodology skills.
 

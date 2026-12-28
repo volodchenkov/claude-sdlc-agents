@@ -1,6 +1,6 @@
 ---
 name: agent-base
-description: Use this skill at the start of every Plane Conductor agent run. Provides the shared session-start checklist (greeting, project context loading, common Plane STOPs) and the boilerplate every role re-uses (mention rules, comment-only communication, no @-mentioning the next agent). Read this before doing any role-specific work.
+description: Use this skill at the start of every SDLC pipeline agent run (Plane Conductor or standalone). Provides the shared session-start checklist (greeting, project context loading, common STOPs) and the boilerplate every role re-uses (output contract, Completion Report, review rounds, coder worktree flow). Read this before doing any role-specific work.
 ---
 
 # Agent Base — shared session start
@@ -172,6 +172,8 @@ Plus everything in your role declaration's `skills_extra`.
 Stack-specific skills (Django ORM patterns, Celery, Vue Composition API, etc.) load on demand inside the role's process — they're not in the base.
 
 **Non-Claude runtimes (`Runtime: codex`, `Runtime: agy`).** A spawn prompt with `Runtime: codex` runs the role in `codex exec` (`runtimes/codex.md`); `Runtime: agy` runs the role in Antigravity `agy -p` (`runtimes/agy.md`). plane-conductor appends the matching `runtimes/<runtime>.md` to the prompt — skills are read by path from the prompt's `Skills:` block, and the runtime overlay's overrides win over this skill and the role prompt.
+
+**Standalone mode (no Plane).** When invoked directly by a user or locally by `tron` — no `Triggered as @<nick>` / `Issue UUID:` spawn header and `mcp__plane-tower__*` is unavailable — read `../../runtimes/standalone.md` (relative to this `SKILL.md`'s directory) before Step 0 and follow its overrides. Core fallback if unreadable: store artifacts in gitignored `<main-repo>/.sdlc/<slug>/` (`REQUIREMENTS.md`, `SPEC.md`, `ARCH_REVIEW.md`, `DESIGN.md`, `PLAN-<role>.md`, `CHANGES-<role>.md`, `TESTS-<role>.md`, `REVIEW.md`, anchored at `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"` so worktree coders see them), require `Status: SPEC_APPROVED` in `SPEC.md` (or explicit user approval in chat) before coding, ask questions and hand off in chat instead of calling `mcp__plane-tower__*`, and when `AGENTS.md` is absent, both the §2 missing-KB STOP and the §2 re-invocation STOP on posting artifacts without reading `AGENTS.md` are waived — inspect the repo directly and produce the artifacts.
 
 ---
 
