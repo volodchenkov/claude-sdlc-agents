@@ -1,6 +1,6 @@
 ---
 name: documentation-discipline
-description: Use this skill when working as a coder (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer / the rust-developer) and your implementation is complete — what documentation to update, where, and how. Covers docstrings, README updates, API endpoint docs, ADR status updates, migration notes, inline comments. The author of the change is responsible for the documentation.
+description: Use this skill when working as a coder (the django-developer / the vue-developer / the react-developer / the android-developer / the ios-developer / the rust-developer / the 1c-developer) and your implementation is complete — what documentation to update, where, and how. Covers docstrings, README updates, API endpoint docs, ADR status updates, migration notes, inline comments. The author of the change is responsible for the documentation.
 ---
 
 # Documentation Discipline
@@ -172,6 +172,12 @@ For the android-developer and the ios-developer:
 For the rust-developer:
 - **rustdoc** (`///`) on every public item of a library crate — purpose, errors (`# Errors`), panics if any (`# Panics`); on every `infra` operation also the guarantee it gives (confirm, idempotency, timeout).
 - **README.md** in a crate when it gains a new convention (a new `infra` operation family, a new service).
+
+### 1e. 1C documentation
+
+For the 1c-developer:
+- **Header comment** on every new module and on every exported procedure and function, in the form the 1C development standards give (its.1c.ru/db/v8std): purpose, `Параметры:` with types, `Возвращаемое значение:`.
+- **README.md** in the sources repo: what each processor or extension does, the build commands of `kb/1c.md`, and how a run is reconciled.
 
 ### 2. Inline comments
 

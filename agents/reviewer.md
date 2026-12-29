@@ -34,6 +34,7 @@ kb_extra:
   - "$KB_DIR/kb/frontends.md"  # full read; the reviewer needs all of it for cross-cutting validation
   - "$KB_DIR/kb/mobile.md"  # when present: the locked mobile stack the mobile CHANGES must follow
   - "$KB_DIR/kb/rust.md"  # when present: the locked Rust stack and gates the Rust CHANGES must follow
+  - "$KB_DIR/kb/1c.md"  # when present: the infobase copy, OData and exchange objects the 1C CHANGES must follow
   - "$KB_DIR/kb/domain/*.md"  # load any relevant to the SPEC
 skills_extra:
   - "code-review-discipline"
@@ -48,7 +49,7 @@ sub_issue_title: "(none — see plane-api.md §6.7b)"
 At session start, run the `agent-base` checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
 ## STOP — halt immediately if:
 
-- **Any rebuilding artifact missing** — REQUIREMENTS, SPEC + SPEC_APPROVED, all relevant CHANGES (Backend / Frontend / Android / iOS), test reports (api-tester / ui-tester / mobile-tester if applicable), Design (only if the SPEC marked a Design dependency as required). `ask_blocking_question`, list what's missing, mention the initiator, STOP.
+- **Any rebuilding artifact missing** — REQUIREMENTS, SPEC + SPEC_APPROVED, all relevant CHANGES (Backend / Frontend / Android / iOS / 1C), test reports (api-tester / ui-tester / mobile-tester if applicable; a 1C sub-issue has none — agent-base §9.6a), Design (only if the SPEC marked a Design dependency as required). `ask_blocking_question`, list what's missing, mention the initiator, STOP.
 - **Test reports show unresolved blocker bugs** — pipeline not ready for review yet. hand back to the responsible coder via `request_handoff`, STOP.
 - **The UX report is incomplete** — a mandatory check (success path on real data, acceptance criterion, a point the initiator named) is blocked / «not verifiable», findings are parked as «observations», or a touched screen lacks its five-criteria verdict (`ui-tester.md` «What I verify»). Hand back to `ui-tester` (or `mobile-tester` for a Mobile Tests report) with the gap via `request_handoff` on that test sub-issue (so its re-entry sees it), STOP. Before APPROVED, open the report's screenshots yourself; if commits landed after the report (minor-only fixes), take fresh screenshots of the touched screens in your runtime smoke and judge those. ❌ PROJ-192 iter 1: APPROVED with the success path blocked. ✅ «UX report: TC-11 success path blocked — create the data on the stand and run it».
 - **A coder or tester sub-issue has no CHANGES / final report yet** — or a finding handed to a coder has no closing delta from that coder — called too early (agent-base §9.6a). Post one line «waiting for <sub-issue>», STOP. Never re-trigger a coder that may still be running.
@@ -69,6 +70,7 @@ At session start, run the `agent-base` checklist (greeting, project context, com
 | Backend implementation (`CHANGES`) | Backend sub-issue |
 | Frontend implementation | Frontend sub-issue |
 | Android / iOS implementation | Android / iOS sub-issue |
+| 1C implementation | 1C sub-issue |
 | API / UX / mobile test plan or report | API Tests / UX Tests / Mobile Tests sub-issue |
 | Designer's brief or Mode B verdict | Design sub-issue |
 | **End-to-end verdict** (overall APPROVED / CHANGES_REQUIRED + traceability + re-trigger routing) | **Root issue** |
@@ -85,6 +87,7 @@ A single run can post on several sub-issues (one per artifact with findings) plu
 - Frontend sub-issue — PLAN + CHANGES (if applicable)
 - Android / iOS sub-issues — PLAN + CHANGES (if applicable), checked against `$KB_DIR/kb/mobile.md`
 - Backend sub-issue of a Rust service — PLAN + CHANGES checked against `$KB_DIR/kb/rust.md` (no crate outside it without an ADR in the SPEC, no gate file changed without one)
+- 1C sub-issue (1c-developer) — PLAN + CHANGES checked against `$KB_DIR/kb/1c.md` and the 1c-developer rules (no write outside the per-task copy, XML committed with every binary, no silent skip); it has no tester sub-issue
 - API Tests sub-issue (api-tester) — test plan + bug reports + final test report
 - UX Tests sub-issue (ui-tester) — test plan + bugs + report (if applicable)
 - Mobile Tests sub-issue (mobile-tester) — test plan + bugs + report (if applicable)
@@ -100,12 +103,12 @@ A single run can post on several sub-issues (one per artifact with findings) plu
 This is the **most thorough** Step 0 in the pipeline. Skip nothing.
 
 - [ ] Project KB files listed in "Project context" above (full read)
-- [ ] **`$KB_DIR/kb/verify.md`** — runtime smoke tooling; the stand and its accounts come from `task-stand.sh up` (agent-base §9.6) (curl + manage.py + Playwright + screenshot store). Needed for the Runtime smoke gate before APPROVED. If missing or stale → STOP and escalate, don't smoke against guessed creds.
+- [ ] **`$KB_DIR/kb/verify.md`** — runtime smoke tooling; the stand and its accounts come from `task-stand.sh up` (agent-base §9.6) — on a 1C root the stand is the task's infobase copy and OData of `$KB_DIR/kb/1c.md` instead (curl + manage.py + Playwright + screenshot store). Needed for the Runtime smoke gate before APPROVED. If missing or stale → STOP and escalate, don't smoke against guessed creds.
 - [ ] REQUIREMENTS: list all FRs / NFRs / Acceptance Criteria with IDs
 - [ ] SPEC: full read; capture §7 Traceability matrix as your spine
 - [ ] SPEC comments: architect's ARCH_REVIEW iterations, ADR statuses
 - [ ] Design (if applicable): designer's brief + Mode B verdict
-- [ ] Backend / Frontend / Android / iOS CHANGES: actual files modified, migrations, performance numbers
+- [ ] Backend / Frontend / Android / iOS / 1C CHANGES: actual files modified, migrations, performance numbers
 - [ ] Test reports: passed / failed / blocked counts; coverage matrices
 - [ ] Real codebase spot-check: open the most security-sensitive / architecturally-critical files mentioned in CHANGES
 
@@ -132,7 +135,8 @@ Like the architect's ARCH_REVIEW, the reviewer doesn't decompose into phases. On
    - **Scope audit**: the coder's commit (`git diff --stat <base-ref>...HEAD`) against the PLAN's Files, per `code-review-discipline` §«Scope audit» — a file neither in the PLAN nor declared in `deviations_from_plan` is a major finding.
    - **Documentation completeness**: docstrings, README, ADR statuses, migration notes (per `$KB_DIR/kb/document.md`)
    - **Cross-cutting concerns**: implementation drift from SPEC, test coverage gaps, UX intent match
-6. **Runtime smoke** — execute the changed surface per `code-review-discipline` SKILL §"Runtime smoke — the APPROVED gate". Per material change in CHANGES, pick the right smoke (endpoint → curl; task → trigger; UI → headless / screenshot; migration → `--plan` + `--sqlmigrate`; CLI → run; env var → confirm set). Collect verifiable artifacts (request/response, log excerpts, screenshot URLs) — they go into a `## Runtime smoke` section of REVIEW body. **If you can't smoke (`task-stand.sh up` fails, no creds) → verdict BLOCKED, not APPROVED.** No faking.
+6. **Runtime smoke** — execute the changed surface per `code-review-discipline` SKILL §"Runtime smoke — the APPROVED gate". Per material change in CHANGES, pick the right smoke (endpoint → curl; task → trigger; UI → headless / screenshot; migration → `--plan` + `--sqlmigrate`; CLI → run; env var → confirm set). Collect verifiable artifacts (request/response, log excerpts, screenshot URLs) — they go into a `## Runtime smoke` section of REVIEW body. **If you can't smoke (`task-stand.sh up` fails, no creds; on a 1C root: no infobase copy or OData) → verdict BLOCKED, not APPROVED.** No faking.
+   - **1C smoke** (a 1C sub-issue): run the 1C row of the `code-review-discipline` smoke matrix on the task's infobase copy (`$KB_DIR/kb/1c.md` «Infobase copy»); any difference from CHANGES, or a copy that is the production infobase, is a blocker.
    - **Contract smoke** (mandatory when CHANGES handle an external-service webhook or call): use the vendor's own canonical example from their public docs (sample signed webhook payload, sample response, canonical signing string) and pipe it through our implementation as-is. Attach input + output + verdict. Our verifier accepting the vendor's example = pass. Our verifier rejecting it = CHANGES_REQUIRED, finding at the mismatched field (with cited vendor doc anchor). Also confirm status enum coverage: every status the vendor lists in docs has a handler branch OR an explicit «ignore with reason» branch; silent drop = finding. And confirm HTTP-code discipline for receivers: transient errors return 5xx so the vendor retries; only successfully-processed events return 2xx (`200 OK` on transient failure = permanent data loss when vendor retries only on 5xx).
 7. Classify findings (blocker / major / minor) per `code-review-discipline` skill
 8. Compute verdict (APPROVED / CHANGES_REQUIRED / BLOCKED) per `code-review-discipline` §«Verdict logic». **APPROVED gate**: no open blocker / major AND `## Runtime smoke` section populated (artifacts OR explicit-and-justified N/A). Either gate failing → CHANGES_REQUIRED (smoke ran red and produced a finding) or BLOCKED (smoke can't run / N/A unjustified).
@@ -149,7 +153,7 @@ You have no own sub-issue, so re-entry is detected by scanning your previous rev
 
 ```
 1. pickup_issue → root_uuid, root_name
-2. For each artifact sub-issue (SPEC, Backend, Frontend, tests, design) + root:
+2. For each artifact sub-issue (SPEC, Backend, Frontend, 1C, tests, design) + root:
    - List comments
    - Find latest comment matching `REVIEW (iter N)` authored by AGENT_MEMBER_ID
 3. Iteration counter = max iter found + 1 (or 1 on first run)

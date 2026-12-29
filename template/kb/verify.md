@@ -28,6 +28,8 @@ target, npm script, or shell snippet it wraps).
 | `/check-rust` | Rust format, clippy and the escape check of `kb/rust.md` «Gates» | `cargo fmt --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && <escape-check script>` |
 | `/run-tests-rust` | Rust unit + integration tests (containers — needs Docker) | `cargo test --workspace --all-features` |
 | `/check-deps` | `deny.toml` bans (client crates only in `infra`) and advisories — `kb/rust.md` «Gates» | `cargo deny check` |
+| `/build-1c` | Build every changed 1C binary from its XML on the per-task infobase copy — `kb/1c.md` «Build» | `<designer batch command>` |
+| `/reconcile-1c` | Per-link reconciliation over OData — `kb/1c.md` «Reconciliation» | `<script>` |
 | `/run-maestro` | Maestro flows on a booted emulator / simulator | `maestro test .maestro/` |
 
 (Adjust to your project's actual commands.)
@@ -43,6 +45,8 @@ After all PLAN steps complete, agents run these in order:
 5. (mobile) `/run-mobile-shared-tests`, then `/run-build-android` (Linux host) or `/run-build-ios` (macOS host) — must succeed. A worktree that touches only the mobile app runs `/check-style` (the repo's pre-commit) and this step; steps 2–3 apply when it touches backend code
 
 6. (Rust) `/check-rust`, `/check-deps`, `/run-tests-rust` — must exit 0. A worktree that touches only Rust crates runs `/check-style` (the repo's pre-commit), step 2 when the repo has Django apps (a pending migration blocks the deploy whoever left it) and this step; step 3 applies when it touches Django code
+
+7. (1C) `/build-1c`, the scenario pass on the binaries it built, then `/reconcile-1c` on the per-task copy — must exit 0; a link not matched passes only in a group the SPEC lists as an expected exception. A worktree that touches only 1C sources runs `/check-style` (the repo's pre-commit), step 2 when the repo has Django apps, and this step
 
 Report actual command output in CHANGES "Verification" section. Don't claim "passed" without seeing it.
 

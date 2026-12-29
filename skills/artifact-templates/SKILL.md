@@ -18,8 +18,8 @@ This skill provides the **uniform Markdown structure** for every artifact produc
 | ARCH_REVIEW | comment in SPEC sub-issue (the architect) — posted via `post_review(sub_uuid=<the SPEC sub_uuid — find_artifact_by_label('spec', root_uuid)>, …)` |
 | SPEC_APPROVED marker | comment in SPEC sub-issue (the architect, after iterations) — posted via `mark_spec_approved(spec_sub_uuid=<the SPEC sub_uuid — find_artifact_by_label(role='spec', root_uuid)>, …)` |
 | Design brief | `description_html` of Design sub-issue (the designer) |
-| PLAN (backend / frontend / mobile) | `description_html` of role sub-issue (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer) |
-| CHANGES (backend / frontend / mobile) | comment in role sub-issue (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer) — posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target=…, …)` |
+| PLAN (backend / frontend / mobile / 1C) | `description_html` of role sub-issue (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer / the 1c-developer) |
+| CHANGES (backend / frontend / mobile / 1C) | comment in role sub-issue (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer / the 1c-developer) — posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target=…, …)` |
 | Test plan (API / UX / mobile) | `description_html` of test sub-issue (the api-tester / the ui-tester / the mobile-tester) |
 | Bug report | comment in test sub-issue + back-link to relevant Code sub-issue — posted via `post_bug_report(test_sub_uuid=<own sub_uuid — agent-base §9.7>, affected_sub_uuid=…, …)` |
 | Test report | comment in test sub-issue (final summary by the api-tester / the ui-tester / the mobile-tester) |
@@ -485,14 +485,14 @@ When the designer re-runs in UX review mode, findings go in **separate comments*
 
 ---
 
-## PLAN (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer — role sub-issue description)
+## PLAN (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer / the 1c-developer — role sub-issue description)
 
-The PLAN lives in `description_html` of your role sub-issue (backend / frontend). It is the **only source of truth between invocations** under step-execution discipline — checkbox state in the PLAN is what tells your next invocation which step to run.
+The PLAN lives in `description_html` of your role sub-issue (backend / frontend / 1C). It is the **only source of truth between invocations** under step-execution discipline — checkbox state in the PLAN is what tells your next invocation which step to run.
 
 Every step in §Steps MUST pass the **5-budget AND-filter** from `step-execution-discipline` SKILL (time ≤15–20 min · files ≤10 · diff ≤300–500 LoC · ONE binary acceptance · existing tests still green). Every step is a **vertical slice by default** — horizontal layers only with an explicit `Slice: horizontal-justified — <reason>` line.
 
 ```markdown
-# {Backend|Frontend} PLAN: {Title}
+# {Backend|Frontend|1C} PLAN: {Title}
 
 ## Context
 - SPEC sub-issue: {link / identifier}
@@ -519,7 +519,7 @@ Every step in §Steps MUST pass the **5-budget AND-filter** from `step-execution
 - [ ] **Step N (final): full DoD pass**
   - Run all verification commands from `$KB_DIR/kb/verify.md`
   - Compose CHANGES (template below)
-  - Hand off per agent-base §9.5: backend → api-tester; frontend → ui-tester (+ designer when a Design sub-issue exists); android / ios → mobile-tester
+  - Hand off per agent-base §9.5: backend → api-tester; frontend → ui-tester (+ designer when a Design sub-issue exists); android / ios → mobile-tester; 1c → the reviewer after the agent-base §9.6a check (no tester)
 
 ## Migrations (backend only)
 - `{app}`: {description}, backward-compatible / breaking + multi-step plan
@@ -529,19 +529,21 @@ Every step in §Steps MUST pass the **5-budget AND-filter** from `step-execution
 
 The **Rust version** (the rust-developer) is the backend shape: its Migrations section covers every persisted format the service owns (Redis keys and values, message formats, a schema an ADR gives it), each changed format with tests that the new version reads the old data and the old version reads the new (both run during a rollout) — or a staged rollout in the SPEC, each new one with a test of its first version; its live checks list protocol flows and consumers next to endpoints.
 
+The **1C version** (the 1c-developer) is the backend shape: Files are the XML sources and the binary built from them, both in the same step; no Migrations section — a change to the configuration itself is an ADR in the SPEC, not a migration; each step's verify is the build from XML plus a run on the per-task infobase copy with its result read back; «Live checks:» lists every SPEC failure scenario (with a repeat run of the same input) and the per-link reconciliation (`1c-developer.md` «Live check»).
+
 **Sizing rules** are enforced by `step-execution-discipline` SKILL — read it before drafting Steps. A step that does not pass the 5-budget AND-filter is split before you start it.
 
 ---
 
-## CHANGES (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer)
+## CHANGES (the django-developer / the rust-developer / the vue-developer / the react-developer / the android-developer / the ios-developer / the 1c-developer)
 
-Posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target='backend'|'frontend'|'android'|'ios', …)` (`plane-api.md` §6.7d). The named op renders the canonical "Files / Migrations / Verification / Performance / Deviations from PLAN / Not implemented" sections from your fields and posts as a comment on `sub_uuid`.
+Posted via `post_changes(sub_uuid=<own sub_uuid — agent-base §9.7>, target='backend'|'frontend'|'android'|'ios'|'1c', …)` (`plane-api.md` §6.7d). The named op renders the canonical "Files / Migrations / Verification / Performance / Deviations from PLAN / Not implemented" sections from your fields and posts as a comment on `sub_uuid`.
 
 **Fields you must supply** (all but `migrations` and `perf` mandatory):
 
 | Field | Type | Notes |
 |---|---|---|
-| `target` | `'backend'` / `'frontend'` / `'android'` / `'ios'` | resolves the role sub-issue |
+| `target` | `'backend'` / `'frontend'` / `'android'` / `'ios'` / `'1c'` | resolves the role sub-issue |
 | `summary` | str | the implementation summary (agent-base §9.4) — first line is the gist, the rest is the digest the initiator reads at gate 3 |
 | `files` | list[(path, oneline)] | every changed file with a one-line edit summary |
 | `migrations` | list[(name, descr)] | empty list if none; if non-empty the rendered comment includes a Migrations section |
@@ -695,6 +697,7 @@ There is no REVIEW sub-issue. The marker `<p><strong>REVIEW (iter {N}) — {VERD
 - SPEC: {link to <PROJECT_IDENTIFIER>-{seq}} (the system-analyst, the architect APPROVED)
 - Design: {link} (the designer) — Mode B UX review {APPROVED / N/A}
 - Backend CHANGES: {link} (the django-developer / the rust-developer)
+- 1C CHANGES: {link} (the 1c-developer)
 - Frontend CHANGES: {link} (the vue-developer / the react-developer)
 - Android / iOS CHANGES: {link} (the android-developer / the ios-developer)
 - API test report: {link} (the api-tester) — {N passed / F failed}
@@ -705,7 +708,7 @@ There is no REVIEW sub-issue. The marker `<p><strong>REVIEW (iter {N}) — {VERD
 
 Walk every FR / NFR / Acceptance Criterion from REQUIREMENTS through the chain:
 
-| FR / NFR / AC | SPEC § | Backend CHANGES | Frontend / Android / iOS CHANGES | the api-tester TC | the ui-tester / mobile-tester TC | Status |
+| FR / NFR / AC | SPEC § | Backend / 1C CHANGES | Frontend / Android / iOS CHANGES | the api-tester TC | the ui-tester / mobile-tester TC | Status |
 |---|---|---|---|---|---|---|
 | FR-1 | §3 endpoint, §4 component | ✓ | ✓ | TC-1 ✓ | TC-3 ✓ | ✅ end-to-end |
 | FR-2 | §5 migration | ✓ | N/A | TC-P1 ✓ | N/A | ✅ |

@@ -26,7 +26,7 @@ ARTIFACTS_DIR="${MAIN_REPO}/.sdlc/<slug>"
 | `spec` | `SPEC.md` |
 | `design` | `DESIGN.md` |
 | Architect review | `ARCH_REVIEW.md` |
-| Coder `PLAN` (`backend`, `frontend`, `android`, `ios`) | `PLAN-<role>.md` |
+| Coder `PLAN` (`backend`, `frontend`, `android`, `ios`, `1c`) | `PLAN-<role>.md` |
 | Coder `CHANGES` | `CHANGES-<role>.md` |
 | Tester report (`api-tests`, `ux-tests`, `mobile-tests`) | `TESTS-<role>.md` |
 | Final reviewer (`REVIEW`) | `REVIEW.md` |

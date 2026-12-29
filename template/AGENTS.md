@@ -33,6 +33,7 @@ If you don't run a Plane project (no Plane Conductor) — skip the operational l
 | Frontend stacks per project | [`kb/frontends.md`](kb/frontends.md) | any frontend work |
 | Mobile stack, hosts, devices | [`kb/mobile.md`](kb/mobile.md) | any mobile work |
 | Rust stack, `infra` crate, gates | [`kb/rust.md`](kb/rust.md) | any Rust work |
+| 1C configuration, infobase copy, build, OData, traps | [`kb/1c.md`](kb/1c.md) | any 1C work |
 | Documentation discipline | [`kb/document.md`](kb/document.md) | before posting CHANGES |
 | Domain knowledge files | [`kb/domain/`](kb/domain/) | on-demand per task |
 
@@ -56,6 +57,7 @@ When agents launch, they should preload these files based on their role:
 | android-developer | `kb/mobile.md`, `kb/stack.md`, `kb/conventions.md`, `kb/verify.md`, `kb/document.md` | `kb/domain/*` per task |
 | ios-developer | `kb/mobile.md`, `kb/conventions.md`, `kb/verify.md`, `kb/document.md` | `kb/domain/*` per task |
 | rust-developer | `kb/rust.md`, `kb/stack.md`, `kb/architecture.md`, `kb/multitenancy.md`, `kb/migrate.md`, `kb/conventions.md`, `kb/verify.md`, `kb/document.md` | `kb/domain/*` per task |
+| 1c-developer | `kb/1c.md`, `kb/architecture.md`, `kb/conventions.md`, `kb/verify.md`, `kb/document.md` | `kb/domain/*` per task |
 | mobile-tester | `kb/mobile.md`, `kb/verify.md`, `kb/ui-checks.md` | — |
 | reviewer | all of `kb/` | `kb/domain/*` for cross-trace |
 
