@@ -11,7 +11,7 @@ This overlay composes with `runtimes/codex.md` and `runtimes/agy.md` (runtime ha
 All artifacts for a task live in `<main-repo>/.sdlc/<slug>/` (a short kebab-case `<slug>`, e.g. `.sdlc/cart-drawer/`), anchored at the **main repository checkout** so coders and testers running inside linked git worktrees read and write the same directory:
 
 ```bash
-MAIN_REPO="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+MAIN_REPO="$(git worktree list --porcelain | awk '/^worktree /{print substr($0,10); exit}')"
 ARTIFACTS_DIR="${MAIN_REPO}/.sdlc/<slug>"
 ```
 

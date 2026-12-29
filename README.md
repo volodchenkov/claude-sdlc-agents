@@ -62,9 +62,9 @@ Every rule in this pack comes from running multi-agent SDLC in production across
 
 ### Option A — Try in 2 minutes (standalone, no Plane required)
 
-**All 19 agents** work standalone with zero tracker setup via [`runtimes/standalone.md`](runtimes/standalone.md). When `mcp__plane-tower__*` is absent, agents store artifacts in local gitignored `.sdlc/<slug>/` files (`REQUIREMENTS.md`, `SPEC.md`, `ARCH_REVIEW.md`, `PLAN-*.md`, `CHANGES-*.md`, `TESTS-*.md`, `REVIEW.md`) and pause at all 3 human gates directly in chat.
+All **4 meta-agents** (`project-manager`, `zuse`, `alan`, `paige`) already work directly in their own workflows (`alan` in `articles/`/`posts/`/`research/`, `paige` per `kb/seo.md`), and all **15 SDLC pipeline roles** now also work standalone with zero tracker setup via [`runtimes/standalone.md`](runtimes/standalone.md). When `mcp__plane-tower__*` is absent, pipeline roles store artifacts in local gitignored `.sdlc/<slug>/` files (`REQUIREMENTS.md`, `SPEC.md`, `ARCH_REVIEW.md`, `PLAN-*.md`, `CHANGES-*.md`, `TESTS-*.md`, `REVIEW.md`) and pause at all 3 human gates directly in chat.
 
-Run a single role directly, or let **`tron`** orchestrate the full pipeline locally — and when you outgrow manual tabs, drop in Plane Conductor (Option B) with the exact same roles and KB.
+Run a single pipeline role directly, or let **`project-manager` (Tron)** orchestrate the 15-role pipeline locally — and when you outgrow manual tabs, drop in Plane Conductor (Option B) with the exact same roles and KB.
 
 #### Claude Code
 ```bash
@@ -90,12 +90,13 @@ agy plugin install ~/Projects/sdlc-agents
 *(Or import an already-installed Claude plugin with `agy plugin import claude`.)*
 
 #### OpenAI Codex
-Register the reusable methodology skills in `~/.codex/skills/` (Codex reads `AGENTS.md` and `skills/*/SKILL.md` natively; pass `runtimes/standalone.md` + `runtimes/codex.md` when running a role standalone, or let Plane Conductor append `runtimes/codex.md` in Option B):
+Register the reusable methodology skills in `~/.codex/skills/` so Codex discovers `AGENTS.md` and `skills/*/SKILL.md` natively:
 ```bash
 git clone https://github.com/volodchenkov/sdlc-agents.git ~/Projects/sdlc-agents
 mkdir -p ~/.codex/skills
 ln -s ~/Projects/sdlc-agents/skills/* ~/.codex/skills/
 ```
+*(In Option B, Plane Conductor appends `runtimes/codex.md` together with the role's `Skills:` path block; to run a pipeline role standalone in `codex exec`, include `runtimes/standalone.md`, `runtimes/codex.md`, and a `Skills:` block listing `agent-base`, `artifact-templates`, and that role's `skills_extra` paths.)*
 
 #### Add project KB to your repo (optional for first trial; recommended for real projects)
 ```bash
