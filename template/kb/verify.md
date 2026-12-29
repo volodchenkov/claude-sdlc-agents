@@ -28,7 +28,7 @@ target, npm script, or shell snippet it wraps).
 | `/check-rust` | Rust format, clippy and the escape check of `kb/rust.md` «Gates» | `cargo fmt --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && <escape-check script>` |
 | `/run-tests-rust` | Rust unit + integration tests (containers — needs Docker) | `cargo test --workspace --all-features` |
 | `/check-deps` | `deny.toml` bans (client crates only in `infra`) and advisories — `kb/rust.md` «Gates» | `cargo deny check` |
-| `/build-1c` | Build every changed 1C binary from its XML on the per-task infobase copy — `kb/1c.md` «Build» | `<designer batch command>` |
+| `/build-1c` | Build every changed 1C binary from its XML on the per-task infobase copy — `kb/1c.md` «Build» | `<build script from kb/1c.md>` |
 | `/reconcile-1c` | Per-link reconciliation over OData — `kb/1c.md` «Reconciliation» | `<script>` |
 | `/run-maestro` | Maestro flows on a booted emulator / simulator | `maestro test .maestro/` |
 

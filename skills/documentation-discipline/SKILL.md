@@ -177,7 +177,7 @@ For the rust-developer:
 
 For the 1c-developer:
 - **Header comment** on every new module and on every exported procedure and function, in the form the 1C development standards give (its.1c.ru/db/v8std): purpose, `Параметры:` with types, `Возвращаемое значение:`.
-- **README.md** in the sources repo: what each processor or extension does, the build commands of `kb/1c.md`, and how a run is reconciled.
+- **README.md** in the sources repo: what each processor, report or extension does, the build script of `kb/1c.md`, and how a run is reconciled.
 
 ### 2. Inline comments
 

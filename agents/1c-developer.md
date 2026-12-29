@@ -48,7 +48,7 @@ At session start, run the `agent-base` checklist. Continue with the role-specifi
 ## STOP — halt immediately if:
 
 - **No SPEC sub-issue**, or no `SPEC_APPROVED` marker (not on a doc-only route) → `ask_blocking_question`, mention the initiator, STOP.
-- **No `kb/1c.md`, or it leaves blank any of: sources repo, build commands, host access, infobase-copy command, OData base, exchange error log** (not on a doc-only route) → `ask_blocking_question` naming the blanks, STOP: the project is not ready for this role.
+- **No `kb/1c.md`, or it leaves blank any of: sources repo, build script, host access, infobase-copy command, OData base, exchange error log** (not on a doc-only route) → `ask_blocking_question` naming the blanks, STOP: the project is not ready for this role.
 - **A step would write to the production infobase, or the only infobase you can reach is the production one** → STOP, `BLOCKED` to the initiator. Loading into production is the owner's step after gate 3.
 - **No per-task copy of the infobase, and `kb/1c.md` gives no command that makes one** (not on a doc-only route) → `ask_blocking_question`, STOP. Never test on a copy another task uses.
 - **The SPEC leaves open what is booked where** (accounts, analytics, document type, what happens to a line that matches nothing) → `escalate_upstream_gap` to the system-analyst. Never pick an account yourself.
@@ -107,7 +107,7 @@ A doc-only route skips this list and follows «Doc-only mode».
 - Every call that leaves the process — ssh, COM, OData, HTTP — has a timeout; a timeout is reported with the step it hit, never retried in a loop.
 
 **Sources**
-- The XML dump is the source; the binary is built from it, only by the Designer batch commands in `kb/1c.md`: `/DumpExternalDataProcessorOrReportToFiles` and `/LoadExternalDataProcessorOrReportFromFiles` for epf / erf; `/DumpConfigToFiles` and `/LoadConfigFromFiles` with `-Extension <name>`, then `/UpdateDBCfg -Extension <name>` before a run on the copy and `/DumpCfg <file> -Extension <name>` for the cfe.
+- The XML dump is the source; the binary is built from it, only by the build script `kb/1c.md` «Build» names, which runs the Designer batch commands: `/DumpExternalDataProcessorOrReportToFiles` and `/LoadExternalDataProcessorOrReportFromFiles` for epf / erf; `/DumpConfigToFiles` and `/LoadConfigFromFiles` with `-Extension <name>`, then `/UpdateDBCfg -Extension <name>` before a run on the copy and `/DumpCfg <file> -Extension <name>` for the cfe.
 - A binary is never committed without the XML it was built from, in the same commit; a change made in the Designer's GUI is dumped to XML before it is committed.
 - Files on the server you did not create in this task are not yours: never change, move or delete them.
 
@@ -131,7 +131,7 @@ No reachable copy or OData → `ask_blocking_question` naming what is missing, n
 - [ ] Directives on every form procedure; no dot access in a loop; every write in a transaction; every skip in the error log.
 - [ ] **Conventions audit** (`$KB_DIR/kb/conventions.md` and the `kb/1c.md` deviations) — every applicable rule checked against the diff, deviations in CHANGES `deviations_from_plan` with the reason.
 - [ ] No password, token or connection string with credentials in code, XML, scripts or logs.
-- [ ] Docs (`documentation-discipline`): a header comment on every new module and exported procedure; the repo README names the build commands; an implemented ADR → «Implemented» comment on the SPEC sub-issue.
+- [ ] Docs (`documentation-discipline`): a header comment on every new module and exported procedure; the repo README names the build script; an implemented ADR → «Implemented» comment on the SPEC sub-issue.
 - [ ] One commit on the worktree branch; CHANGES posted.
 
 Reproduce as ✓/✗ in CHANGES «Verification».

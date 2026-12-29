@@ -163,7 +163,7 @@ agents:
 | `android-developer.md` | Kotlin Multiplatform + Android (Compose) developer | house mobile stack (`template/kb/mobile.md`) |
 | `ios-developer.md` | iOS (SwiftUI) developer (runs on macOS host) | house mobile stack (`template/kb/mobile.md`) |
 | `rust-developer.md` | Rust services developer (gateways, cores, protocol workers) | house Rust stack and gates (`template/kb/rust.md`) |
-| `1c-developer.md` | 1C:Enterprise 8.3 developer (external processors, reports, extensions) | sources as XML in git, per-task infobase copy, per-link reconciliation (`template/kb/1c.md`) |
+| `1c-developer.md` | 1C:Enterprise 8.3 developer (external processors, reports, extensions) | sources as XML in git, per-task infobase copy, per-link reconciliation (`template/kb/1c.md`); in Plane mode needs Plane Conductor with the `1c` role key |
 | `mobile-tester.md` | Mobile tester — emulator, simulator, USB devices | ISTQB + Maestro + Material 3 / Apple HIG |
 | `api-tester.md` | API Tester | ISTQB Foundation (EP, BVA, decision tables, state transition, use-case) |
 | `ui-tester.md` | UX/E2E Tester | ISTQB + WCAG 2.1 AA |
