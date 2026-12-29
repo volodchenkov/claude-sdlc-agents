@@ -1,6 +1,6 @@
 # sdlc-agents
 
-[![version](https://img.shields.io/badge/version-0.8.0-blue)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-0.8.1-blue)](.claude-plugin/plugin.json)
 [![runtimes](https://img.shields.io/badge/runtimes-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-black)](#runtimes--run-across-claude-codex-and-antigravity)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -82,12 +82,17 @@ claude --agent zuse     # prompt & skill architect
 ```
 
 #### Antigravity (`agy`)
-`agy plugin install` converts the Claude plugin format automatically:
+Build and install the native Antigravity plugin bundle (converts all 19 agents to Antigravity frontmatter, bundles all 13 skills, and appends `runtimes/agy.md` automatically):
 ```bash
 git clone https://github.com/volodchenkov/sdlc-agents.git ~/Projects/sdlc-agents
-agy plugin install ~/Projects/sdlc-agents
+python3 ~/Projects/sdlc-agents/tools/build_agy_plugin.py --install
+
+# Verify all 19 agents are registered and invoke any role directly
+agy agents
+agy --agent project-manager
+agy --agent business-analyst
 ```
-*(Or import an already-installed Claude plugin with `agy plugin import claude`.)*
+*(Why a builder script? Raw `agy plugin install` imports the 13 skills but skips `agents/*.md` because Claude Code frontmatter uses comma-separated `tools:` strings and `sonnet`/`opus` model tiers. `build_agy_plugin.py` converts them cleanly with zero third-party dependencies.)*
 
 #### OpenAI Codex
 Register the reusable methodology skills in `~/.codex/skills/` so Codex discovers `AGENTS.md` and `skills/*/SKILL.md` natively:
@@ -249,6 +254,7 @@ template/
 
 ### `tools/` — telemetry & validation
 
+- `tools/build_agy_plugin.py` — builds and installs a native Antigravity (`agy`) plugin bundle (all 19 agents + 13 skills + `runtimes/agy.md`).
 - `tools/pipeline_cost.py` — per-role, per-project, and per-issue token usage (cache write/read, input/output, self-handoffs, cross-review runs) from pipeline transcripts.
 - `tools/session_stats.py` — session duration and context growth statistics.
 - `tools/check_frontmatter.py` & `tools/check_version_bump.sh` — pre-commit / pre-push quality gates.
@@ -267,7 +273,7 @@ template/
 
 ## Status
 
-`v0.8.0` — 19 agents (15 SDLC pipeline + 4 meta), 13 methodology skills, 3 runtimes (Claude Code, Codex, Antigravity) + standalone no-Plane mode, KB & Plane templates, and cost/session telemetry tools. Used daily in production across multiple multi-service repositories.
+`v0.8.1` — 19 agents (15 SDLC pipeline + 4 meta), 13 methodology skills, 3 runtimes (Claude Code, Codex, Antigravity) + standalone no-Plane mode, KB & Plane templates, and cost/session telemetry tools. Used daily in production across multiple multi-service repositories.
 
 PRs and issues welcome — especially new runtime overlays, tracker adapters, or methodology skills.
 
