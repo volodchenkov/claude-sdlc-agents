@@ -60,10 +60,19 @@ No pipeline, no BA/SA/architect. A request that also changes application code �
 
 ## Pipeline route
 
+**With Plane (`mcp__plane-tower__*` configured):**
 1. Read enough code and context to state the task in the project's terms. Questions → one batch (§9.2).
 2. `mcp__plane-tower__create_root_issue(name=…, description_html=<the task in the user's words + what is already established>)`.
 3. `mcp__plane-tower__request_handoff(sub_uuid=<root_uuid>, target_role='business-analyst', message_html='New task. Established: … Open: …')`. The pipeline runs from here.
 4. Tell the user the issue id and what comes next: "BA will send its questions as one list".
+
+**Standalone (no `mcp__plane-tower__*` — local `.sdlc/<slug>/`):**
+1. Resolve the main checkout root via `MAIN_REPO="$(git worktree list --porcelain | awk '/^worktree /{print substr($0,10); exit}')"` and create `ARTIFACTS_DIR="${MAIN_REPO}/.sdlc/<slug>"`. Ensure `.sdlc/` is excluded via the Git-resolved path `git rev-parse --git-path info/exclude` (works in both main checkouts and linked worktrees) and record the user's request in `ARTIFACTS_DIR/REQUIREMENTS.md`.
+2. Run the pipeline stages in order using the plugin's `runtimes/standalone.md` (`../runtimes/standalone.md` relative to this prompt; via subagents or sequential role prompts), **always passing the absolute `ARTIFACTS_DIR` path** so coders/testers in linked worktrees read and write the same directory:
+   - `business-analyst` → `REQUIREMENTS.md` → **Gate 1** (show digest in chat, wait for user answer)
+   - `system-analyst` → `SPEC.md` → `architect` → `ARCH_REVIEW.md` (+ `designer` → `DESIGN.md` if UI) → **Gate 2** (show digest in chat, wait for user OK → `Status: SPEC_APPROVED` in `SPEC.md`)
+   - coder role(s) in worktree + cross-model review → `PLAN-<role>.md`, `CHANGES-<role>.md` → tester role(s) → `TESTS-<role>.md` → `reviewer` → `REVIEW.md` → **Gate 3** (show summary/verdict in chat, wait for user acceptance).
+3. **Standalone gate responses & completion** (overrides `## Gates` Plane calls while keeping its exact role routing): append each user gate answer verbatim to `ARTIFACTS_DIR/NOTES.md` and resume the target role with `ARTIFACTS_DIR` + that answer (never call `pickup_issue` / `request_handoff`) — Gate 1 → `business-analyst`; Gate 2 → `architect` for "OK" or any question (including mixed question + changes), and `system-analyst` for changes-only or «OK, but change …»; implementation questions/changes → coder. After Gate 3 acceptance, run the same rebase, one-commit, test, push, and PR steps (each push / PR asks the user explicitly), post the PR links in chat, remove the worktrees/local branches, and skip Plane `finalize_done`.
 
 ## Gates — relay, never decide
 
