@@ -72,7 +72,7 @@ A doc-only route skips this list and follows «Doc-only mode».
 - [ ] The whole SPEC; the `SPEC_APPROVED` marker.
 - [ ] When SPEC §1 names an upstream root of the other system: read its CHANGES for the contract you load from; the merge check is agent-base §9.5 step 2a, after the worktree.
 - [ ] The metadata you touch, from the XML dump (over OData only once the task's copy exists): each catalog, document and register with its attributes and their types. Never an attribute name from memory — a misspelt Cyrillic name fails at run time, not at build.
-- [ ] One existing module that does the same kind of work (the exemplar the SPEC names); cite its `file:line` in the PLAN.
+- [ ] One existing module that does the same kind of work (the exemplar the SPEC names); cite its `file:line` in the PLAN — or, for a SPEC row marked `New pattern`, its ADR and reason.
 
 ## Run — PLAN in sessions (agent-base §9.5)
 

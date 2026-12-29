@@ -16,16 +16,17 @@ Run: python3 -I -m unittest discover -s tools -p 'test_*.py'
 import unittest
 from pathlib import Path
 
-import yaml
+# The builder's stdlib frontmatter parser: the test command runs without third-party packages.
+from build_agy_plugin import _parse_frontmatter_fallback
 
 AGENTS = Path(__file__).resolve().parent.parent / "agents"
 PREFIX = "mcp__plane-tower__"
 
 
-def frontmatter(text):
-    """The YAML mapping between the opening and closing `---` (as tools/check_frontmatter.py)."""
+def frontmatter(path, text):
+    """The scalar fields between the opening and closing `---`."""
     end = text.find("\n---\n", 4)
-    return yaml.safe_load(text[4:end])
+    return _parse_frontmatter_fallback(text[4:end], path)
 
 
 def pipeline_agents():
@@ -35,7 +36,7 @@ def pipeline_agents():
         text = path.read_text(encoding="utf-8")
         if "## Role declaration" not in text:
             continue
-        tools = {t.strip() for t in frontmatter(text).get("tools", "").split(",")}
+        tools = {t.strip() for t in frontmatter(path, text).get("tools", "").split(",")}
         out[path.stem] = {t.removeprefix(PREFIX) for t in tools if t.startswith(PREFIX)}
     return out
 
