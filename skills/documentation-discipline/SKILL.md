@@ -176,7 +176,7 @@ For the rust-developer:
 ### 1e. 1C documentation
 
 For the 1c-developer:
-- **Header comment** on every new module and on every exported procedure and function, in the form the 1C development standards give (its.1c.ru/db/v8std): purpose, `Параметры:` with types, `Возвращаемое значение:`.
+- **Header comment** on every new module and on every exported procedure and function, in the form the 1C development standards give (its.1c.ru/db/v8std): purpose, `Параметры:` with types when there are parameters, `Возвращаемое значение:` for a function (a procedure returns nothing).
 - **README.md** in the sources repo: what each processor, report or extension does, the build script of `kb/1c.md`, and how a run is reconciled.
 
 ### 2. Inline comments

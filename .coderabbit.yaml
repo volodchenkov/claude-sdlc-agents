@@ -32,12 +32,19 @@ reviews:
   path_instructions:
     - path: "agents/*.md"
       instructions: |
-        Each agent prompt has a strict structure: YAML frontmatter (name,
-        description, model, tools, optional effort and background) → Identity →
-        Greeting → Project context → Skills → STOP conditions → Plane
-        protocol → Input/Output → Step 0 → Process → Stack/Rules → DoD →
-        Never do → Re-entry & Completion. Flag missing or reordered
-        sections.
+        Pipeline agents (those with a `Role declaration` block) follow:
+        YAML frontmatter (name, description, model, tools, optional effort and
+        background) → Identity → optional mode section (`Doc-only mode` or
+        `Short-pipeline early exit`) → Role declaration → STOP conditions →
+        optional Plane protocol → Input/Output → Step 0 → Process / Run and the
+        role's rules → DoD → Never do → Re-entry & Completion. Flag missing or
+        reordered sections. Greeting, project context and skills come from
+        `agent-base` through the Role declaration (kb_extra, skills_extra), and
+        the artifact label and sub-issue title may sit there instead of a Plane
+        protocol section: do not flag their absence.
+        Standalone agents (project-manager, content-writer, seo-specialist,
+        prompt-architect) have their own structure; flag only a missing
+        Identity or STOP section.
 
         Frontmatter rules:
         - `tools:` is comma-separated. Plane operations are listed one by

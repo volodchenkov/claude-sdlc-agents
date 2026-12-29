@@ -82,12 +82,17 @@ claude --agent zuse     # prompt & skill architect
 ```
 
 #### Antigravity (`agy`)
-`agy plugin install` converts the Claude plugin format automatically:
+Build and install the native Antigravity plugin bundle (converts all 20 agents to Antigravity frontmatter, bundles all 13 skills, and appends `runtimes/agy.md` automatically):
 ```bash
 git clone https://github.com/volodchenkov/sdlc-agents.git ~/Projects/sdlc-agents
-agy plugin install ~/Projects/sdlc-agents
+python3 ~/Projects/sdlc-agents/tools/build_agy_plugin.py --install
+
+# Verify all 20 agents are registered and invoke any role directly
+agy agents
+agy --agent project-manager
+agy --agent business-analyst
 ```
-*(Or import an already-installed Claude plugin with `agy plugin import claude`.)*
+*(Why a builder script? Raw `agy plugin install` imports the 13 skills but skips `agents/*.md` because Claude Code frontmatter uses comma-separated `tools:` strings and `sonnet`/`opus` model tiers. `build_agy_plugin.py` converts them cleanly with zero third-party dependencies.)*
 
 #### OpenAI Codex
 Register the reusable methodology skills in `~/.codex/skills/` so Codex discovers `AGENTS.md` and `skills/*/SKILL.md` natively:
@@ -163,7 +168,7 @@ agents:
 | `android-developer.md` | Kotlin Multiplatform + Android (Compose) developer | house mobile stack (`template/kb/mobile.md`) |
 | `ios-developer.md` | iOS (SwiftUI) developer (runs on macOS host) | house mobile stack (`template/kb/mobile.md`) |
 | `rust-developer.md` | Rust services developer (gateways, cores, protocol workers) | house Rust stack and gates (`template/kb/rust.md`) |
-| `1c-developer.md` | 1C:Enterprise 8.3 developer (external processors, reports, extensions) | sources as XML in git, per-task infobase copy, per-link reconciliation (`template/kb/1c.md`); in Plane mode needs Plane Conductor with the `1c` role key |
+| `1c-developer.md` | 1C:Enterprise 8.3 developer (external processors, reports, extensions) | sources as XML in git, per-task infobase copy, per-link reconciliation (`template/kb/1c.md`); in Plane mode needs Plane Conductor with the `1c` role key and `artifact:1c` / `role:1c-developer` in the workspace's `labels` |
 | `mobile-tester.md` | Mobile tester — emulator, simulator, USB devices | ISTQB + Maestro + Material 3 / Apple HIG |
 | `api-tester.md` | API Tester | ISTQB Foundation (EP, BVA, decision tables, state transition, use-case) |
 | `ui-tester.md` | UX/E2E Tester | ISTQB + WCAG 2.1 AA |
@@ -241,7 +246,7 @@ template/
     ├── frontends.md           # per-frontend stacks, build commands
     ├── mobile.md              # mobile stack, hosts, device matrix (if any)
     ├── rust.md                # Rust stack, infra crate, gates (if any)
-    ├── 1c.md                  # 1C configuration, build, infobase copy, OData (if any)
+    ├── 1c.md                  # 1C configuration, build, infobase copy, OData
     ├── document.md            # docstring style, doc-generation tool
     ├── seo.md                 # SEO profile (read by seo-specialist)
     ├── journal/               # operational troubleshooting journal
@@ -252,6 +257,7 @@ template/
 
 ### `tools/` — telemetry & validation
 
+- `tools/build_agy_plugin.py` — builds and installs a native Antigravity (`agy`) plugin bundle (all 20 agents + 13 skills + `runtimes/agy.md`).
 - `tools/pipeline_cost.py` — per-role, per-project, and per-issue token usage (cache write/read, input/output, self-handoffs, cross-review runs) from pipeline transcripts.
 - `tools/session_stats.py` — session duration and context growth statistics.
 - `tools/check_frontmatter.py` & `tools/check_version_bump.sh` — pre-commit / pre-push quality gates.
@@ -270,7 +276,7 @@ template/
 
 ## Status
 
-`v0.8.1` — 20 agents (16 SDLC pipeline + 4 meta), 13 methodology skills, 3 runtimes (Claude Code, Codex, Antigravity) + standalone no-Plane mode, KB & Plane templates, and cost/session telemetry tools. Used daily in production across multiple multi-service repositories.
+`v0.8.2` — 20 agents (16 SDLC pipeline + 4 meta), 13 methodology skills, 3 runtimes (Claude Code, Codex, Antigravity) + standalone no-Plane mode, KB & Plane templates, and cost/session telemetry tools. Used daily in production across multiple multi-service repositories.
 
 PRs and issues welcome — especially new runtime overlays, tracker adapters, or methodology skills.
 

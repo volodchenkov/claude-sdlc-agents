@@ -446,7 +446,7 @@ Everywhere in this plugin, `task-stand.sh` means that absolute path.
 
 The reviewer starts once, when **everything** is ready:
 1. every coder role the SPEC assigns work to has a sub-issue with CHANGES (a role with no sub-issue yet = not ready);
-2. every tester role the work needs (api-tester when there is a Backend sub-issue, ui-tester when there is a Frontend one, mobile-tester when there is an Android or iOS one) has a sub-issue with its final report and no open blocker / major (a role with no sub-issue yet = not ready); a 1C sub-issue needs no tester — its evidence is the 1c-developer's scenario pass and reconciliation, and the reviewer re-runs the reconciliation;
+2. every tester role the work needs (api-tester when there is a Backend sub-issue, ui-tester when there is a Frontend one, mobile-tester when there is an Android or iOS one) has a sub-issue with its final report and no open blocker / major (a role with no sub-issue yet = not ready); a 1C sub-issue needs no tester — its evidence is the 1c-developer's scenario pass and reconciliation (for a change that writes nothing, its output check — `1c-developer.md` «Live check»), and the reviewer re-runs that check;
 3. **every finding handed to a coder is closed** — each bug report and each item of a minor list, any severity, has a delta from that coder posted after it that names it (bug title or id). A coder still fixing = not ready, whoever else has finished.
 
 Before `request_handoff(target_role='reviewer')`, post your own report or delta, then `list_sub_issues(root)` and `list_comments` on every coder and tester sub-issue, and check 1–3. Something is still open → stop without handing off; the last one to close calls the reviewer. The reviewer runs the same check at start.
