@@ -13,7 +13,6 @@ operations (pickup_issue, post_comment, request_handoff, …) are not checked.
 Run: python3 -I -m unittest discover -s tools -p 'test_*.py'
 """
 
-import re
 import unittest
 from pathlib import Path
 
@@ -31,12 +30,11 @@ def frontmatter(path, text):
 
 
 def pipeline_agents():
-    """Every agent carries a `Role declaration`; `run_mode: chat` marks those outside the pipeline."""
+    """Role -> its plane-tower operations; pipeline roles declare an `artifact_label`."""
     out = {}
     for path in sorted(AGENTS.glob("*.md")):
         text = path.read_text(encoding="utf-8")
-        block = text.partition("\n## Role declaration")[2].partition("\n## ")[0]
-        if re.search(r"^run_mode:\s+chat\b", block, re.MULTILINE):
+        if "\nartifact_label:" not in text:
             continue
         tools = {t.strip() for t in frontmatter(path, text).get("tools", "").split(",")}
         out[path.stem] = {t.removeprefix(PREFIX) for t in tools if t.startswith(PREFIX)}

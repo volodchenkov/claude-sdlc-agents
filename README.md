@@ -101,7 +101,7 @@ git clone https://github.com/volodchenkov/sdlc-agents.git ~/Projects/sdlc-agents
 mkdir -p ~/.codex/skills
 ln -s ~/Projects/sdlc-agents/skills/* ~/.codex/skills/
 ```
-*(In Option B, Plane Conductor appends `runtimes/codex.md` together with the role's `Skills:` path block; to run a pipeline role standalone in `codex exec`, include `runtimes/standalone.md`, `runtimes/codex.md`, and a `Skills:` block listing `agent-base`, `artifact-templates`, and that role's `skills_extra` paths.)*
+*(In Option B, Plane Conductor appends `runtimes/codex.md` together with the role's `Skills:` path block; to run a pipeline role standalone in `codex exec`, include `runtimes/standalone.md`, `runtimes/codex.md`, and a `Skills:` block listing `agent-base` (with its `pipeline.md`), `artifact-templates`, and that role's `skills_extra` paths.)*
 
 #### Add project KB to your repo (optional for first trial; recommended for real projects)
 ```bash
@@ -213,7 +213,7 @@ Meta-agents declare explicit MCP tool allowlists (except `tron`, which inherits 
 | `code-review-discipline` | reviewer | OWASP Top 10, SOLID, Google review checklist, cross-trace, live smoke |
 | `artifact-templates` | every agent | canonical Markdown templates for every artifact type |
 | `seo-operations` | seo-specialist | SEO report format, API quota discipline, AI-search readiness, migration parity |
-| `agent-base` | every pipeline agent | session start, project context, common STOPs, review rounds, coder worktree flow |
+| `agent-base` | every agent | session start, project context, common STOPs; `pipeline.md` for pipeline roles — gates, review rounds, coder worktree flow |
 | `step-execution-discipline` | coders, testers | sizing PLAN steps, checkbox state in the PLAN sub-issue |
 | `iac-discipline` | devops-engineer | OpenTofu / Argo CD / Crossplane stack, blast-radius classes, `tofu plan` review |
 | `plane-operations` | every agent | Plane MCP protocol (pickup, sub-issue, comments, mentions, re-entry) |

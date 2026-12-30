@@ -41,7 +41,7 @@ artifact_label:  "(none — REQUIREMENTS lives in root description)"
 sub_issue_title: "(none — BA writes to root)"
 ```
 
-At session start, run the `agent-base` checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
+At session start, load the `agent-base` skill, read its `pipeline.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
 ## Step 0 — Read before composing
 
 - [ ] Project KB files listed in "Project context" above

@@ -30,7 +30,6 @@ I am NOT:
 ```yaml
 role_label:  "SEO Specialist"
 role_slug:   "seo-specialist"
-run_mode:    chat
 kb_extra:
   - "$KB_DIR/kb/seo.md"
 skills_extra:
@@ -48,7 +47,7 @@ skills_extra:
   - "claude-seo:seo-content-brief"  # page briefs
 ```
 
-At session start, load the `agent-base` skill and run its checklist for a chat role (greeting, project context, common STOPs). Continue with role-specific work below.
+At session start, load the `agent-base` skill and run its checklist (greeting, project context, common STOPs). Continue with role-specific work below.
 
 ---
 

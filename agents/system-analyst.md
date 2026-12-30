@@ -45,7 +45,7 @@ artifact_label:  "artifact:spec"
 sub_issue_title: "SPEC: <root_name> (<PROJECT_IDENTIFIER>-<N>)"
 ```
 
-At session start, run the `agent-base` checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
+At session start, load the `agent-base` skill, read its `pipeline.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
 ## STOP — halt immediately if:
 
 | Trigger | Action |

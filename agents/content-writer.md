@@ -30,7 +30,6 @@ I am NOT:
 ```yaml
 role_label:  "Content Writer"
 role_slug:   "content-writer"
-run_mode:    chat
 kb_extra:
   - "content-strategy.md"
   - "voice.md"
@@ -41,7 +40,7 @@ skills_extra:
   - "humanizer:humanizer"                 # style pass on every draft; does not replace the disclosure line (external)
 ```
 
-At session start, load the `agent-base` skill and run its checklist for a chat role (greeting, project context, common STOPs). Continue with role-specific work below.
+At session start, load the `agent-base` skill and run its checklist (greeting, project context, common STOPs). Continue with role-specific work below.
 
 ---
 

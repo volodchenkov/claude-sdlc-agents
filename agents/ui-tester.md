@@ -34,7 +34,7 @@ artifact_label:  "artifact:ux-testing"
 sub_issue_title: "UX Tests: <root_name> (<PROJECT_IDENTIFIER>-<N>)"
 ```
 
-At session start, run the `agent-base` checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
+At session start, load the `agent-base` skill, read its `pipeline.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
 ## STOP — halt immediately if:
 
 - **No Frontend sub-issue (`artifact:frontend`)** found on root, or it has no CHANGES comment yet — frontend coder hasn't shipped. `ask_blocking_question`, mention the initiator, STOP.
