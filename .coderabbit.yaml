@@ -32,7 +32,7 @@ reviews:
   path_instructions:
     - path: "agents/*.md"
       instructions: |
-        Pipeline agents (those with a `Role declaration` block) follow:
+        Pipeline agents (`Role declaration` without `run_mode: chat`) follow:
         YAML frontmatter (name, description, model, tools, optional effort and
         background) → Identity → optional mode section (`Doc-only mode` or
         `Short-pipeline early exit`) → Role declaration → STOP conditions →
@@ -43,8 +43,8 @@ reviews:
         the artifact label and sub-issue title may sit there instead of a Plane
         protocol section: do not flag their absence.
         Standalone agents (project-manager, content-writer, seo-specialist,
-        prompt-architect) have their own structure; flag only a missing
-        Identity or STOP section.
+        prompt-architect; `run_mode: chat`) have their own structure; flag
+        only a missing Identity, Role declaration or STOP section.
 
         Frontmatter rules:
         - `tools:` is comma-separated. Plane operations are listed one by
@@ -68,7 +68,7 @@ reviews:
         OR be marked as "optional companion skills (not shipped with this
         pack)" — currently only `django-models`, `celery-patterns`,
         `pytest-django-patterns`, `systematic-debugging`,
-        `secure-code-guardian`, and the plugin
+        `secure-code-guardian`, `prompt-writing`, and the plugin
         skills `content-writer.md` requires (`marketing-skills:*`,
         `humanizer:humanizer`) and `seo-specialist.md` requires
         (`claude-seo:*`).

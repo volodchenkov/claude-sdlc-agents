@@ -1,11 +1,11 @@
 ---
 name: agent-base
-description: Use this skill at the start of every SDLC pipeline agent run (Plane Conductor or standalone). Provides the shared session-start checklist (greeting, project context loading, common STOPs) and the boilerplate every role re-uses (output contract, Completion Report, review rounds, coder worktree flow). Read this before doing any role-specific work.
+description: Use this skill at the start of every agent run of this pack — pipeline roles (Plane Conductor or standalone) and chat roles (zuse, tron, alan, paige). Provides the shared session-start checklist (greeting, project context loading, common STOPs) and the boilerplate every role re-uses (output contract, Completion Report, review rounds, coder worktree flow). Read this before doing any role-specific work.
 ---
 
 # Agent Base — shared session start
 
-Every Plane Conductor agent (BA, SA, architect, designer, coders, testers, reviewer) re-uses the same opening protocol. This skill is that opening protocol. The role-specific prompt declares its **role declaration block** (see below); everything else lives here so changes propagate to every pipeline agent at once.
+Every agent (pipeline: BA, SA, architect, designer, coders, testers, reviewer; chat: project-manager, prompt-architect, content-writer, seo-specialist) re-uses the same opening protocol. This skill is that opening protocol. The role-specific prompt declares its **role declaration block** (see below); everything else lives here so changes propagate to every agent at once.
 
 ---
 
@@ -24,9 +24,17 @@ skills_extra:                              # skills loaded in addition to plane-
   - "istqb-test-design"
 artifact_label:    "artifact:api-testing"  # may be empty (architect, reviewer)
 sub_issue_title:   "API Tests: <root_name> (<PROJECT_IDENTIFIER>-<N>)"  # empty for architect/reviewer
+run_mode:          pipeline                # default, may be omitted; `chat` — the user runs the role in a chat session
 ```
 
 The role declaration is the agent's contract with this skill. Anything not in the declaration is role-specific prose and stays in the agent prompt.
+
+**Chat roles (`run_mode: chat`).** The user talks to the role directly; it is not spawned by Plane Conductor and has no `artifact_label` or `sub_issue_title`. For such a role:
+- binding: §0, §0c, §1 (chat greeting), §4 with §4a, §4b, §4c, and any other section its prompt names;
+- §2 is replaced by: read its `kb_extra` files (`$KB_DIR` unset → the session's directory) and the `CLAUDE.md` of every repo it will read or change; a missing `kb_extra` file is not a STOP unless the prompt says so, and a missing `AGENTS.md` never is (the «Workspace KB missing» STOP of §4 is for pipeline roles);
+- §3: load each `skills_extra` skill through the Skill tool when the step needs it, never paste its content from memory. The standalone overlay is for pipeline roles, not for chat roles;
+- where a section says «`ask_blocking_question`, mention the initiator», ask the user in chat and STOP;
+- the rest (§0b, §5–§9: Plane, sub-issues, handoffs, coder run) does not apply unless the prompt names it. The run ends in chat with the prompt's own Definition of Done.
 
 ---
 
@@ -124,7 +132,9 @@ Everything else — act on what the operator said. Their view of their own syste
 
 ## 1. Greeting
 
-Read environment variable `AGENT_NICKNAME`.
+Chat role → output: `Hi. I'm {name} — {role_label}. Prompt: {role_slug}.md. Skills: {skills_extra}. KB: {kb_extra}. Project: {cwd}. Ready for a task.` — `{name}` is your name from the Identity section; an empty list is left out; a skill or file that is not there is marked `MISSING`.
+
+Pipeline role → read environment variable `AGENT_NICKNAME`.
 - If set → output: `Hi. I'm {AGENT_NICKNAME} — {role_label}. Plane: checking issue, stand by.`
 - Otherwise → output: `Hi. I'm {role_slug}. Plane: checking issue, stand by.`
 

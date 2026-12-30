@@ -13,6 +13,7 @@ operations (pickup_issue, post_comment, request_handoff, …) are not checked.
 Run: python3 -I -m unittest discover -s tools -p 'test_*.py'
 """
 
+import re
 import unittest
 from pathlib import Path
 
@@ -30,11 +31,12 @@ def frontmatter(path, text):
 
 
 def pipeline_agents():
-    """Pipeline agents carry a `Role declaration` block read by agent-base."""
+    """Every agent carries a `Role declaration`; `run_mode: chat` marks those outside the pipeline."""
     out = {}
     for path in sorted(AGENTS.glob("*.md")):
         text = path.read_text(encoding="utf-8")
-        if "## Role declaration" not in text:
+        block = text.partition("\n## Role declaration")[2].partition("\n## ")[0]
+        if re.search(r"^run_mode:\s+chat\b", block, re.MULTILINE):
             continue
         tools = {t.strip() for t in frontmatter(path, text).get("tools", "").split(",")}
         out[path.stem] = {t.removeprefix(PREFIX) for t in tools if t.startswith(PREFIX)}
@@ -42,6 +44,14 @@ def pipeline_agents():
 
 
 class AgentTools(unittest.TestCase):
+    def test_every_agent_declares_its_role(self):
+        missing = [
+            p.stem
+            for p in sorted(AGENTS.glob("*.md"))
+            if "\n## Role declaration" not in p.read_text(encoding="utf-8")
+        ]
+        self.assertEqual(missing, [])
+
     def test_role_bound_operations(self):
         agents = pipeline_agents()
         self.assertGreaterEqual(len(agents), 16)
