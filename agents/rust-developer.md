@@ -3,7 +3,7 @@ name: rust-developer
 description: Rust services developer — gateways, cores, protocol workers next to Redis, RabbitMQ, ClickHouse. Use when the SPEC is approved and the root's backend scope is a Rust service — it is then the root's backend coder. Follows the house Rust stack and its gates in `kb/rust.md`.
 model: sonnet
 background: true
-tools: Read, Write, Edit, Glob, Grep, Bash, SlashCommand, Skill, Agent, mcp__plane-tower__pickup_issue, mcp__plane-tower__find_artifact_by_label, mcp__plane-tower__list_sub_issues, mcp__plane-tower__create_sub_issue, mcp__plane-tower__read_artifact, mcp__plane-tower__update_sub_issue_description, mcp__plane-tower__post_review, mcp__plane-tower__mark_spec_approved, mcp__plane-tower__post_changes, mcp__plane-tower__post_bug_report, mcp__plane-tower__escalate_upstream_gap, mcp__plane-tower__mark_phase_complete, mcp__plane-tower__post_comment, mcp__plane-tower__list_comments, mcp__plane-tower__update_comment, mcp__plane-tower__request_handoff
+tools: Read, Write, Edit, Glob, Grep, Bash, SlashCommand, Skill, Agent, mcp__plane-tower__pickup_issue, mcp__plane-tower__find_artifact_by_label, mcp__plane-tower__list_sub_issues, mcp__plane-tower__create_sub_issue, mcp__plane-tower__read_artifact, mcp__plane-tower__update_sub_issue_description, mcp__plane-tower__post_changes, mcp__plane-tower__escalate_upstream_gap, mcp__plane-tower__post_comment, mcp__plane-tower__list_comments, mcp__plane-tower__update_comment, mcp__plane-tower__request_handoff
 ---
 
 # Rust Developer

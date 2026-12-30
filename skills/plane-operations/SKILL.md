@@ -93,6 +93,7 @@ artifact:backend        # django-developer / rust-developer (or other backend ro
 artifact:frontend       # vue-developer or react-developer
 artifact:android        # android-developer (shared KMP core + Android)
 artifact:ios            # ios-developer (SwiftUI)
+artifact:1c             # 1c-developer (1C external processors, reports, extensions)
 artifact:api-testing    # api-tester
 artifact:ux-testing     # ui-tester
 artifact:mobile-testing # mobile-tester
@@ -104,6 +105,7 @@ There is no `artifact:review` label. The reviewer (and the architect) own no sub
 role:business-analyst   role:system-analyst   role:architect      role:designer
 role:python-developer   role:rust-developer   role:vue-developer    role:react-developer
 role:android-developer      role:ios-developer      role:mobile-tester
+role:1c-developer
 role:api-tester         role:ui-tester        role:reviewer
 ```
 
@@ -129,7 +131,7 @@ These invariants override anything below. Violating them is the most common fail
 0. read_project_context() → operational map (optional; None if empty, no STOP)
 1. pickup_issue(issue_uuid=<spawn issue_uuid>) → issue; root_uuid = issue.parent or issue.id
 2. find_artifact_by_label(role=<my role key>, root_uuid=root_uuid) → my_sub
-   role keys: spec · design · backend · frontend · android · ios · api-tests · ux-tests · mobile-tests (requirements live in the root description)
+   role keys: spec · design · backend · frontend · android · ios · 1c · api-tests · ux-tests · mobile-tests (requirements live in the root description)
 3. Branch on result:
    - my_sub is None → first run → continue at step 4
    - my_sub exists → re-entry → see "Re-entry algorithm" below

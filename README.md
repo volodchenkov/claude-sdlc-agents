@@ -4,7 +4,7 @@
 [![runtimes](https://img.shields.io/badge/runtimes-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-black)](#runtimes--run-across-claude-codex-and-antigravity)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-> **Multi-runtime Agentic SDLC pack** — 15 engineering pipeline roles + 4 meta-agents + 13 methodology skills grounded in **BABOK, C4, DDD, ISTQB, OWASP, and WCAG**.
+> **Multi-runtime Agentic SDLC pack** — 16 engineering pipeline roles + 4 meta-agents + 13 methodology skills grounded in **BABOK, C4, DDD, ISTQB, OWASP, and WCAG**.
 >
 > No vendor lock-in: run the same SDLC pipeline across **Claude Code**, **OpenAI Codex**, and **Antigravity (`agy`)**, with competing models reviewing each other's code. Works standalone in 2 minutes or as a full autonomous pipeline with [Plane Conductor](https://github.com/volodchenkov/plane-conductor) and self-hosted [Plane](https://plane.so).
 
@@ -62,9 +62,9 @@ Every rule in this pack comes from running multi-agent SDLC in production across
 
 ### Option A — Try in 2 minutes (standalone, no Plane required)
 
-All **4 meta-agents** (`project-manager`, `zuse`, `alan`, `paige`) already work directly in their own workflows (`alan` in `articles/`/`posts/`/`research/`, `paige` per `kb/seo.md`), and all **15 SDLC pipeline roles** now also work standalone with zero tracker setup via [`runtimes/standalone.md`](runtimes/standalone.md). When `mcp__plane-tower__*` is absent, pipeline roles store artifacts in local gitignored `.sdlc/<slug>/` files (`REQUIREMENTS.md`, `SPEC.md`, `ARCH_REVIEW.md`, `PLAN-*.md`, `CHANGES-*.md`, `TESTS-*.md`, `REVIEW.md`) and pause at all 3 human gates directly in chat.
+All **4 meta-agents** (`project-manager`, `zuse`, `alan`, `paige`) already work directly in their own workflows (`alan` in `articles/`/`posts/`/`research/`, `paige` per `kb/seo.md`), and all **16 SDLC pipeline roles** now also work standalone with zero tracker setup via [`runtimes/standalone.md`](runtimes/standalone.md). When `mcp__plane-tower__*` is absent, pipeline roles store artifacts in local gitignored `.sdlc/<slug>/` files (`REQUIREMENTS.md`, `SPEC.md`, `ARCH_REVIEW.md`, `PLAN-*.md`, `CHANGES-*.md`, `TESTS-*.md`, `REVIEW.md`) and pause at all 3 human gates directly in chat.
 
-Run a single pipeline role directly, or let **`project-manager` (Tron)** orchestrate the 15-role pipeline locally — and when you outgrow manual tabs, drop in Plane Conductor (Option B) with the exact same roles and KB.
+Run a single pipeline role directly, or let **`project-manager` (Tron)** orchestrate the 16-role pipeline locally — and when you outgrow manual tabs, drop in Plane Conductor (Option B) with the exact same roles and KB.
 
 #### Claude Code
 ```bash
@@ -82,12 +82,12 @@ claude --agent zuse     # prompt & skill architect
 ```
 
 #### Antigravity (`agy`)
-Build and install the native Antigravity plugin bundle (converts all 19 agents to Antigravity frontmatter, bundles all 13 skills, and appends `runtimes/agy.md` automatically):
+Build and install the native Antigravity plugin bundle (converts all 20 agents to Antigravity frontmatter, bundles all 13 skills, and appends `runtimes/agy.md` automatically):
 ```bash
 git clone https://github.com/volodchenkov/sdlc-agents.git ~/Projects/sdlc-agents
 python3 ~/Projects/sdlc-agents/tools/build_agy_plugin.py --install
 
-# Verify all 19 agents are registered and invoke any role directly
+# Verify all 20 agents are registered and invoke any role directly
 agy agents
 agy --agent project-manager
 agy --agent business-analyst
@@ -138,6 +138,7 @@ agents:
   - { nickname: mara,    prompt_role: ios-developer }
   - { nickname: link,    prompt_role: mobile-tester }
   - { nickname: dyson,   prompt_role: rust-developer }
+  - { nickname: tesler,  prompt_role: 1c-developer }
   - { nickname: dumont,  prompt_role: reviewer }
 ```
 
@@ -151,9 +152,9 @@ agents:
 
 ## What's inside
 
-### `agents/` — 19 generic agent definitions
+### `agents/` — 20 generic agent definitions
 
-#### SDLC pipeline (15) — triggered by Plane `@`-mentions via Plane Conductor, or run standalone via `.sdlc/<slug>/`
+#### SDLC pipeline (16) — triggered by Plane `@`-mentions via Plane Conductor, or run standalone via `.sdlc/<slug>/`
 
 | File (`--agent <name>`) | Role | Methodology |
 |---|---|---|
@@ -167,6 +168,7 @@ agents:
 | `android-developer.md` | Kotlin Multiplatform + Android (Compose) developer | house mobile stack (`template/kb/mobile.md`) |
 | `ios-developer.md` | iOS (SwiftUI) developer (runs on macOS host) | house mobile stack (`template/kb/mobile.md`) |
 | `rust-developer.md` | Rust services developer (gateways, cores, protocol workers) | house Rust stack and gates (`template/kb/rust.md`) |
+| `1c-developer.md` | 1C:Enterprise 8.3 developer (external processors, reports, extensions) | sources as XML in git, per-task infobase copy, per-link reconciliation (`template/kb/1c.md`); in Plane mode needs Plane Conductor with the `1c` role key and `artifact:1c` / `role:1c-developer` in the workspace's `labels` |
 | `mobile-tester.md` | Mobile tester — emulator, simulator, USB devices | ISTQB + Maestro + Material 3 / Apple HIG |
 | `api-tester.md` | API Tester | ISTQB Foundation (EP, BVA, decision tables, state transition, use-case) |
 | `ui-tester.md` | UX/E2E Tester | ISTQB + WCAG 2.1 AA |
@@ -224,7 +226,7 @@ One core set of prompts and skills, plus thin runtime overlays appended by Plane
 
 - [`runtimes/codex.md`](runtimes/codex.md) (`Runtime: codex` / `codex exec`): skills read by path from the `Skills:` block, explicit `CLAUDE.md` reads, no slash-commands or subagents, second-model diff review via `claude-review` (with `code-review-discipline` fallback).
 - [`runtimes/agy.md`](runtimes/agy.md) (`Runtime: agy` / `agy -p`): skills read in full via `read_file` (handling Antigravity's 24 KB auto-load / 46 KB read limits), tool-name mapping, explicit `CLAUDE.md` reads, native `invoke_subagent`, second-model diff review via `codex-review` with `claude-review` fallback.
-- [`runtimes/standalone.md`](runtimes/standalone.md) (no-Plane mode, composable with any runtime): replaces Plane issues/comments with local gitignored `.sdlc/<slug>/*.md` artifacts and chat gates so all 19 agents work standalone or via `tron` without setting up a tracker first.
+- [`runtimes/standalone.md`](runtimes/standalone.md) (no-Plane mode, composable with any runtime): replaces Plane issues/comments with local gitignored `.sdlc/<slug>/*.md` artifacts and chat gates so all 20 agents work standalone or via `tron` without setting up a tracker first.
 
 ---
 
@@ -244,6 +246,7 @@ template/
     ├── frontends.md           # per-frontend stacks, build commands
     ├── mobile.md              # mobile stack, hosts, device matrix (if any)
     ├── rust.md                # Rust stack, infra crate, gates (if any)
+    ├── 1c.md                  # 1C configuration, build, infobase copy, OData
     ├── document.md            # docstring style, doc-generation tool
     ├── seo.md                 # SEO profile (read by seo-specialist)
     ├── journal/               # operational troubleshooting journal
@@ -254,7 +257,7 @@ template/
 
 ### `tools/` — telemetry & validation
 
-- `tools/build_agy_plugin.py` — builds and installs a native Antigravity (`agy`) plugin bundle (all 19 agents + 13 skills + `runtimes/agy.md`).
+- `tools/build_agy_plugin.py` — builds and installs a native Antigravity (`agy`) plugin bundle (all 20 agents + 13 skills + `runtimes/agy.md`).
 - `tools/pipeline_cost.py` — per-role, per-project, and per-issue token usage (cache write/read, input/output, self-handoffs, cross-review runs) from pipeline transcripts.
 - `tools/session_stats.py` — session duration and context growth statistics.
 - `tools/check_frontmatter.py` & `tools/check_version_bump.sh` — pre-commit / pre-push quality gates.
@@ -273,7 +276,7 @@ template/
 
 ## Status
 
-`v0.8.1` — 19 agents (15 SDLC pipeline + 4 meta), 13 methodology skills, 3 runtimes (Claude Code, Codex, Antigravity) + standalone no-Plane mode, KB & Plane templates, and cost/session telemetry tools. Used daily in production across multiple multi-service repositories.
+`v0.8.2` — 20 agents (16 SDLC pipeline + 4 meta), 13 methodology skills, 3 runtimes (Claude Code, Codex, Antigravity) + standalone no-Plane mode, KB & Plane templates, and cost/session telemetry tools. Used daily in production across multiple multi-service repositories.
 
 PRs and issues welcome — especially new runtime overlays, tracker adapters, or methodology skills.
 

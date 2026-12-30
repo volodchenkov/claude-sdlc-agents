@@ -4,11 +4,11 @@
 Why this script exists:
     ``agents/*.md`` uses Claude Code frontmatter (comma-separated ``tools:`` strings and
     ``model: sonnet|opus`` tiers). Running ``agy plugin install`` directly on the repo
-    imports the 13 skills but silently skips all 19 agents because Antigravity requires
+    imports the 13 skills but silently skips all 20 agents because Antigravity requires
     ``tools`` as a YAML list of Antigravity tool names and ``model`` in
     ``inherit|flash|pro``.
 
-This script converts all 19 agents to Antigravity-native frontmatter, appends
+This script converts all 20 agents to Antigravity-native frontmatter, appends
 ``runtimes/agy.md`` so standalone ``agy --agent <role>`` sessions inherit Antigravity
 tool mappings automatically, writes a native ``plugin.json`` manifest, and optionally
 installs the resulting bundle via ``agy plugin install``.

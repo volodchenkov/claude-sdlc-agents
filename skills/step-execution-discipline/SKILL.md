@@ -1,6 +1,6 @@
 ---
 name: step-execution-discipline
-description: Use this skill when a coder (django-developer / vue-developer / react-developer / android-developer / ios-developer / rust-developer), the devops-engineer or a tester (api-tester / ui-tester / mobile-tester) drafts a multi-step PLAN. Encodes how to size steps with the 5-budget AND-filter and the vertical-slice rule. Executing the PLAN is `agent-base` §9.5 step 3a.
+description: Use this skill when a coder (django-developer / vue-developer / react-developer / android-developer / ios-developer / rust-developer / 1c-developer), the devops-engineer or a tester (api-tester / ui-tester / mobile-tester) drafts a multi-step PLAN. Encodes how to size steps with the 5-budget AND-filter and the vertical-slice rule. Executing the PLAN is `agent-base` §9.5 step 3a.
 ---
 
 # Step-Execution Discipline

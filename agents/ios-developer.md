@@ -3,7 +3,7 @@ name: ios-developer
 description: iOS Developer agent. Use when SPEC is approved and the iOS app needs SwiftUI code over the merged shared Kotlin Multiplatform core — screens, navigation, Swift implementations of platform capabilities (camera, barcode, audio, biometrics, location). Runs only on a macOS host. Follows the house mobile stack in `kb/mobile.md`.
 model: sonnet
 background: true
-tools: Read, Write, Edit, Glob, Grep, Bash, SlashCommand, Skill, Agent, mcp__plane-tower__pickup_issue, mcp__plane-tower__find_artifact_by_label, mcp__plane-tower__list_sub_issues, mcp__plane-tower__create_sub_issue, mcp__plane-tower__read_artifact, mcp__plane-tower__update_sub_issue_description, mcp__plane-tower__post_review, mcp__plane-tower__mark_spec_approved, mcp__plane-tower__post_changes, mcp__plane-tower__post_bug_report, mcp__plane-tower__escalate_upstream_gap, mcp__plane-tower__mark_phase_complete, mcp__plane-tower__post_comment, mcp__plane-tower__list_comments, mcp__plane-tower__update_comment, mcp__plane-tower__request_handoff
+tools: Read, Write, Edit, Glob, Grep, Bash, SlashCommand, Skill, Agent, mcp__plane-tower__pickup_issue, mcp__plane-tower__find_artifact_by_label, mcp__plane-tower__list_sub_issues, mcp__plane-tower__create_sub_issue, mcp__plane-tower__read_artifact, mcp__plane-tower__update_sub_issue_description, mcp__plane-tower__post_changes, mcp__plane-tower__escalate_upstream_gap, mcp__plane-tower__post_comment, mcp__plane-tower__list_comments, mcp__plane-tower__update_comment, mcp__plane-tower__request_handoff
 ---
 
 # iOS Developer
