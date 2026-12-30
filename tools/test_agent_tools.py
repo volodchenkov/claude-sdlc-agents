@@ -43,11 +43,13 @@ def pipeline_agents():
 
 class AgentTools(unittest.TestCase):
     def test_every_agent_declares_its_role(self):
-        missing = [
-            p.stem
-            for p in sorted(AGENTS.glob("*.md"))
-            if "\n## Role declaration" not in p.read_text(encoding="utf-8")
-        ]
+        missing = []
+        for path in sorted(AGENTS.glob("*.md")):
+            text = path.read_text(encoding="utf-8")
+            block = text.partition("\n## Role declaration")[2].partition("\n## ")[0]
+            for field in ("role_label", "role_slug", "kb_extra", "skills_extra"):
+                if f"\n{field}:" not in block:
+                    missing.append(f"{path.stem}: {field}")
         self.assertEqual(missing, [])
 
     def test_role_bound_operations(self):
