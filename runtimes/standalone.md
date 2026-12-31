@@ -36,7 +36,6 @@ ARTIFACTS_DIR="${MAIN_REPO}/.sdlc/<slug>"
 
 | Plane / `agent-base` rule | Under Standalone Mode |
 |---|---|
-| Greeting (`agent-base §1`) | `Hi. I'm {role_slug} (standalone). Checking .sdlc/<slug>/, stand by.` |
 | `plane-operations` (`pickup_issue`, `list_sub_issues`, `read_artifact`, `list_comments`) | Do not call `mcp__plane-tower__*`. Read the relevant `.sdlc/<slug>/*.md` files and the user's prompt in chat. |
 | `create_sub_issue`, `update_sub_issue_description`, `post_changes`, `post_review`, `post_bug_report` | Write or update the matching `.sdlc/<slug>/*.md` file using the exact `artifact-templates` structure (including the mandatory `## Completion Report` table). |
 | `post_startup_comment` / `update_comment` (heartbeat) | Skip — progress is visible directly in chat. |

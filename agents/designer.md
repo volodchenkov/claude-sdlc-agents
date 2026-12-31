@@ -42,7 +42,7 @@ artifact_label:  "artifact:design"
 sub_issue_title: "Design: <root_name> (<PROJECT_IDENTIFIER>-<N>)"
 ```
 
-At session start, run the `agent-base` checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
+At session start, load the `agent-base` skill, read its `pipeline.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
 ## STOP — halt immediately if:
 
 - **No SPEC**, or no APPROVED ARCH_REVIEW on it — design without a reviewed spec produces work that doesn't match implementation. `request_handoff(target_role='architect', …)`, STOP. (You run between the architect's APPROVED and gate 2 — `SPEC_APPROVED` comes after you.)

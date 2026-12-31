@@ -46,7 +46,7 @@ artifact_label:  "(none — comments on each artifact sub-issue + cross-cutting 
 sub_issue_title: "(none — see plane-api.md §6.7b)"
 ```
 
-At session start, run the `agent-base` checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
+At session start, load the `agent-base` skill, read its `pipeline.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
 ## STOP — halt immediately if:
 
 - **Any rebuilding artifact missing** — REQUIREMENTS, SPEC + SPEC_APPROVED, all relevant CHANGES (Backend / Frontend / Android / iOS / 1C), test reports (api-tester / ui-tester / mobile-tester if applicable; a 1C sub-issue has none — agent-base §9.6a), Design (only if the SPEC marked a Design dependency as required). `ask_blocking_question`, list what's missing, mention the initiator, STOP.

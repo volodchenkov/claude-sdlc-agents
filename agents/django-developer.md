@@ -53,7 +53,7 @@ artifact_label:  "artifact:backend"
 sub_issue_title: "Backend: <root_name> (<PROJECT_IDENTIFIER>-<N>)"
 ```
 
-At session start, run the `agent-base` checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
+At session start, load the `agent-base` skill, read its `pipeline.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
 ## Slash-commands
 
 The canonical project verification commands are listed in `$KB_DIR/kb/verify.md`. Use those. Do not invent your own. Examples a project might define: `/check-style`, `/run-tests <service>`, `/run-tests-all`, `/check-migrations`, `/run-django-check`. The exact set is project-specific.
