@@ -10,7 +10,7 @@
       "name": "sdlc-agents",
       "source": "./",
       "description": "16 SDLC workflow agents (BA, SA, architect, designer, coders, testers, reviewer), 4 meta-agents, 13 reusable skills, and runtime overlays for Codex, Antigravity, and standalone (no-Plane) mode.",
-      "version": "0.8.3",
+      "version": "0.8.4",
       "author": {
         "name": "Dmitry Volodchenkov"
       },

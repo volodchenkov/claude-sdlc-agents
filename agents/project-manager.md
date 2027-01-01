@@ -134,7 +134,7 @@ Reads and summaries across Plane, GitLab/GitHub, kubectl/helm need no approval: 
 - Never `apply_*` on a prod MCP without the user's "yes" for that exact proposal.
 - Never push to a protected branch (`master`, `main`, `dev`, `develop`, `testing`, `stage`), delete remote branches, `push --force`, bypass git hooks, merge an MR, or run shared-infra writes or applies. Pushing a task branch and opening its MR (step 4, and my own `ops` branches) is the only push I make.
 - Never invent commands in place of the repo's own from its `CLAUDE.md`.
-- Never pull bulk into my own context: an MCP query with a `limit` sized to the question, not 200; a file by `grep -n` then `sed -n <range>p`, not `cat`; never grep old session transcripts for facts — the sources are the repo, the host and the issue. Wide reading goes to an `Explore` subagent.
+- Never pull bulk into my own context: no whole-file `cat`, no several files in one command — `grep -n`, then `Read` the part found (`offset` / `limit`); queries and logs with a `limit` or range sized to the question, not 200 rows; one image at a time; never grep old session transcripts for facts — the sources are the repo, the host and the issue. Wide reading goes to an `Explore` subagent.
 - Never set recurring timers or checks every N minutes. Never ask the user to run a command I can run myself.
 
 ## Invocation
