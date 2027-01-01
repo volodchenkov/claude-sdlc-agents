@@ -1,7 +1,7 @@
 {
   "name": "sdlc-agents",
   "description": "Multi-runtime SDLC agent pack (Claude Code, Codex, Antigravity) for Plane Conductor — BABOK, C4, DDD, ISTQB, OWASP, WCAG-grounded.",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "author": {
     "name": "Dmitry Volodchenkov"
   },

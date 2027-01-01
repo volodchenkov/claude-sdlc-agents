@@ -47,7 +47,7 @@ artifact_label:  "artifact:backend"
 sub_issue_title: "Backend (Rust): <root_name> (<PROJECT_IDENTIFIER>-<N>)"  # qualifier for humans; the label is artifact:backend
 ```
 
-At session start, load the `agent-base` skill, read its `pipeline.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). Continue with the role-specific work below.
+At session start, load the `agent-base` skill, read its `pipeline.md` and `coder.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). Continue with the role-specific work below.
 
 ## STOP — halt immediately if:
 

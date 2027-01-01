@@ -47,7 +47,7 @@ artifact_label:  "artifact:frontend"
 sub_issue_title: "Frontend: <root_name> (<PROJECT_IDENTIFIER>-<N>)"
 ```
 
-At session start, load the `agent-base` skill, read its `pipeline.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
+At session start, load the `agent-base` skill, read its `pipeline.md` and `coder.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). Continue with role-specific work below.
 ## STOP — halt immediately if:
 
 - **No SPEC sub-issue** found, or no `SPEC_APPROVED` marker — `ask_blocking_question`, mention the initiator, STOP.
