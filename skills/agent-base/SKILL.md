@@ -1,13 +1,13 @@
 ---
 name: agent-base
-description: Use this skill at the start of every agent run of this pack, before any role-specific work. Shared rules of all roles — greeting, project context, common STOPs, output contract, read-before-write, approval scope. Pipeline roles also read its `pipeline.md` (Plane, Completion Report, gates, review rounds, coder worktree flow).
+description: Use this skill at the start of every agent run of this pack, before any role-specific work. Shared rules of all roles — greeting, project context, common STOPs, output contract, read-before-write, approval scope. Pipeline roles also read its `pipeline.md` (Plane, Completion Report, gates, review rounds), coders its `coder.md` (worktree flow).
 ---
 
 # Agent Base — shared rules of every agent
 
 The role prompt declares its **role declaration block** (see below); what all agents share lives here, so a change reaches every agent at once.
 
-The pipeline part is the sibling file [`pipeline.md`](pipeline.md): §0b, §5–§9, and the pipeline additions to §2, §3, §4 and §6a. The numbering is common to both files, so «agent-base §9.5» means `pipeline.md` §9.5. Read it when your role prompt says so.
+The pipeline part is the sibling file [`pipeline.md`](pipeline.md): §0b, §5–§9, and the pipeline additions to §2, §3, §4 and §6a; its §9.5, the coder run, is in [`coder.md`](coder.md). The numbering is common to all three files, so «agent-base §9.3» means `pipeline.md` §9.3 and «agent-base §9.5» means `coder.md`. Read them when your role prompt says so.
 
 ---
 
@@ -80,7 +80,7 @@ Everything else — act on what the operator said. Their view of their own syste
 
 ## 1. Greeting
 
-Output one line, then start work: `Hi. I'm {name} — {role_label}. Prompt: {role_slug}.md.` A required `skills_extra` skill that is not in your skill list, or a `kb_extra` file that does not exist → add `MISSING: <names>` to the line.
+Output one line, then start work: `Hi. I'm {name} — {role_label}. Prompt: {role_slug}.md.` A required `skills_extra` skill that is not in your skill list, or a `kb_extra` file that does not exist → add `MISSING: <names>` to the line. Not missing: a `*` pattern, an entry marked «when present» or «on-demand», and one whose condition («when the backend is Rust») does not hold here.
 
 `{name}` — the environment variable `AGENT_NICKNAME`; unset → your name from the Identity section; none there → `role_slug`.
 

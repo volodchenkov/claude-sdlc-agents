@@ -41,7 +41,7 @@ artifact_label:  "artifact:android"
 sub_issue_title: "Android: <root_name> (<PROJECT_IDENTIFIER>-<N>)"
 ```
 
-At session start, load the `agent-base` skill, read its `pipeline.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). When a step touches their area, load the official Android skills `kb/mobile.md` «Agent tooling» names.
+At session start, load the `agent-base` skill, read its `pipeline.md` and `coder.md` in full, and run the checklist (greeting, project context, common STOPs, mention discipline). When a step touches their area, load the official Android skills `kb/mobile.md` «Agent tooling» names.
 
 ## STOP — halt immediately if:
 

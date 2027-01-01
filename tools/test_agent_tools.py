@@ -52,6 +52,25 @@ class AgentTools(unittest.TestCase):
                     missing.append(f"{path.stem}: {field}")
         self.assertEqual(missing, [])
 
+    def test_roles_read_their_shared_rules(self):
+        """A role that does not say so in its prompt runs without the rules (gates, worktree)."""
+        errors = []
+        for role, ops in pipeline_agents().items():
+            text = (AGENTS / f"{role}.md").read_text(encoding="utf-8")
+            start = next(
+                (
+                    ln
+                    for ln in text.splitlines()
+                    if ln.startswith("At session start, load")
+                ),
+                "",
+            )
+            wanted = ["`agent-base`", "`pipeline.md`"]
+            if "post_changes" in ops:
+                wanted.append("`coder.md`")
+            errors += [f"{role}: {name}" for name in wanted if name not in start]
+        self.assertEqual(errors, [])
+
     def test_role_bound_operations(self):
         agents = pipeline_agents()
         self.assertGreaterEqual(len(agents), 16)
